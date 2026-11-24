@@ -183,7 +183,7 @@ Until then previews work for everything except Discord sign-in.
 | "Create the preview database branch" fails                       | The step prints Neon's message; check `NEON_API_KEY`, `NEON_PROJECT_ID` and that a branch named `preview` exists                |
 | "Branches with an expiration date cannot have child branches"    | Remove the expiration date of the `preview` branch (Neon console → Branches → `preview`)                                        |
 | A "Workers Builds" check fails with "missing a `previews` block" | The repo is connected to Cloudflare Workers Builds: disable it (Worker → Settings → Build → Disconnect), GitHub Actions deploys |
-| `wrangler deploy` fails with auth errors                         | The API token needs the "Edit Cloudflare Workers" permissions on your account                                                   |
+| `wrangler deploy` fails with auth errors                         | The API token needs the "Edit Cloudflare Workers" permissions and no IP filtering (`code: 9109` = IP restricted)                |
 | Preview URL returns 500                                          | Look at the Worker logs: Cloudflare dashboard → Workers → `opdex-pr-<n>` → Logs                                                 |
 | Preview has no cards                                             | Fill the `preview` branch (stage 3 / manual step 1), then push to the PR again                                                  |
 

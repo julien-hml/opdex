@@ -1,0 +1,86 @@
+import { eq } from "drizzle-orm"
+import { beforeEach, describe, expect, it } from "vitest"
+import { cardPrices, cardPrints } from "../../src/db/schema"
+import { getCard } from "../../src/lib/cards/get-card"
+import { getCollectionSummary } from "../../src/lib/collection/get-collection-summary"
+import { setQuantity } from "../../src/lib/collection/set-quantity"
+import { signIn } from "../helpers/auth"
+import { seedFixtureCatalog } from "../helpers/catalog"
+import { db, useTestDb } from "../helpers/db"
+import { syncFixturePrices } from "../helpers/prices"
+
+const printIdOf = async (officialId: string) => {
+  const [print] = await db
+    .select()
+    .from(cardPrints)
+    .where(eq(cardPrints.officialId, officialId))
+
+  return print.id
+}
+
+useTestDb()
+
+beforeEach(() => seedFixtureCatalog(db))
+
+describe("syncPrices", () => {
+  it("prices base prints and parallels from the Cardmarket guide", async () => {
+    const result = await syncFixturePrices(db)
+
+    expect(result.priced).toBeGreaterThan(0)
+    expect(result.priced).toBeLessThanOrEqual(result.prints)
+
+    const card = await getCard(db, {
+      printId: await printIdOf("OP01-001_p1"),
+      language: "en",
+    })
+
+    expect(card?.price).toMatchObject({
+      cardmarketProductId: 690369,
+      trend: 56321,
+    })
+  })
+
+  it("is idempotent", async () => {
+    await syncFixturePrices(db)
+    const before = await db.select().from(cardPrices)
+
+    await syncFixturePrices(db)
+
+    expect(await db.select().from(cardPrices)).toHaveLength(before.length)
+  })
+
+  it("leaves unmatched prints without price", async () => {
+    await syncFixturePrices(db)
+
+    const card = await getCard(db, {
+      printId: await printIdOf("OP01-001_p2"),
+      language: "en",
+    })
+
+    expect(card?.price).toBeNull()
+  })
+})
+
+describe("collection value", () => {
+  it("sums the trend price of every copy owned", async () => {
+    await syncFixturePrices(db)
+    const userId = (await signIn(db)).user.id
+
+    await setQuantity(db, {
+      userId,
+      printId: await printIdOf("OP01-001"),
+      language: "en",
+      quantity: 2,
+    })
+    await setQuantity(db, {
+      userId,
+      printId: await printIdOf("OP01-001_p1"),
+      language: "en",
+      quantity: 1,
+    })
+
+    const summary = await getCollectionSummary(db, { userId, language: "en" })
+
+    expect(summary.value).toBe(2 * 211 + 56321)
+  })
+})

@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils"
 import { CollectionControls } from "../../collection/collection-controls"
 import { cardTransitionName } from "../card-grid"
 import { HoloCard } from "../holo-card"
+import { CardPrice } from "./card-price"
 import { CardPrints } from "./card-prints"
 import { CardStats } from "./card-stats"
 import { CardText } from "./card-text"
@@ -81,7 +82,10 @@ export const CardDetailView = ({
           onChange={onLanguageChange}
         />
         <CardStats card={card} />
-        <CollectionControls card={card} />
+        <div className="grid gap-3 lg:grid-cols-2">
+          <CardPrice card={card} />
+          <CollectionControls card={card} />
+        </div>
         <CardText localization={text} />
         <CardPrints card={card} />
       </div>

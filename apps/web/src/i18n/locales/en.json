@@ -128,6 +128,16 @@
     "empty": {
       "cards": "No card in this language yet. Open a card and press +.",
       "duplicates": "No duplicates in this language."
-    }
+    },
+    "value": "Value"
+  },
+  "price": {
+    "title": "Cardmarket price",
+    "trend": "Trend price",
+    "updated": "updated {{date}}",
+    "low": "From",
+    "avg7": "7-day avg.",
+    "avg30": "30-day avg.",
+    "missing": "No Cardmarket price for this print yet."
   }
 }

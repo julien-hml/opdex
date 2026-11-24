@@ -11,7 +11,7 @@ export const Stat = ({
   testId,
 }: {
   label: string
-  value: number
+  value: number | string
   testId: string
 }) => (
   <div className="bg-card rounded-xl border px-4 py-3">

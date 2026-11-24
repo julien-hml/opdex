@@ -1,6 +1,11 @@
 import { and, count, eq, sql, sum } from "drizzle-orm"
 import type { Database } from "../../db"
-import { cardPrintLocalizations, collectionItems, sets } from "../../db/schema"
+import {
+  cardPrices,
+  cardPrintLocalizations,
+  collectionItems,
+  sets,
+} from "../../db/schema"
 import { type CardLanguage, SET_KINDS } from "../cards/constants"
 
 type Scope = { userId: string; language: CardLanguage }
@@ -42,12 +47,34 @@ const ownedPerSet = (db: Database, { userId, language }: Scope) =>
     )
     .groupBy(cardPrintLocalizations.setId)
 
+// Cardmarket trend value of the copies owned, in cents (unpriced prints count 0).
+const collectionValue = async (db: Database, { userId, language }: Scope) => {
+  const [row] = await db
+    .select({
+      value:
+        sql<number>`coalesce(sum(${cardPrices.trend} * ${collectionItems.quantity}), 0)`.mapWith(
+          Number,
+        ),
+    })
+    .from(collectionItems)
+    .innerJoin(cardPrices, eq(cardPrices.printId, collectionItems.printId))
+    .where(
+      and(
+        eq(collectionItems.userId, userId),
+        eq(collectionItems.language, language),
+      ),
+    )
+
+  return row.value
+}
+
 // Completion of every set released in the language, plus collection totals.
 export const getCollectionSummary = async (db: Database, scope: Scope) => {
-  const [allSets, totals, owned] = await Promise.all([
+  const [allSets, totals, owned, value] = await Promise.all([
     db.select().from(sets),
     setTotals(db, scope.language),
     ownedPerSet(db, scope),
+    collectionValue(db, scope),
   ])
 
   const bySet = allSets
@@ -74,6 +101,7 @@ export const getCollectionSummary = async (db: Database, scope: Scope) => {
     unique: owned.reduce((acc, row) => acc + row.owned, 0),
     copies: owned.reduce((acc, row) => acc + row.copies, 0),
     duplicates: owned.reduce((acc, row) => acc + row.duplicates, 0),
+    value,
     sets: bySet,
   }
 }

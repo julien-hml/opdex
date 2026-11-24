@@ -46,6 +46,16 @@ stable), `pnpm db:seed` loads a small committed fixture
 Official images send `Cross-Origin-Resource-Policy: same-site`, so they are
 served through `/api/images/:lang/:file` (edge-cached).
 
+## Prices
+
+Prices come from Cardmarket public catalog files for One Piece (game 18,
+`products_singles_18.json` + `price_guide_18.json`), refreshed daily by a
+Cloudflare Cron Trigger (`0 4 * * *`, [apps/web/src/server.ts](apps/web/src/server.ts))
+or manually with `pnpm prices:sync`. A code home expansion on Cardmarket holds
+its base print (the cheapest product) and its parallels (creation order);
+reprints and promos are not matched yet. Prices are stored in euro cents and
+apply to every language.
+
 ## Authentication
 
 [Better Auth](https://better-auth.com) is mounted at `/api/auth/*` with Discord as

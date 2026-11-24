@@ -7,6 +7,11 @@ const OUTPUT_DIR = path.resolve(
 )
 
 // Wait for fonts and images so screenshots are stable, then save to docs/.
+export const gotoHydrated = async (page: Page, url: string) => {
+  await page.goto(url)
+  await page.locator("html[data-hydrated=true]").waitFor({ state: "attached" })
+}
+
 export const capture = async (page: Page, name: string) => {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForLoadState("networkidle")

@@ -176,14 +176,16 @@ Until then previews work for everything except Discord sign-in.
 
 #### Troubleshooting
 
-| Symptom                                  | Fix                                                                              |
-| ---------------------------------------- | -------------------------------------------------------------------------------- |
-| The "Preview" check is **skipped**       | `NEON_PROJECT_ID` is not set, or the PR comes from a fork (no secrets for forks) |
-| No preview after configuring             | Push any commit to the PR branch (runs created before the setup stay skipped)    |
-| `create-branch-action` fails             | Check `NEON_API_KEY`, `NEON_PROJECT_ID` and that a branch named `preview` exists |
-| `wrangler deploy` fails with auth errors | The API token needs the "Edit Cloudflare Workers" permissions on your account    |
-| Preview URL returns 500                  | Look at the Worker logs: Cloudflare dashboard → Workers → `opdex-pr-<n>` → Logs  |
-| Preview has no cards                     | Fill the `preview` branch (stage 3 / manual step 1), then push to the PR again   |
+| Symptom                                                          | Fix                                                                                                                             |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| The "Preview" check is **skipped**                               | `NEON_PROJECT_ID` is not set, or the PR comes from a fork (no secrets for forks)                                                |
+| No preview after configuring                                     | Push any commit to the PR branch (runs created before the setup stay skipped)                                                   |
+| "Create the preview database branch" fails                       | The step prints Neon's message; check `NEON_API_KEY`, `NEON_PROJECT_ID` and that a branch named `preview` exists                |
+| "Branches with an expiration date cannot have child branches"    | Remove the expiration date of the `preview` branch (Neon console → Branches → `preview`)                                        |
+| A "Workers Builds" check fails with "missing a `previews` block" | The repo is connected to Cloudflare Workers Builds: disable it (Worker → Settings → Build → Disconnect), GitHub Actions deploys |
+| `wrangler deploy` fails with auth errors                         | The API token needs the "Edit Cloudflare Workers" permissions on your account                                                   |
+| Preview URL returns 500                                          | Look at the Worker logs: Cloudflare dashboard → Workers → `opdex-pr-<n>` → Logs                                                 |
+| Preview has no cards                                             | Fill the `preview` branch (stage 3 / manual step 1), then push to the PR again                                                  |
 
 ### Production
 

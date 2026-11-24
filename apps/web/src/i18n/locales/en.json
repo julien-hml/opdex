@@ -1,0 +1,25 @@
+{
+  "app": {
+    "title": "OPdex — One Piece Card Game dex",
+    "tagline": "Every One Piece Card Game set, your collection in English, Japanese and French, and Cardmarket prices."
+  },
+  "nav": {
+    "home": "Home"
+  },
+  "api": {
+    "checking": "API…",
+    "online": "API online",
+    "offline": "API offline"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "fr": "Français"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  }
+}

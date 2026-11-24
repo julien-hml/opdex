@@ -12,6 +12,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Skipped until the production environment is configured (docs/deploy.md).
+    if: vars.PUBLIC_URL != ''
     runs-on: ubuntu-latest
     environment: production
     steps:

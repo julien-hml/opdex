@@ -45,4 +45,57 @@ describe("auth", () => {
     expect(new URL(body.url).host).toBe("discord.com")
     expect(new URL(body.url).searchParams.get("client_id")).toBe("client-id")
   })
+
+  it("sends previews through the production Discord callback", async () => {
+    const app = createApp({ database: db })
+
+    const response = await app.request(
+      "/api/auth/sign-in/social",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ provider: "discord", callbackURL: "/" }),
+      },
+      {
+        ...testBindings,
+        DISCORD_CLIENT_ID: "client-id",
+        BETTER_AUTH_URL: "https://opdex-pr-12.example.workers.dev",
+        OAUTH_PROXY_URL: "https://opdex.example.com",
+        OAUTH_PROXY_SECRET: "a-proxy-secret-shared-with-production",
+      },
+    )
+    const body = (await response.json()) as { url: string }
+
+    expect(new URL(body.url).searchParams.get("redirect_uri")).toBe(
+      "https://opdex.example.com/api/auth/callback/discord",
+    )
+  })
+
+  it("lets production trust the preview origins (OAuth proxy)", async () => {
+    const app = createApp({ database: db })
+    const signInFrom = (callbackURL: string) =>
+      app.request(
+        "/api/auth/sign-in/social",
+        {
+          method: "POST",
+          // Like a browser: the origin check only applies with an Origin.
+          headers: {
+            "content-type": "application/json",
+            origin: new URL(callbackURL).origin,
+          },
+          body: JSON.stringify({ provider: "discord", callbackURL }),
+        },
+        {
+          ...testBindings,
+          DISCORD_CLIENT_ID: "client-id",
+          BETTER_AUTH_URL: "https://opdex.example.com",
+          TRUSTED_ORIGINS: "https://opdex-pr-*.example.workers.dev",
+        },
+      )
+
+    expect(
+      (await signInFrom("https://opdex-pr-12.example.workers.dev/")).status,
+    ).toBe(200)
+    expect((await signInFrom("https://evil.example.org/")).status).toBe(403)
+  })
 })

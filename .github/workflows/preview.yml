@@ -33,6 +33,30 @@ jobs:
       - name: Setup
         uses: ./.github/setup
 
+      # The Neon action only logs "status code 400": fail early with the reason.
+      - name: Check the Neon project
+        run: |
+          curl -sS -H "Authorization: Bearer $NEON_API_KEY" \
+            "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID/branches" > branches.json
+          node -e '
+            const body = JSON.parse(require("fs").readFileSync("branches.json", "utf8"))
+            if (!body.branches) {
+              console.error(`::error::Neon API: ${body.message ?? JSON.stringify(body)}`)
+              process.exit(1)
+            }
+            const names = body.branches.map((branch) => branch.name)
+            console.log(`Neon branches (${names.length}): ${names.join(", ")}`)
+            if (!names.includes(process.env.PARENT)) {
+              console.error(`::error::No Neon branch named "${process.env.PARENT}" to copy previews from (see README, PR preview deployments).`)
+              process.exit(1)
+            }
+          '
+          rm branches.json
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+          PARENT: ${{ vars.NEON_PREVIEW_PARENT_BRANCH || 'preview' }}
+
       # Branched from a parent without user data (see docs/deploy.md).
       - name: Create the preview database branch
         id: db

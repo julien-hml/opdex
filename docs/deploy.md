@@ -75,6 +75,10 @@ PR comment   preview URL      <- sticky, updated on every deploy
 Production Postgres must be on [Neon](https://neon.tech) for the database
 branches.
 
+**Quick path:** run `bash scripts/setup-previews.sh` (Git Bash on Windows) from
+the repo root. It walks through steps 1–3 below in the browser, fills the
+`preview` branch, sets the GitHub secrets and re-runs the open PR previews.
+
 1. In Neon, create a branch named `preview` **without user data** (e.g. right
    after the first `pnpm cards:import` + `pnpm prices:sync`, before anyone
    signs in, or truncate `users` on it). PR branches are copies of it.

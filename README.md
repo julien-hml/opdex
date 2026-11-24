@@ -67,6 +67,11 @@ the only provider for now. Create an app at
 E2E tests sign in through the `signIn` fixture ([apps/web/e2e/fixtures.ts](apps/web/e2e/fixtures.ts)),
 which uses Better Auth `testUtils` to create a user and a signed session cookie.
 
+## Deployment
+
+Cloudflare Workers + Hyperdrive, deployed by GitHub Actions on `main`: see
+[docs/deploy.md](docs/deploy.md).
+
 ## Tests
 
 | Command                 | What                                                     |

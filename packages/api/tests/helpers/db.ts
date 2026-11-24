@@ -7,7 +7,7 @@ const database = createDatabase(process.env.DATABASE_URL_TEST!)
 export const { db } = database
 
 // Tables wiped between tests. TRUNCATE ... CASCADE clears child tables via FKs.
-const TABLES: string[] = []
+const TABLES = ["users", "verifications"]
 
 const resetDb = async () => {
   if (TABLES.length === 0) {

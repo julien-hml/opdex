@@ -1,10 +1,12 @@
 import { createMiddleware } from "hono/factory"
+import { createAuth } from "./auth"
 import { type Database, createDatabase } from "./db"
 import { parseEnv } from "./env"
 import { fail, send } from "./lib/http/context"
 import { factory } from "./lib/http/factory"
 import { logger } from "./lib/logger/logger"
 import { healthRoutes } from "./routes/health"
+import { meRoutes } from "./routes/me"
 import type { AppEnv } from "./types/http"
 
 type CreateAppOptions = {
@@ -30,8 +32,11 @@ const contextMiddleware = ({ database }: CreateAppOptions) =>
     const env = parseEnv(ctx.env)
     const perRequest = database ? null : createDatabase(env.DATABASE_URL)
 
+    const db = database ?? perRequest!.db
+
     ctx.set("env", env)
-    ctx.set("db", database ?? perRequest!.db)
+    ctx.set("db", db)
+    ctx.set("auth", createAuth({ db, env }))
     ctx.set("send", send(ctx))
     ctx.set("fail", fail(ctx))
 
@@ -47,7 +52,11 @@ export const createApp = (options: CreateAppOptions = {}) => {
 
   app.use("*", contextMiddleware(options))
 
-  const routes = app.route("/health", healthRoutes)
+  app.on(["GET", "POST"], "/auth/*", ({ req, var: { auth } }) =>
+    auth.handler(req.raw),
+  )
+
+  const routes = app.route("/health", healthRoutes).route("/me", meRoutes)
 
   app.onError((err, ctx) => {
     logger.error({ err: String(err), path: ctx.req.path }, "Unhandled error")

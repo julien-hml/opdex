@@ -21,5 +21,12 @@
     "light": "Clair",
     "dark": "Sombre",
     "system": "Système"
+  },
+  "auth": {
+    "signIn": "Connexion",
+    "signOut": "Déconnexion",
+    "signInTitle": "Bienvenue à bord",
+    "signInSubtitle": "Connecte-toi pour suivre ta collection.",
+    "continueWithDiscord": "Continuer avec Discord"
   }
 }

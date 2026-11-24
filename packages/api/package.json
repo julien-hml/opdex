@@ -19,12 +19,14 @@
     "db:reset": "tsx scripts/db-reset.ts"
   },
   "dependencies": {
+    "better-auth": "^1.7.27",
     "drizzle-orm": "catalog:",
     "hono": "catalog:",
     "postgres": "^3.4.7",
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
     "@opdex/eslint": "workspace:*",
     "@opdex/typescript": "workspace:*",
     "@types/node": "catalog:",

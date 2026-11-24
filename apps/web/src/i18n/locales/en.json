@@ -21,5 +21,12 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signInTitle": "Welcome aboard",
+    "signInSubtitle": "Sign in to track your collection.",
+    "continueWithDiscord": "Continue with Discord"
   }
 }

@@ -1,8 +1,23 @@
 import { z } from "zod"
 import type { ApiBindings } from "./types/http"
 
+const commaSeparated = z
+  .string()
+  .default("")
+  .transform((value) =>
+    value
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean),
+  )
+
 const envSchema = z.object({
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
+  BETTER_AUTH_SECRET: z.string().min(32, "BETTER_AUTH_SECRET is required"),
+  BETTER_AUTH_URL: z.url().default("http://localhost:3000"),
+  TRUSTED_ORIGINS: commaSeparated,
+  DISCORD_CLIENT_ID: z.string().default(""),
+  DISCORD_CLIENT_SECRET: z.string().default(""),
 })
 
 export type Env = z.infer<typeof envSchema>

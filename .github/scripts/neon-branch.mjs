@@ -24,6 +24,12 @@ const neon = async (path, init = {}) => {
   const body = await response.json().catch(() => ({}))
 
   if (!response.ok) {
+    if (/expiration/u.test(body.message ?? "")) {
+      console.error(
+        `::error::Remove the expiration date of the Neon branch "${PARENT}" (Neon console → Branches → ${PARENT}).`,
+      )
+    }
+
     fail(
       `Neon API ${init.method ?? "GET"} ${path} → ${response.status}: ${body.message ?? JSON.stringify(body)}`,
     )

@@ -4,7 +4,8 @@
     "tagline": "Every One Piece Card Game set, your collection in English, Japanese and French, and Cardmarket prices."
   },
   "nav": {
-    "home": "Home"
+    "home": "Home",
+    "sets": "Sets"
   },
   "api": {
     "checking": "API…",
@@ -28,5 +29,29 @@
     "signInTitle": "Welcome aboard",
     "signInSubtitle": "Sign in to track your collection.",
     "continueWithDiscord": "Continue with Discord"
+  },
+  "sets": {
+    "title": "Sets",
+    "kicker_one": "{{count}} set",
+    "kicker_other": "{{count}} sets",
+    "cardCount_one": "{{count}} card",
+    "cardCount_other": "{{count}} cards",
+    "notReleased": "This set has not been released in {{language}}.",
+    "kinds": {
+      "booster": "Booster packs",
+      "extra": "Extra boosters",
+      "premium": "Premium boosters",
+      "starter": "Starter decks",
+      "promo": "Promos",
+      "other": "Other products"
+    }
+  },
+  "cards": {
+    "language": "Card language"
+  },
+  "cardLanguages": {
+    "en": "English",
+    "jp": "Japanese",
+    "fr": "French"
   }
 }

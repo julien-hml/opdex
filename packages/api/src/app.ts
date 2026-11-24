@@ -6,7 +6,9 @@ import { fail, send } from "./lib/http/context"
 import { factory } from "./lib/http/factory"
 import { logger } from "./lib/logger/logger"
 import { healthRoutes } from "./routes/health"
+import { imagesRoutes } from "./routes/images"
 import { meRoutes } from "./routes/me"
+import { setsRoutes } from "./routes/sets"
 import type { AppEnv } from "./types/http"
 
 type CreateAppOptions = {
@@ -56,10 +58,21 @@ export const createApp = (options: CreateAppOptions = {}) => {
     auth.handler(req.raw),
   )
 
-  const routes = app.route("/health", healthRoutes).route("/me", meRoutes)
+  const routes = app
+    .route("/health", healthRoutes)
+    .route("/me", meRoutes)
+    .route("/sets", setsRoutes)
+    .route("/images", imagesRoutes)
 
   app.onError((err, ctx) => {
-    logger.error({ err: String(err), path: ctx.req.path }, "Unhandled error")
+    logger.error(
+      {
+        err: String(err),
+        cause: err.cause instanceof Error ? err.cause.message : null,
+        path: ctx.req.path,
+      },
+      "Unhandled error",
+    )
 
     return fail(ctx)("internalError")
   })

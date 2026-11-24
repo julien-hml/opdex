@@ -25,8 +25,26 @@ cp .env.example .env         # local config (matches docker defaults)
 pnpm env-symlink             # symlink .env to apps and packages
 pnpm docker:up               # start Postgres (dev :5432, test :5433)
 pnpm db:migrate              # create tables
+pnpm db:seed                 # small card fixture (or `pnpm cards:import` for everything)
 pnpm dev                     # http://localhost:3000
 ```
+
+## Card data
+
+Cards come from [punk-records](https://github.com/buhbbl/punk-records), a
+dataset generated from the official Bandai card lists in English, Japanese and
+French. `pnpm cards:import` loads all of it (idempotent upserts, print ids stay
+stable), `pnpm db:seed` loads a small committed fixture
+([packages/api/fixtures](packages/api/fixtures/punk-records)).
+
+- **set** — a product (OP-01, ST-10, EB-02…) shared by every language
+- **card** — gameplay identity (`OP01-001`)
+- **print** — a printing of a card: base, parallels `_p1…`, reprints `_r1…`
+- **localization** — name, text and image of a print in one language, and the
+  set it was released in for that language
+
+Official images send `Cross-Origin-Resource-Policy: same-site`, so they are
+served through `/api/images/:lang/:file` (edge-cached).
 
 ## Authentication
 

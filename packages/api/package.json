@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./index.ts"
+    ".": "./index.ts",
+    "./constants": "./src/lib/cards/constants.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -16,9 +17,12 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "db:reset": "tsx scripts/db-reset.ts"
+    "db:reset": "tsx scripts/db-reset.ts",
+    "cards:import": "tsx scripts/import-cards.ts",
+    "db:seed": "tsx scripts/import-cards.ts --fixture"
   },
   "dependencies": {
+    "@hono/zod-validator": "^0.9.1",
     "better-auth": "^1.7.27",
     "drizzle-orm": "catalog:",
     "hono": "catalog:",

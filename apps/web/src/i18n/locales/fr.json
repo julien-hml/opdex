@@ -4,7 +4,8 @@
     "tagline": "Toutes les extensions du One Piece Card Game, ta collection en anglais, japonais et français, et les prix Cardmarket."
   },
   "nav": {
-    "home": "Accueil"
+    "home": "Accueil",
+    "sets": "Extensions"
   },
   "api": {
     "checking": "API…",
@@ -28,5 +29,29 @@
     "signInTitle": "Bienvenue à bord",
     "signInSubtitle": "Connecte-toi pour suivre ta collection.",
     "continueWithDiscord": "Continuer avec Discord"
+  },
+  "sets": {
+    "title": "Extensions",
+    "kicker_one": "{{count}} extension",
+    "kicker_other": "{{count}} extensions",
+    "cardCount_one": "{{count}} carte",
+    "cardCount_other": "{{count}} cartes",
+    "notReleased": "Cette extension n’est pas sortie en {{language}}.",
+    "kinds": {
+      "booster": "Boosters",
+      "extra": "Boosters extra",
+      "premium": "Boosters premium",
+      "starter": "Decks de démarrage",
+      "promo": "Promos",
+      "other": "Autres produits"
+    }
+  },
+  "cards": {
+    "language": "Langue des cartes"
+  },
+  "cardLanguages": {
+    "en": "anglais",
+    "jp": "japonais",
+    "fr": "français"
   }
 }

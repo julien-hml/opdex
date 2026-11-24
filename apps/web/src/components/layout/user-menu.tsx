@@ -21,7 +21,12 @@ export const UserMenu = () => {
 
   if (!me) {
     return (
-      <Button size="sm" render={<Link to="/sign-in" />} data-testid="sign-in">
+      <Button
+        size="sm"
+        nativeButton={false}
+        render={<Link to="/sign-in" />}
+        data-testid="sign-in"
+      >
         {t("auth.signIn")}
       </Button>
     )

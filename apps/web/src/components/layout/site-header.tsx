@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 import { LanguageSwitcher } from "./language-switcher"
 import { ThemeToggle } from "./theme-toggle"
+import { UserMenu } from "./user-menu"
 
 const NAV_LINKS = [{ to: "/", key: "nav.home", exact: true }] as const
 
@@ -32,6 +33,7 @@ export const SiteHeader = () => {
         <div className="ml-auto flex items-center gap-1">
           <LanguageSwitcher />
           <ThemeToggle />
+          <UserMenu />
         </div>
       </div>
     </header>

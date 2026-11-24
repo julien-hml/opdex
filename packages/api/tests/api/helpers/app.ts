@@ -1,3 +1,5 @@
+import { faker } from "@faker-js/faker"
+import type { AuthUser } from "../../../src/auth"
 import type { Database } from "../../../src/db"
 import type { ApiBindings } from "../../../src/types/http"
 
@@ -7,4 +9,16 @@ export const testDatabase = {} as Database
 
 export const testEnv: ApiBindings = {
   DATABASE_URL: "postgresql://opdex:opdex@localhost:5433/opdex_test",
+  BETTER_AUTH_SECRET: "test-secret-that-is-at-least-32-characters-long",
 }
+
+export const buildAuthUser = (overrides: Partial<AuthUser> = {}): AuthUser => ({
+  id: faker.string.uuid(),
+  name: faker.person.fullName(),
+  email: faker.internet.email(),
+  emailVerified: true,
+  image: faker.image.avatar(),
+  createdAt: new Date(),
+  updatedAt: new Date(),
+  ...overrides,
+})

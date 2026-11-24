@@ -11,6 +11,7 @@ import { SiteHeader } from "@/components/layout/site-header"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { createI18n, resources } from "@/i18n"
 import { getPreferences } from "@/lib/preferences"
+import { meQuery } from "@/lib/queries/me"
 import { themeScript } from "@/lib/theme"
 import appCss from "@/styles.css?url"
 
@@ -60,7 +61,11 @@ const RootComponent = () => (
 )
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-  beforeLoad: () => ({ preferences: getPreferences() }),
+  beforeLoad: async ({ context }) => {
+    await context.queryClient.ensureQueryData(meQuery)
+
+    return { preferences: getPreferences() }
+  },
   head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },

@@ -28,6 +28,17 @@ pnpm db:migrate              # create tables
 pnpm dev                     # http://localhost:3000
 ```
 
+## Authentication
+
+[Better Auth](https://better-auth.com) is mounted at `/api/auth/*` with Discord as
+the only provider for now. Create an app at
+<https://discord.com/developers/applications>, add the redirect
+`http://localhost:3000/api/auth/callback/discord` and fill `DISCORD_CLIENT_ID` /
+`DISCORD_CLIENT_SECRET` in `.env`. All ids (users, sessions, accounts…) are uuids.
+
+E2E tests sign in through the `signIn` fixture ([apps/web/e2e/fixtures.ts](apps/web/e2e/fixtures.ts)),
+which uses Better Auth `testUtils` to create a user and a signed session cookie.
+
 ## Tests
 
 | Command                 | What                                                     |

@@ -1,4 +1,8 @@
 import { defineConfig, devices } from "@playwright/test"
+import { config } from "dotenv"
+
+// Same .env as the Worker (apps/web/.env), then the repo root one.
+config({ path: [".env", "../../.env"], quiet: true })
 
 const PORT = 3000
 const baseURL = `http://localhost:${PORT}`

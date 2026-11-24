@@ -1,0 +1,60 @@
+import { Link } from "@tanstack/react-router"
+import { LogOutIcon } from "lucide-react"
+import { useTranslation } from "react-i18next"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { useMe, useSignOut } from "@/hooks/use-me"
+
+export const UserMenu = () => {
+  const { t } = useTranslation()
+  const me = useMe()
+  const signOut = useSignOut()
+
+  if (!me) {
+    return (
+      <Button size="sm" render={<Link to="/sign-in" />} data-testid="sign-in">
+        {t("auth.signIn")}
+      </Button>
+    )
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-full"
+            aria-label={me.name}
+            data-testid="user-menu"
+          />
+        }
+      >
+        <Avatar className="size-8">
+          {me.image ? <AvatarImage src={me.image} alt="" /> : null}
+          <AvatarFallback>{me.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+        </Avatar>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-52">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="truncate">{me.name}</DropdownMenuLabel>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => void signOut()}>
+          <LogOutIcon className="size-4" />
+          {t("auth.signOut")}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}

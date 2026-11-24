@@ -30,4 +30,14 @@ export default [
       },
     },
   },
+  {
+    // TanStack Router control flow: `throw redirect()` / `throw notFound()`.
+    files: ["src/routes/**"],
+    rules: { "@typescript-eslint/only-throw-error": "off" },
+  },
+  {
+    // Playwright fixtures receive a `use` callback, not the React hook.
+    files: ["e2e/**", "screenshots/**"],
+    rules: { "react-hooks/rules-of-hooks": "off" },
+  },
 ]

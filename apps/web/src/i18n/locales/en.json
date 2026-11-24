@@ -6,7 +6,8 @@
   "nav": {
     "home": "Home",
     "sets": "Sets",
-    "cards": "Card list"
+    "cards": "Card list",
+    "collection": "Collection"
   },
   "api": {
     "checking": "API…",
@@ -106,5 +107,27 @@
     "effect": "Effect",
     "trigger": "Trigger",
     "prints": "Prints"
+  },
+  "collection": {
+    "title": "My collection",
+    "kicker": "Your binder",
+    "unique": "Cards",
+    "copies": "Copies",
+    "duplicatesLabel": "Duplicates",
+    "add": "Add a copy",
+    "remove": "Remove a copy",
+    "duplicates_one": "+{{count}} duplicate",
+    "duplicates_other": "+{{count}} duplicates",
+    "signInToTrack": "Sign in to track this card",
+    "completion": "{{code}} completion",
+    "views": {
+      "sets": "Sets",
+      "cards": "All my cards",
+      "duplicates": "Duplicates"
+    },
+    "empty": {
+      "cards": "No card in this language yet. Open a card and press +.",
+      "duplicates": "No duplicates in this language."
+    }
   }
 }

@@ -7,13 +7,19 @@ type CardGridProps = {
   cards: CardSummary[]
   // The print open in the detail dialog (its tile gives up its transition name).
   selected?: string
+  // Copies owned per print id (signed-in users).
+  quantities?: Record<string, number>
 }
 
 // Shared element: the tile image and the detail image carry the same
 // `view-transition-name`, so opening a card morphs it into the dialog.
 export const cardTransitionName = (printId: string) => `card-${printId}`
 
-export const CardGrid = ({ cards, selected }: CardGridProps) => (
+export const CardGrid = ({
+  cards,
+  selected,
+  quantities = {},
+}: CardGridProps) => (
   <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
     {cards.map((card, index) => (
       <li
@@ -39,6 +45,7 @@ export const CardGrid = ({ cards, selected }: CardGridProps) => (
           <CardTile
             card={card}
             index={index}
+            quantity={quantities[card.printId]}
             transitionName={
               card.printId === selected
                 ? null

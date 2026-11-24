@@ -6,6 +6,7 @@ import { CardGrid } from "@/components/cards/card-grid"
 import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
 import { CardDetailDialog } from "@/components/cards/detail/card-detail-dialog"
 import { PageTitle } from "@/components/layout/page-title"
+import { useOwnedQuantities } from "@/hooks/use-owned"
 import { usePreferences } from "@/hooks/use-preferences"
 import { ApiError } from "@/lib/api"
 import {
@@ -26,6 +27,7 @@ const SetPage = () => {
   const lang = search.lang ?? defaultCardLanguage(locale)
   const { data: set } = useSuspenseQuery(setQuery(code, lang))
   const { data: sets } = useSuspenseQuery(setsQuery)
+  const owned = useOwnedQuantities(lang)
   const counts = sets.find((s) => s.code === code)?.cardCounts ?? {}
 
   return (
@@ -57,7 +59,11 @@ const SetPage = () => {
         </p>
       ) : (
         <div className="pt-6">
-          <CardGrid cards={set.cards} selected={search.card} />
+          <CardGrid
+            cards={set.cards}
+            selected={search.card}
+            quantities={owned}
+          />
         </div>
       )}
       <CardDetailDialog

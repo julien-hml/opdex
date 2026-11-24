@@ -6,7 +6,8 @@
   "nav": {
     "home": "Accueil",
     "sets": "Extensions",
-    "cards": "La cardlist"
+    "cards": "La cardlist",
+    "collection": "Mon classeur"
   },
   "api": {
     "checking": "API…",
@@ -106,5 +107,27 @@
     "effect": "Effet",
     "trigger": "Déclenchement",
     "prints": "Versions"
+  },
+  "collection": {
+    "title": "Mon classeur",
+    "kicker": "Ta collection",
+    "unique": "Cartes",
+    "copies": "Exemplaires",
+    "duplicatesLabel": "Doubles",
+    "add": "Ajouter un exemplaire",
+    "remove": "Retirer un exemplaire",
+    "duplicates_one": "+{{count}} double",
+    "duplicates_other": "+{{count}} doubles",
+    "signInToTrack": "Connecte-toi pour suivre cette carte",
+    "completion": "Progression {{code}}",
+    "views": {
+      "sets": "Extensions",
+      "cards": "Toutes mes cartes",
+      "duplicates": "Doubles"
+    },
+    "empty": {
+      "cards": "Aucune carte dans cette langue. Ouvre une carte et appuie sur +.",
+      "duplicates": "Aucun double dans cette langue."
+    }
   }
 }

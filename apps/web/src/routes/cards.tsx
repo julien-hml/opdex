@@ -8,6 +8,7 @@ import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
 import { CardDetailDialog } from "@/components/cards/detail/card-detail-dialog"
 import { PageTitle } from "@/components/layout/page-title"
 import { Button } from "@/components/ui/button"
+import { useOwnedQuantities } from "@/hooks/use-owned"
 import { usePreferences } from "@/hooks/use-preferences"
 import { parseCardListSearch } from "@/lib/card-search"
 import { defaultCardLanguage } from "@/lib/cards"
@@ -24,6 +25,7 @@ const CardsPage = () => {
   const cards = query.data.pages.flatMap((page) => page.items)
   const total = query.data.pages[0]?.total ?? 0
   const sentinel = useRef<HTMLDivElement>(null)
+  const owned = useOwnedQuantities(lang)
 
   const onFiltersChange = useCallback(
     (patch: Record<string, string | null>) =>
@@ -87,7 +89,7 @@ const CardsPage = () => {
             {t("cards.empty")}
           </p>
         ) : (
-          <CardGrid cards={cards} selected={card} />
+          <CardGrid cards={cards} selected={card} quantities={owned} />
         )}
         <div ref={sentinel} className="flex justify-center pt-8">
           {query.hasNextPage ? (

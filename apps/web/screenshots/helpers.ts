@@ -16,5 +16,16 @@ export const gotoHydrated = async (page: Page, url: string) => {
 export const capture = async (page: Page, name: string) => {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForLoadState("networkidle")
+  // Let entrance animations and in-viewport images finish.
+  await page.evaluate(() =>
+    Promise.all(
+      document.getAnimations().map((animation) => animation.finished),
+    ),
+  )
+  await page.waitForFunction(() =>
+    [...document.images]
+      .filter((image) => image.getBoundingClientRect().top < window.innerHeight)
+      .every((image) => image.complete),
+  )
   await page.screenshot({ path: path.join(OUTPUT_DIR, `${name}.png`) })
 }

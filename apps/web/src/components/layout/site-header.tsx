@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { to: "/", key: "nav.home", exact: true },
   { to: "/cards", key: "nav.cards", exact: false },
   { to: "/sets", key: "nav.sets", exact: false },
+  { to: "/collection", key: "nav.collection", exact: false },
 ] as const
 
 export const SiteHeader = () => {

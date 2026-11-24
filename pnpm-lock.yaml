@@ -138,6 +138,9 @@ importers:
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(kysely@0.29.9)(postgres@3.4.9)
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(jiti@2.7.0)

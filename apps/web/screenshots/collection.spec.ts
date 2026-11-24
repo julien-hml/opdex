@@ -1,0 +1,53 @@
+import { createDatabase, parseEnv } from "@opdex/api"
+import { sql } from "drizzle-orm"
+import { expect, test } from "../e2e/fixtures"
+import { capture, gotoHydrated } from "./helpers"
+
+// Fills the screenshot user's binder straight in the database: a few sets
+// Partially collected in French, with some duplicates.
+const fillCollection = async (userId: string) => {
+  const env = parseEnv({
+    DATABASE_URL: process.env.DATABASE_URL,
+    BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
+  })
+  const database = createDatabase(env.DATABASE_URL)
+
+  await database.db.execute(sql`
+    insert into collection_items (user_id, print_id, language, quantity)
+    select ${userId}, l.print_id, 'fr', 1 + (row_number() over () % 3 = 0)::int
+    from card_print_localizations l
+    join sets s on s.id = l.set_id
+    where l.language = 'fr'
+      and (s.code = 'OP-09' or (s.code in ('OP-10', 'ST-15') and random() < 0.4))
+    on conflict do nothing
+  `)
+  await database.close()
+}
+
+test.use({ colorScheme: "dark", locale: "fr-FR", stubImages: false })
+
+test("collection: set completion", async ({ page, signIn }) => {
+  const user = await signIn("Nami")
+
+  await fillCollection(user.id)
+  await gotoHydrated(page, "/collection?lang=fr")
+  await expect(page.getByTestId("set-progress").first()).toBeVisible()
+  await capture(page, "collection-sets")
+
+  await page.getByTestId("view-duplicates").click()
+  await expect(page.getByTestId("card-tile").first()).toBeVisible()
+  await capture(page, "collection-duplicates")
+})
+
+test("collection: controls in the card detail", async ({ page, signIn }) => {
+  await signIn("Zoro")
+  await gotoHydrated(page, "/sets/OP-09?lang=fr")
+  await page.getByTestId("card-tile").first().click()
+  const french = page.getByTestId("collection-fr")
+
+  await french.getByRole("button", { name: "Ajouter un exemplaire" }).click()
+  await french.getByRole("button", { name: "Ajouter un exemplaire" }).click()
+  await expect(page.getByTestId("quantity-fr")).toHaveText("2")
+  await page.waitForTimeout(500)
+  await capture(page, "collection-detail")
+})

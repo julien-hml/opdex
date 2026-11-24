@@ -31,6 +31,14 @@ type ResultOf<TResponse> = TResponse extends {
     : never
   : never
 
+type MetaOf<TResponse> = TResponse extends {
+  json: () => Promise<infer TBody>
+}
+  ? TBody extends { meta: infer TMeta }
+    ? TMeta
+    : never
+  : never
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -52,4 +60,22 @@ export const unwrap = async <TResponse extends JsonResponse>(
   }
 
   return body.result as ResultOf<TResponse>
+}
+
+// Same as unwrap, keeping the `meta` (pagination…) next to the result.
+export const unwrapWithMeta = async <TResponse extends JsonResponse>(
+  response: Promise<TResponse>,
+) => {
+  const res = await response
+  const body = (await res.json()) as {
+    result?: unknown
+    meta?: unknown
+    key?: string
+  }
+
+  if (!res.ok) {
+    throw new ApiError(res.status, body.key ?? "UNKNOWN")
+  }
+
+  return body as { result: ResultOf<TResponse>; meta: MetaOf<TResponse> }
 }

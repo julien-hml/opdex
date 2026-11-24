@@ -2,13 +2,32 @@ import { createAuth, createDatabase, parseEnv } from "@opdex/api"
 import { test as base, expect } from "@playwright/test"
 import { testUtils } from "better-auth/plugins"
 
+// 1x1 transparent PNG served instead of the official card images.
+const BLANK_PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+  "base64",
+)
+
 type Fixtures = {
+  // Card images go through /api/images to the official CDN: stub them so the
+  // Suite never depends on (or waits for) a third-party site.
+  stubCardImages: null
+
   // Creates a fresh user + session in the dev database (the one the Worker
   // Uses) and adds the signed session cookie, skipping the Discord OAuth dance.
   signIn: (name?: string) => Promise<{ id: string; name: string }>
 }
 
 export const test = base.extend<Fixtures>({
+  stubCardImages: [
+    async ({ page }, use) => {
+      await page.route("**/api/images/**", (route) =>
+        route.fulfill({ contentType: "image/png", body: BLANK_PNG }),
+      )
+      await use(null)
+    },
+    { auto: true },
+  ],
   signIn: async ({ context }, use) => {
     const env = parseEnv({
       DATABASE_URL: process.env.DATABASE_URL,

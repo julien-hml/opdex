@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CardsRouteImport } from './routes/cards'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SetsIndexRouteImport } from './routes/sets/index'
 import { Route as SetsCodeRouteImport } from './routes/sets/$code'
@@ -17,6 +18,11 @@ import { Route as SetsCodeRouteImport } from './routes/sets/$code'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CardsRoute = CardsRouteImport.update({
+  id: '/cards',
+  path: '/cards',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignInRoute = SignInRouteImport.update({
@@ -37,12 +43,14 @@ const SetsCodeRoute = SetsCodeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cards': typeof CardsRoute
   '/sign-in': typeof SignInRoute
   '/sets/$code': typeof SetsCodeRoute
   '/sets/': typeof SetsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cards': typeof CardsRoute
   '/sign-in': typeof SignInRoute
   '/sets/$code': typeof SetsCodeRoute
   '/sets': typeof SetsIndexRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cards': typeof CardsRoute
   '/sign-in': typeof SignInRoute
   '/sets/$code': typeof SetsCodeRoute
   '/sets/': typeof SetsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign-in' | '/sets/$code' | '/sets/'
+  fullPaths: '/' | '/cards' | '/sign-in' | '/sets/$code' | '/sets/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sign-in' | '/sets/$code' | '/sets'
-  id: '__root__' | '/' | '/sign-in' | '/sets/$code' | '/sets/'
+  to: '/' | '/cards' | '/sign-in' | '/sets/$code' | '/sets'
+  id: '__root__' | '/' | '/cards' | '/sign-in' | '/sets/$code' | '/sets/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CardsRoute: typeof CardsRoute
   SignInRoute: typeof SignInRoute
   SetsCodeRoute: typeof SetsCodeRoute
   SetsIndexRoute: typeof SetsIndexRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cards': {
+      id: '/cards'
+      path: '/cards'
+      fullPath: '/cards'
+      preLoaderRoute: typeof CardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sign-in': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CardsRoute: CardsRoute,
   SignInRoute: SignInRoute,
   SetsCodeRoute: SetsCodeRoute,
   SetsIndexRoute: SetsIndexRoute,

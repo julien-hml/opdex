@@ -35,3 +35,9 @@ export const COLORS = [
   "Black",
   "Yellow",
 ] as const
+
+export type Rarity = (typeof RARITIES)[number]
+
+export type Category = (typeof CATEGORIES)[number]
+
+export type Color = (typeof COLORS)[number]

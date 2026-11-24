@@ -5,7 +5,8 @@
   },
   "nav": {
     "home": "Home",
-    "sets": "Sets"
+    "sets": "Sets",
+    "cards": "Card list"
   },
   "api": {
     "checking": "API…",
@@ -47,11 +48,63 @@
     }
   },
   "cards": {
-    "language": "Card language"
+    "language": "Card language",
+    "title": "Card list",
+    "kicker": "Every print, every language",
+    "empty": "No card matches these filters.",
+    "loadMore": "Load more"
   },
   "cardLanguages": {
     "en": "English",
     "jp": "Japanese",
     "fr": "French"
+  },
+  "filters": {
+    "search": "Search a card or a number…",
+    "all": "All",
+    "set": "Set",
+    "color": "Color",
+    "category": "Type",
+    "rarity": "Rarity",
+    "clear": "Clear"
+  },
+  "categories": {
+    "Leader": "Leader",
+    "Character": "Character",
+    "Event": "Event",
+    "Stage": "Stage"
+  },
+  "colors": {
+    "Red": "Red",
+    "Green": "Green",
+    "Blue": "Blue",
+    "Purple": "Purple",
+    "Black": "Black",
+    "Yellow": "Yellow"
+  },
+  "rarities": {
+    "Leader": "Leader",
+    "Common": "Common",
+    "Uncommon": "Uncommon",
+    "Rare": "Rare",
+    "SuperRare": "Super rare",
+    "SecretRare": "Secret rare",
+    "TreasureRare": "Treasure rare",
+    "Special": "Special",
+    "Promo": "Promo"
+  },
+  "detail": {
+    "title": "Card",
+    "close": "Close",
+    "previous": "Previous card",
+    "next": "Next card",
+    "cost": "Cost",
+    "life": "Life",
+    "power": "Power",
+    "counter": "Counter",
+    "types": "Types",
+    "effect": "Effect",
+    "trigger": "Trigger",
+    "prints": "Prints"
   }
 }

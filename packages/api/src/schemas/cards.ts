@@ -1,5 +1,10 @@
 import { z } from "zod"
-import { CARD_LANGUAGES } from "../lib/cards/constants"
+import {
+  CARD_LANGUAGES,
+  CATEGORIES,
+  COLORS,
+  RARITIES,
+} from "../lib/cards/constants"
 
 export const cardLanguageSchema = z.enum(CARD_LANGUAGES)
 
@@ -9,4 +14,20 @@ export const languageQuerySchema = z.object({
 
 export const setCodeParamSchema = z.object({
   code: z.string().min(1).max(32),
+})
+
+const optionalFilter = z.string().trim().min(1).max(64).optional()
+
+export const cardSearchQuerySchema = languageQuerySchema.extend({
+  q: z.string().trim().max(100).optional(),
+  set: optionalFilter,
+  color: z.enum(COLORS).optional(),
+  category: z.enum(CATEGORIES).optional(),
+  rarity: z.enum(RARITIES).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(60),
+})
+
+export const printIdParamSchema = z.object({
+  printId: z.uuid(),
 })

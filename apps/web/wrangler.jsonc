@@ -21,4 +21,12 @@
       "localConnectionString": "postgresql://opdex:opdex@localhost:5432/opdex",
     },
   ],
+  "env": {
+    // PR previews (.github/workflows/preview.yml): one Worker per PR, deployed
+    // With --name opdex-pr-<n>, talking to its Neon branch through the
+    // DATABASE_URL secret (no Hyperdrive), and no cron.
+    "preview": {
+      "triggers": { "crons": [] },
+    },
+  },
 }

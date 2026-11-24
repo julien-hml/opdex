@@ -11,6 +11,8 @@ export type ApiBindings = {
   TRUSTED_ORIGINS?: string
   DISCORD_CLIENT_ID?: string
   DISCORD_CLIENT_SECRET?: string
+  OAUTH_PROXY_URL?: string
+  OAUTH_PROXY_SECRET?: string
 }
 
 export type AppEnv = {

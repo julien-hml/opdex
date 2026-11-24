@@ -1,5 +1,6 @@
 import { type BetterAuthPlugin, betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
+import { oAuthProxy } from "better-auth/plugins"
 import type { Database } from "../db"
 import * as schema from "../db/schema/auth"
 import type { Env } from "../env"
@@ -10,6 +11,18 @@ type CreateAuthOptions<TPlugins extends BetterAuthPlugin[]> = {
   // Extra plugins, e.g. `testUtils()` in tests and e2e setup.
   plugins?: TPlugins
 }
+
+// OAuth providers only accept registered redirect URLs, so PR previews send
+// The Discord callback to production, which hands the session back to them.
+const oAuthProxyPlugins = (env: Env): BetterAuthPlugin[] =>
+  env.OAUTH_PROXY_URL
+    ? [
+        oAuthProxy({
+          productionURL: env.OAUTH_PROXY_URL,
+          ...(env.OAUTH_PROXY_SECRET ? { secret: env.OAUTH_PROXY_SECRET } : {}),
+        }),
+      ]
+    : []
 
 // Built per request on Workers (bindings and the DB client are per request).
 export const createAuth = <TPlugins extends BetterAuthPlugin[] = []>({
@@ -29,11 +42,17 @@ export const createAuth = <TPlugins extends BetterAuthPlugin[] = []>({
     }),
     advanced: {
       database: { generateId: "uuid" },
+      // Better Auth skips origin checks under test runners: keep them on so
+      // Tests exercise the same CSRF / trusted-origin rules as production.
+      disableOriginCheck: false,
     },
     socialProviders: {
       discord: {
         clientId: env.DISCORD_CLIENT_ID,
         clientSecret: env.DISCORD_CLIENT_SECRET,
+        ...(env.OAUTH_PROXY_URL
+          ? { redirectURI: `${env.OAUTH_PROXY_URL}/api/auth/callback/discord` }
+          : {}),
       },
     },
     session: {
@@ -41,7 +60,7 @@ export const createAuth = <TPlugins extends BetterAuthPlugin[] = []>({
       // For 5 minutes before the session row is checked again.
       cookieCache: { enabled: true, maxAge: 5 * 60 },
     },
-    plugins,
+    plugins: [...plugins, ...oAuthProxyPlugins(env)] as TPlugins,
   })
 
 export type Auth = ReturnType<typeof createAuth<[]>>

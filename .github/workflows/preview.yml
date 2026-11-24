@@ -33,15 +33,16 @@ jobs:
       - name: Setup
         uses: ./.github/setup
 
-      # Branched from a parent without user data (see docs/deploy.md).
+      # Branched from a parent without user data (see docs/deploy.md). Reused
+      # on later pushes, so data created while testing the preview survives.
       - name: Create the preview database branch
         id: db
-        uses: neondatabase/create-branch-action@v6
-        with:
-          project_id: ${{ vars.NEON_PROJECT_ID }}
-          parent_branch: ${{ vars.NEON_PREVIEW_PARENT_BRANCH || 'preview' }}
-          branch_name: ${{ env.DB_BRANCH }}
-          api_key: ${{ secrets.NEON_API_KEY }}
+        run: node .github/scripts/neon-branch.mjs
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+          PARENT: ${{ vars.NEON_PREVIEW_PARENT_BRANCH || 'preview' }}
+          BRANCH: ${{ env.DB_BRANCH }}
 
       - name: Migrate and seed the preview database
         run: |
@@ -142,11 +143,17 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Delete the preview database branch
-        uses: neondatabase/delete-branch-action@v3
-        with:
-          project_id: ${{ vars.NEON_PROJECT_ID }}
-          branch: ${{ env.DB_BRANCH }}
-          api_key: ${{ secrets.NEON_API_KEY }}
+        run: |
+          api="https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID/branches"
+          id=$(curl -sSf -H "Authorization: Bearer $NEON_API_KEY" "$api" |
+            jq -r --arg name "$DB_BRANCH" '.branches[] | select(.name == $name) | .id')
+          if [ -n "$id" ]; then
+            curl -sSf -X DELETE -H "Authorization: Bearer $NEON_API_KEY" "$api/$id" > /dev/null
+            echo "Deleted Neon branch $DB_BRANCH ($id)"
+          fi
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
 
       - name: Update the preview comment
         uses: marocchino/sticky-pull-request-comment@v2

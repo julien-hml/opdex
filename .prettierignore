@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+**/dist
+.turbo
+data
+packages/api/drizzle
+apps/web/src/routeTree.gen.ts
+apps/web/worker-configuration.d.ts
+apps/web/.wrangler
+apps/web/playwright-report
+apps/web/test-results
+pnpm-lock.yaml
+.husky/_

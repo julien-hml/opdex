@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: opdex-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-opdex}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-opdex}
+      POSTGRES_DB: ${POSTGRES_DB:-opdex}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-opdex} -d ${POSTGRES_DB:-opdex}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-test:
+    image: postgres:18
+    container_name: opdex-postgres-test
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_TEST_USER:-opdex}
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:-opdex}
+      POSTGRES_DB: ${POSTGRES_TEST_DB:-opdex_test}
+    ports:
+      - "${POSTGRES_TEST_PORT:-5433}:5432"
+    volumes:
+      - ./data/postgres-test:/var/lib/postgresql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_TEST_USER:-opdex} -d ${POSTGRES_TEST_DB:-opdex_test}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10

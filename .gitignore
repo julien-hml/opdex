@@ -1,0 +1,33 @@
+# deps
+node_modules/
+
+# turbo
+.turbo/
+
+# build output
+dist/
+.output/
+.wrangler/
+
+# docker data (postgres)
+data/
+
+# env
+.env
+.env.production
+**/.env
+.dev.vars
+**/.dev.vars
+
+# tests
+playwright-report/
+test-results/
+blob-report/
+
+# logs
+*.log
+
+# misc
+.DS_Store
+.claude
+CLAUDE.md

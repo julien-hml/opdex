@@ -1,0 +1,884 @@
+[
+ {
+  "attributes": [
+   "Slash"
+  ],
+  "block_number": 1,
+  "category": "Leader",
+  "colors": [
+   "Red"
+  ],
+  "cost": 5,
+  "counter": null,
+  "effect": "【ドン‼×1】【自分のターン中】自分のキャラすべてを、パワー+1000。",
+  "id": "OP01-001",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-001.png?260828",
+  "img_url": "../images/cardlist/card/OP01-001.png?260828",
+  "name": "ロロノア・ゾロ",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Leader",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Slash"
+  ],
+  "block_number": 1,
+  "category": "Leader",
+  "colors": [
+   "Red"
+  ],
+  "cost": 5,
+  "counter": null,
+  "effect": "【ドン‼×1】【自分のターン中】自分のキャラすべてを、パワー+1000。",
+  "id": "OP01-001_p2",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-001_p2.png?260828",
+  "img_url": "../images/cardlist/card/OP01-001_p2.png?260828",
+  "name": "ロロノア・ゾロ",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Leader",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Slash"
+  ],
+  "block_number": 1,
+  "category": "Leader",
+  "colors": [
+   "Red",
+   "Green"
+  ],
+  "cost": 4,
+  "counter": null,
+  "effect": "【起動メイン】【ターン1回】②(コストエリアのドン‼を指定の数レストにできる)：自分のキャラが5枚いる場合、自分のキャラ1枚を、持ち主の手札に戻し、自分の手札から、戻したキャラと異なる色のコスト5以下のキャラカード1枚までを、登場させる。",
+  "id": "OP01-002",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-002.png?260828",
+  "img_url": "../images/cardlist/card/OP01-002.png?260828",
+  "name": "トラファルガー・ロー",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Leader",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "ハートの海賊団"
+  ]
+ },
+ {
+  "attributes": [
+   "Slash"
+  ],
+  "block_number": 1,
+  "category": "Leader",
+  "colors": [
+   "Red",
+   "Green"
+  ],
+  "cost": 4,
+  "counter": null,
+  "effect": "【起動メイン】【ターン1回】②(コストエリアのドン‼を指定の数レストにできる)：自分のキャラが5枚いる場合、自分のキャラ1枚を、持ち主の手札に戻し、自分の手札から、戻したキャラと異なる色のコスト5以下のキャラカード1枚までを、登場させる。",
+  "id": "OP01-002_p1",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-002_p1.png?260828",
+  "img_url": "../images/cardlist/card/OP01-002_p1.png?260828",
+  "name": "トラファルガー・ロー",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Leader",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "ハートの海賊団"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Leader",
+  "colors": [
+   "Red",
+   "Green"
+  ],
+  "cost": 4,
+  "counter": null,
+  "effect": "【起動メイン】【ターン1回】④(コストエリアのドン‼を指定の数レストにできる)：自分のコスト5以下の特徴《超新星》か《麦わらの一味》を持つキャラ1枚までを、アクティブにし、そのキャラを、このターン中、パワー+1000。",
+  "id": "OP01-003",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-003.png?260828",
+  "img_url": "../images/cardlist/card/OP01-003.png?260828",
+  "name": "モンキー・D・ルフィ",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Leader",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Leader",
+  "colors": [
+   "Red",
+   "Green"
+  ],
+  "cost": 4,
+  "counter": null,
+  "effect": "【起動メイン】【ターン1回】④(コストエリアのドン‼を指定の数レストにできる)：自分のコスト5以下の特徴《超新星》か《麦わらの一味》を持つキャラ1枚までを、アクティブにし、そのキャラを、このターン中、パワー+1000。",
+  "id": "OP01-003_p1",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-003_p1.png?260828",
+  "img_url": "../images/cardlist/card/OP01-003_p1.png?260828",
+  "name": "モンキー・D・ルフィ",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Leader",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Ranged"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 2000,
+  "effect": "【ドン‼×1】【自分のターン中】【ターン1回】相手がイベントを発動した時、カード1枚を引く。",
+  "id": "OP01-004",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-004.png?260828",
+  "img_url": "../images/cardlist/card/OP01-004.png?260828",
+  "name": "ウソップ",
+  "pack_id": "550101",
+  "power": 3000,
+  "rarity": "Rare",
+  "trigger": null,
+  "types": [
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Special"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 4,
+  "counter": null,
+  "effect": "【登場時】自分のトラッシュの「ウタ」以外のコスト3以下の赤のキャラカード1枚までを、手札に加える。",
+  "id": "OP01-005",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-005.png?260828",
+  "img_url": "../images/cardlist/card/OP01-005.png?260828",
+  "name": "ウタ",
+  "pack_id": "550101",
+  "power": 4000,
+  "rarity": "Rare",
+  "trigger": null,
+  "types": [
+   "FILM"
+  ]
+ },
+ {
+  "attributes": [
+   "Special"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 1,
+  "counter": 2000,
+  "effect": "【登場時】相手のキャラ1枚までを、このターン中、パワー-2000。",
+  "id": "OP01-006",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-006.png?260828",
+  "img_url": "../images/cardlist/card/OP01-006.png?260828",
+  "name": "お玉",
+  "pack_id": "550101",
+  "power": null,
+  "rarity": "Uncommon",
+  "trigger": null,
+  "types": [
+   "ワノ国"
+  ]
+ },
+ {
+  "attributes": [
+   "Special"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 3,
+  "counter": 1000,
+  "effect": "【KO時】相手のパワー4000以下のキャラ1枚までを、KOする。",
+  "id": "OP01-007",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-007.png?260828",
+  "img_url": "../images/cardlist/card/OP01-007.png?260828",
+  "name": "カリブー",
+  "pack_id": "550101",
+  "power": 4000,
+  "rarity": "Common",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "カリブー海賊団"
+  ]
+ },
+ {
+  "attributes": [
+   "Slash"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 4,
+  "counter": null,
+  "effect": "【登場時】自分のライフ1枚を手札に加えることができる：このキャラは、このターン中、【速攻】を得る。 (このカードは登場したターンにアタックできる)",
+  "id": "OP01-008",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-008.png?260828",
+  "img_url": "../images/cardlist/card/OP01-008.png?260828",
+  "name": "キャベンディッシュ",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Common",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "美しき海賊団"
+  ]
+ },
+ {
+  "attributes": [
+   "Slash"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 4,
+  "counter": null,
+  "effect": "【登場時】自分のライフ1枚を手札に加えることができる：このキャラは、このターン中、【速攻】を得る。 (このカードは登場したターンにアタックできる)",
+  "id": "OP01-008_p1",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-008_p1.png?260828",
+  "img_url": "../images/cardlist/card/OP01-008_p1.png?260828",
+  "name": "キャベンディッシュ",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Common",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "美しき海賊団"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "effect": "-",
+  "id": "OP01-009",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-009.png?260828",
+  "img_url": "../images/cardlist/card/OP01-009.png?260828",
+  "name": "キャロット",
+  "pack_id": "550101",
+  "power": 3000,
+  "rarity": "Common",
+  "trigger": "【トリガー】このカードを登場させる。",
+  "types": [
+   "ミンク族"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 1,
+  "counter": 1000,
+  "effect": "-",
+  "id": "OP01-010",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-010.png?260828",
+  "img_url": "../images/cardlist/card/OP01-010.png?260828",
+  "name": "狛ちよ",
+  "pack_id": "550101",
+  "power": 3000,
+  "rarity": "Common",
+  "trigger": null,
+  "types": [
+   "動物",
+   "ワノ国"
+  ]
+ },
+ {
+  "attributes": [
+   "Wisdom"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 2000,
+  "effect": "【登場時】自分の手札1枚をデッキの下に置くことができる：カード1枚を引く。",
+  "id": "OP01-011",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-011.png?260828",
+  "img_url": "../images/cardlist/card/OP01-011.png?260828",
+  "name": "ゴードン",
+  "pack_id": "550101",
+  "power": 3000,
+  "rarity": "Uncommon",
+  "trigger": null,
+  "types": [
+   "FILM"
+  ]
+ },
+ {
+  "attributes": [
+   "Slash"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "effect": "-",
+  "id": "OP01-012",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-012.png?260828",
+  "img_url": "../images/cardlist/card/OP01-012.png?260828",
+  "name": "サイ",
+  "pack_id": "550101",
+  "power": 4000,
+  "rarity": "Common",
+  "trigger": null,
+  "types": [
+   "八宝水軍"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 2000,
+  "effect": "【起動メイン】【ターン1回】自分のライフ1枚を手札に加えることができる：このキャラは、このターン中、パワー+2000。その後、このキャラにレストのドン‼2枚までを付与する。",
+  "id": "OP01-013",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-013.png?260828",
+  "img_url": "../images/cardlist/card/OP01-013.png?260828",
+  "name": "サンジ",
+  "pack_id": "550101",
+  "power": 3000,
+  "rarity": "Rare",
+  "trigger": null,
+  "types": [
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 2000,
+  "effect": "【起動メイン】【ターン1回】自分のライフ1枚を手札に加えることができる：このキャラは、このターン中、パワー+2000。その後、このキャラにレストのドン‼2枚までを付与する。",
+  "id": "OP01-013_p2",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-013_p2.png?260828",
+  "img_url": "../images/cardlist/card/OP01-013_p2.png?260828",
+  "name": "サンジ",
+  "pack_id": "550101",
+  "power": 3000,
+  "rarity": "Rare",
+  "trigger": null,
+  "types": [
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 4,
+  "counter": null,
+  "effect": "【ブロッカー】(相手のアタックの後、このカードをレストにし、アタックの対象をこのカードにできる) 【ドン‼×1】【ブロック時】自分の手札からコスト2以下の赤のキャラカード1枚までを、登場させる。",
+  "id": "OP01-014",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-014.png?260828",
+  "img_url": "../images/cardlist/card/OP01-014.png?260828",
+  "name": "ジンベエ",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Uncommon",
+  "trigger": null,
+  "types": [
+   "魚人族",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Wisdom"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 3,
+  "counter": 1000,
+  "effect": "【ドン‼×1】【アタック時】自分の手札1枚を捨てることができる：自分のトラッシュの「トニートニー・チョッパー」以外のコスト4以下の特徴《麦わらの一味》を持つキャラカード1枚までを、手札に加える。",
+  "id": "OP01-015",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-015.png?260828",
+  "img_url": "../images/cardlist/card/OP01-015.png?260828",
+  "name": "トニートニー・チョッパー",
+  "pack_id": "550101",
+  "power": 4000,
+  "rarity": "Uncommon",
+  "trigger": null,
+  "types": [
+   "動物",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Special"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 1,
+  "counter": 1000,
+  "effect": "【登場時】自分のデッキの上から5枚を見て、「ナミ」以外の特徴《麦わらの一味》を持つカード1枚までを公開し、手札に加える。その後、残りを好きな順番でデッキの下に置く。",
+  "id": "OP01-016",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-016.png?260828",
+  "img_url": "../images/cardlist/card/OP01-016.png?260828",
+  "name": "ナミ",
+  "pack_id": "550101",
+  "power": 2000,
+  "rarity": "Rare",
+  "trigger": null,
+  "types": [
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Special"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 1,
+  "counter": 1000,
+  "effect": "【登場時】自分のデッキの上から5枚を見て、「ナミ」以外の特徴《麦わらの一味》を持つカード1枚までを公開し、手札に加える。その後、残りを好きな順番でデッキの下に置く。",
+  "id": "OP01-016_p2",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-016_p2.png?260828",
+  "img_url": "../images/cardlist/card/OP01-016_p2.png?260828",
+  "name": "ナミ",
+  "pack_id": "550101",
+  "power": 2000,
+  "rarity": "Rare",
+  "trigger": null,
+  "types": [
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 3,
+  "counter": 1000,
+  "effect": "【ドン‼×1】【アタック時】相手のパワー3000以下のキャラ1枚までを、KOする。",
+  "id": "OP01-017",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-017.png?260828",
+  "img_url": "../images/cardlist/card/OP01-017.png?260828",
+  "name": "ニコ・ロビン",
+  "pack_id": "550101",
+  "power": 4000,
+  "rarity": "Rare",
+  "trigger": null,
+  "types": [
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 4,
+  "counter": 1000,
+  "effect": "-",
+  "id": "OP01-018",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-018.png?260828",
+  "img_url": "../images/cardlist/card/OP01-018.png?260828",
+  "name": "ハイルディン",
+  "pack_id": "550101",
+  "power": 6000,
+  "rarity": "Common",
+  "trigger": null,
+  "types": [
+   "巨人族",
+   "新巨兵海賊団"
+  ]
+ },
+ {
+  "attributes": [
+   "Special"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "effect": "【ブロッカー】(相手のアタックの後、このカードをレストにし、アタックの対象をこのカードにできる) 【ドン‼×2】【相手のターン中】このキャラはパワー+3000。",
+  "id": "OP01-019",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-019.png?260828",
+  "img_url": "../images/cardlist/card/OP01-019.png?260828",
+  "name": "バルトロメオ",
+  "pack_id": "550101",
+  "power": 2000,
+  "rarity": "Common",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "バルトクラブ"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "effect": "【起動メイン】このキャラをレストにできる：自分のリーダーかキャラ1枚までを、このターン中、パワー+2000。",
+  "id": "OP01-020",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-020.png?260828",
+  "img_url": "../images/cardlist/card/OP01-020.png?260828",
+  "name": "ヒョウ五郎",
+  "pack_id": "550101",
+  "power": 3000,
+  "rarity": "Common",
+  "trigger": null,
+  "types": [
+   "ワノ国"
+  ]
+ },
+ {
+  "attributes": [
+   "Ranged"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 3,
+  "counter": null,
+  "effect": "【ドン‼×1】このキャラは、相手のアクティブのキャラにもアタックできる。",
+  "id": "OP01-021",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-021.png?260828",
+  "img_url": "../images/cardlist/card/OP01-021.png?260828",
+  "name": "フランキー",
+  "pack_id": "550101",
+  "power": 4000,
+  "rarity": "Uncommon",
+  "trigger": null,
+  "types": [
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Slash"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 4,
+  "counter": 1000,
+  "effect": "【ドン‼×1】【アタック時】相手のキャラ2枚までを、このターン中、パワー-2000。",
+  "id": "OP01-022",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-022.png?260828",
+  "img_url": "../images/cardlist/card/OP01-022.png?260828",
+  "name": "ブルック",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Uncommon",
+  "trigger": null,
+  "types": [
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Special"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 3,
+  "counter": 1000,
+  "effect": "-",
+  "id": "OP01-023",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-023.png?260828",
+  "img_url": "../images/cardlist/card/OP01-023.png?260828",
+  "name": "マルコ",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "Common",
+  "trigger": null,
+  "types": [
+   "元白ひげ海賊団"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "effect": "【ドン‼×2】このキャラは、属性 (打)を持つキャラとのバトルではKOされない。 【起動メイン】【ターン1回】このキャラにレストのドン‼2枚までを付与する。",
+  "id": "OP01-024",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-024.png?260828",
+  "img_url": "../images/cardlist/card/OP01-024.png?260828",
+  "name": "モンキー・D・ルフィ",
+  "pack_id": "550101",
+  "power": 3000,
+  "rarity": "SuperRare",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Strike"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "effect": "【ドン‼×2】このキャラは、属性 (打)を持つキャラとのバトルではKOされない。 【起動メイン】【ターン1回】このキャラにレストのドン‼2枚までを付与する。",
+  "id": "OP01-024_p1",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-024_p1.png?260828",
+  "img_url": "../images/cardlist/card/OP01-024_p1.png?260828",
+  "name": "モンキー・D・ルフィ",
+  "pack_id": "550101",
+  "power": 3000,
+  "rarity": "SuperRare",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Slash"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 3,
+  "counter": null,
+  "effect": "【速攻】(このカードは登場したターンにアタックできる)",
+  "id": "OP01-025",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-025.png?260828",
+  "img_url": "../images/cardlist/card/OP01-025.png?260828",
+  "name": "ロロノア・ゾロ",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "SuperRare",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [
+   "Slash"
+  ],
+  "block_number": 1,
+  "category": "Character",
+  "colors": [
+   "Red"
+  ],
+  "cost": 3,
+  "counter": null,
+  "effect": "【速攻】(このカードは登場したターンにアタックできる)",
+  "id": "OP01-025_p1",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-025_p1.png?260828",
+  "img_url": "../images/cardlist/card/OP01-025_p1.png?260828",
+  "name": "ロロノア・ゾロ",
+  "pack_id": "550101",
+  "power": 5000,
+  "rarity": "SuperRare",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [],
+  "block_number": 1,
+  "category": "Event",
+  "colors": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": null,
+  "effect": "【カウンター】自分のリーダーかキャラ1枚までを、このバトル中、パワー+4000。その後、相手のパワー4000以下のキャラ1枚までを、KOする。",
+  "id": "OP01-026",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-026.png?260828",
+  "img_url": "../images/cardlist/card/OP01-026.png?260828",
+  "name": "ゴムゴムの火拳銃",
+  "pack_id": "550101",
+  "power": null,
+  "rarity": "Rare",
+  "trigger": "【トリガー】相手のリーダーかキャラ1枚までを、このターン中、パワー-10000。",
+  "types": [
+   "超新星",
+   "麦わらの一味"
+  ]
+ },
+ {
+  "attributes": [],
+  "block_number": 1,
+  "category": "Event",
+  "colors": [
+   "Red"
+  ],
+  "cost": 4,
+  "counter": null,
+  "effect": "【メイン】相手のキャラ1枚までを、このターン中、パワー-10000。",
+  "id": "OP01-027",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-027.png?260828",
+  "img_url": "../images/cardlist/card/OP01-027.png?260828",
+  "name": "円卓",
+  "pack_id": "550101",
+  "power": null,
+  "rarity": "Common",
+  "trigger": null,
+  "types": [
+   "超新星",
+   "美しき海賊団"
+  ]
+ },
+ {
+  "attributes": [],
+  "block_number": 1,
+  "category": "Event",
+  "colors": [
+   "Red"
+  ],
+  "cost": 1,
+  "counter": null,
+  "effect": "【カウンター】相手のリーダーかキャラ1枚までを、このターン中、パワー-2000。",
+  "id": "OP01-028",
+  "img_full_url": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-028.png?260828",
+  "img_url": "../images/cardlist/card/OP01-028.png?260828",
+  "name": "必殺緑星ラフレシア",
+  "pack_id": "550101",
+  "power": null,
+  "rarity": "Common",
+  "trigger": "【トリガー】このカードの【カウンター】効果を発動する。",
+  "types": [
+   "麦わらの一味"
+  ]
+ }
+]

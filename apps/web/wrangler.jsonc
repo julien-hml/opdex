@@ -11,11 +11,20 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      // Replace with the id printed by `wrangler hyperdrive create opdex`.
+      // Replace with the id printed by `wrangler hyperdrive create opdex`
+      // (docs/deploy.md).
       "id": "00000000000000000000000000000000",
       // Used by `vite dev` / `vite preview`: the docker compose database.
       // Override with CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE.
       "localConnectionString": "postgresql://opdex:opdex@localhost:5432/opdex",
     },
   ],
+  "env": {
+    // PR previews (.github/workflows/preview.yml): one Worker per PR, deployed
+    // With --name opdex-pr-<n>, talking to its Neon branch through the
+    // DATABASE_URL secret (no Hyperdrive), and no cron.
+    "preview": {
+      "triggers": { "crons": [] },
+    },
+  },
 }

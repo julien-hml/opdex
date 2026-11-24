@@ -1,0 +1,108 @@
+# Deploying OPdex to Cloudflare
+
+One Worker (`apps/web`) serves the pages, the `/api` Hono app and the daily
+Cardmarket cron. PostgreSQL is reached through Hyperdrive.
+
+## 1. PostgreSQL
+
+Any PostgreSQL 15+ reachable from Cloudflare works (Neon, Supabase, Crunchy,
+self-hosted…). Note its connection string, then apply the schema and load the
+catalog once from your machine:
+
+```bash
+DATABASE_URL="postgres://…" pnpm db:migrate
+DATABASE_URL="postgres://…" pnpm cards:import   # en, jp, fr (~13k rows)
+DATABASE_URL="postgres://…" pnpm prices:sync    # today's Cardmarket prices
+```
+
+## 2. Hyperdrive
+
+```bash
+cd apps/web
+pnpm exec wrangler login
+pnpm exec wrangler hyperdrive create opdex --connection-string="postgres://…"
+```
+
+Put the printed id in [apps/web/wrangler.jsonc](../apps/web/wrangler.jsonc)
+(`hyperdrive[0].id`, replacing the zeros) and commit it — it is not a secret.
+
+## 3. Discord application
+
+In <https://discord.com/developers/applications> → OAuth2, add the redirect
+`https://<your-domain>/api/auth/callback/discord`.
+
+## 4. Worker secrets
+
+```bash
+cd apps/web
+pnpm exec wrangler secret put BETTER_AUTH_SECRET     # openssl rand -base64 32
+pnpm exec wrangler secret put BETTER_AUTH_URL        # https://<your-domain>
+pnpm exec wrangler secret put DISCORD_CLIENT_ID
+pnpm exec wrangler secret put DISCORD_CLIENT_SECRET
+```
+
+## 5. GitHub Actions
+
+[deploy.yml](../.github/workflows/deploy.yml) runs on every push to `main`:
+migrations → build → `wrangler deploy` → `/api/health` smoke test.
+
+Create a `production` environment in the repository settings with:
+
+| Kind     | Name                    | Value                                                               |
+| -------- | ----------------------- | ------------------------------------------------------------------- |
+| secret   | `DATABASE_URL`          | direct connection string (migrations)                               |
+| secret   | `CLOUDFLARE_API_TOKEN`  | token with the "Edit Cloudflare Workers" template + Hyperdrive read |
+| secret   | `CLOUDFLARE_ACCOUNT_ID` | your account id                                                     |
+| variable | `PUBLIC_URL`            | `https://<your-domain>` (or the `*.workers.dev` URL)                |
+
+## Cron
+
+`wrangler.jsonc` declares `"crons": ["0 4 * * *"]`: the Worker refreshes
+Cardmarket prices every day at 04:00 UTC. Locally:
+`curl "http://localhost:3000/cdn-cgi/handler/scheduled?cron=0+4+*+*+*"`.
+
+## PR previews
+
+[preview.yml](../.github/workflows/preview.yml) gives every pull request its
+own environment, refreshed on each push and deleted when the PR is closed:
+
+```text
+Neon branch  preview/pr-<n>   <- branched from the `preview` branch, then db:migrate + db:seed
+Worker       opdex-pr-<n>     <- CLOUDFLARE_ENV=preview build (no Hyperdrive, no cron), DATABASE_URL secret
+PR comment   preview URL      <- sticky, updated on every deploy
+```
+
+Production Postgres must be on [Neon](https://neon.tech) for the database
+branches.
+
+1. In Neon, create a branch named `preview` **without user data** (e.g. right
+   after the first `pnpm cards:import` + `pnpm prices:sync`, before anyone
+   signs in, or truncate `users` on it). PR branches are copies of it.
+2. In the Cloudflare dashboard, enable the `workers.dev` subdomain.
+3. Create a `preview` GitHub environment:
+
+| Kind     | Name                            | Value                                                |
+| -------- | ------------------------------- | ---------------------------------------------------- |
+| secret   | `NEON_API_KEY`                  | Neon API key                                         |
+| variable | `NEON_PROJECT_ID`               | Neon project id                                      |
+| variable | `NEON_PREVIEW_PARENT_BRANCH`    | optional, defaults to `preview`                      |
+| secret   | `CLOUDFLARE_API_TOKEN`          | same as production                                   |
+| secret   | `CLOUDFLARE_ACCOUNT_ID`         | same as production                                   |
+| secret   | `BETTER_AUTH_SECRET`            | a preview-only secret (≥ 32 chars)                   |
+| secret   | `DISCORD_CLIENT_ID` / `_SECRET` | same Discord app as production                       |
+| variable | `PRODUCTION_URL`                | `https://<your-domain>` (Discord sign-in, see below) |
+| secret   | `OAUTH_PROXY_SECRET`            | shared with production (≥ 32 chars)                  |
+
+### Discord sign-in on previews
+
+Discord only accepts registered redirect URLs, so previews use Better Auth's
+OAuth proxy: Discord calls back **production**, which hands the session to the
+preview. On the production Worker also set:
+
+```bash
+pnpm exec wrangler secret put OAUTH_PROXY_URL      # https://<your-domain> (itself)
+pnpm exec wrangler secret put OAUTH_PROXY_SECRET   # same value as the preview one
+pnpm exec wrangler secret put TRUSTED_ORIGINS      # https://opdex-pr-*.<subdomain>.workers.dev
+```
+
+Without these, previews work for everything except Discord sign-in.

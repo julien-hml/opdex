@@ -10,7 +10,9 @@ const BLANK_PNG = Buffer.from(
 
 type Fixtures = {
   // Card images go through /api/images to the official CDN: stub them so the
-  // Suite never depends on (or waits for) a third-party site.
+  // Suite never depends on (or waits for) a third-party site. Screenshots opt
+  // Out with `test.use({ stubImages: false })`.
+  stubImages: boolean
   stubCardImages: null
 
   // Creates a fresh user + session in the dev database (the one the Worker
@@ -19,11 +21,15 @@ type Fixtures = {
 }
 
 export const test = base.extend<Fixtures>({
+  stubImages: [true, { option: true }],
   stubCardImages: [
-    async ({ page }, use) => {
-      await page.route("**/api/images/**", (route) =>
-        route.fulfill({ contentType: "image/png", body: BLANK_PNG }),
-      )
+    async ({ page, stubImages }, use) => {
+      if (stubImages) {
+        await page.route("**/api/images/**", (route) =>
+          route.fulfill({ contentType: "image/png", body: BLANK_PNG }),
+        )
+      }
+
       await use(null)
     },
     { auto: true },

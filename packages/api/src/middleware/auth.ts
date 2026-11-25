@@ -12,3 +12,17 @@ export const optionalUser = createMiddleware<WithUser<AuthUser | null>>(
     await next()
   },
 )
+
+export const requireUser = createMiddleware<WithUser<AuthUser>>(
+  async ({ req, set, var: { auth, fail } }, next) => {
+    const session = await auth.api.getSession({ headers: req.raw.headers })
+
+    if (!session) {
+      return fail("unauthorized")
+    }
+
+    set("user", session.user)
+
+    return next()
+  },
+)

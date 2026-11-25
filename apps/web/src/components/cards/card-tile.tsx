@@ -7,10 +7,17 @@ type CardTileProps = {
   card: CardSummary
   index: number
   transitionName?: string | null
+  // Copies owned in the displayed language (signed-in users).
+  quantity?: number
 }
 
 // Number + rarity tags over the image, in the official 63x88 ratio.
-export const CardTile = ({ card, index, transitionName }: CardTileProps) => (
+export const CardTile = ({
+  card,
+  index,
+  transitionName,
+  quantity = 0,
+}: CardTileProps) => (
   <HoloCard
     foil={isFoil(card)}
     className="bg-muted aspect-[63/88] shadow-lg shadow-black/30 transition-shadow hover:shadow-2xl"
@@ -32,5 +39,13 @@ export const CardTile = ({ card, index, transitionName }: CardTileProps) => (
         {RARITY_SHORT[card.rarity] ?? card.rarity}
       </span>
     </span>
+    {quantity > 0 ? (
+      <span
+        className="absolute right-1.5 bottom-1.5 z-3 rounded-full bg-emerald-500 px-2 py-0.5 text-xs font-black text-white shadow"
+        data-testid="owned-badge"
+      >
+        ×{quantity}
+      </span>
+    ) : null}
   </HoloCard>
 )

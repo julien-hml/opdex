@@ -31,3 +31,15 @@ export const cardSearchQuerySchema = languageQuerySchema.extend({
 export const printIdParamSchema = z.object({
   printId: z.uuid(),
 })
+
+export const collectionCardsQuerySchema = languageQuerySchema.extend({
+  duplicates: z.stringbool().default(false),
+})
+
+export const collectionItemParamSchema = printIdParamSchema.extend({
+  lang: cardLanguageSchema,
+})
+
+export const quantityBodySchema = z.object({
+  quantity: z.number().int().min(0).max(999),
+})

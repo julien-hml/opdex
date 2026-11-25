@@ -1,6 +1,8 @@
 import { expect, test } from "../e2e/fixtures"
 import { capture, gotoHydrated } from "./helpers"
 
+test.use({ stubImages: false })
+
 test("sign-in page", async ({ page }) => {
   await gotoHydrated(page, "/sign-in")
   await expect(page.getByTestId("sign-in-discord")).toBeVisible()

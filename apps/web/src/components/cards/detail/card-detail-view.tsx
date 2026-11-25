@@ -9,6 +9,7 @@ import {
 } from "@/lib/cards"
 import { isFoil } from "@/lib/tilt"
 import { cn } from "@/lib/utils"
+import { CollectionControls } from "../../collection/collection-controls"
 import { cardTransitionName } from "../card-grid"
 import { HoloCard } from "../holo-card"
 import { CardPrints } from "./card-prints"
@@ -80,6 +81,7 @@ export const CardDetailView = ({
           onChange={onLanguageChange}
         />
         <CardStats card={card} />
+        <CollectionControls card={card} />
         <CardText localization={text} />
         <CardPrints card={card} />
       </div>

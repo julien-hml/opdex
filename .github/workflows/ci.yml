@@ -5,6 +5,8 @@ on:
   push:
     branches: ["main"]
   merge_group:
+  # Redeploys production without a new commit (deploy-production below).
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -161,9 +163,15 @@ jobs:
           path: apps/web/playwright-report
           retention-days: 7
 
-  # Merging to main deploys production once every check above has passed.
+  # Merging to main deploys production once every check above has passed:
+  # migrations, then the Worker, then a smoke test. Skipped until production
+  # is configured (bash scripts/setup-production.sh sets the repository
+  # variable PRODUCTION_URL last). Re-run by hand with
+  # `gh workflow run ci.yml --ref main`.
   deploy-production:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' && vars.PRODUCTION_URL != '' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs:
       [
         format,
@@ -189,6 +197,8 @@ jobs:
       - name: Setup
         uses: ./.github/setup
 
+      # Migrations first: the new Worker may rely on new columns. They only
+      # add things, so the previous Worker keeps working until the deploy.
       - name: Migrate database
         run: pnpm run db:migrate
         env:
@@ -199,3 +209,6 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Smoke test
+        run: curl --fail --retry 5 --retry-delay 5 "${{ vars.PRODUCTION_URL }}/api/health"

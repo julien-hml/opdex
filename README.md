@@ -77,13 +77,13 @@ which uses Better Auth `testUtils` to create a user and a signed session cookie.
 One Cloudflare Worker (`apps/web`) serves the pages, the `/api` Hono app and
 the daily Cardmarket cron. Each environment has its own database:
 
-| Environment | Where                                  | Database                                        | Deployed by                                                    |
-| ----------- | -------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------- |
-| Local       | `pnpm dev` → http://localhost:3000     | docker compose Postgres (`:5432`)               | you                                                            |
-| PR preview  | `opdex-pr-<n>.<subdomain>.workers.dev` | Neon branch `preview/pr-<n>`                    | [preview.yml](.github/workflows/preview.yml), on every PR push |
-| Production  | your domain (Worker `opdex`)           | Neon main branch, through Cloudflare Hyperdrive | [deploy.yml](.github/workflows/deploy.yml), on push to `main`  |
+| Environment | Where                                  | Database                                        | Deployed by                                                               |
+| ----------- | -------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------- |
+| Local       | `pnpm dev` → http://localhost:3000     | docker compose Postgres (`:5432`)               | you                                                                       |
+| PR preview  | `opdex-pr-<n>.<subdomain>.workers.dev` | Neon branch `preview/pr-<n>`                    | [preview.yml](.github/workflows/preview.yml), on every PR push            |
+| Production  | your domain (Worker `opdex`)           | Neon main branch, through Cloudflare Hyperdrive | [ci.yml](.github/workflows/ci.yml) `deploy-production`, on push to `main` |
 
-Both workflows are **skipped until they are configured**, so CI stays green
+Both deploys are **skipped until they are configured**, so CI stays green
 before that. The full runbook is [docs/deploy.md](docs/deploy.md); the
 essentials are below.
 
@@ -194,19 +194,26 @@ Until then previews work for everything except Discord sign-in.
 
 ### Production
 
-Summary of [docs/deploy.md](docs/deploy.md):
+Merging to `main` deploys production from GitHub Actions, once every CI check
+has passed: the `deploy-production` job in
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs `pnpm db:migrate`,
+then `pnpm deploy:production` (`vite build && wrangler deploy`), then checks
+`/api/health`. Runs on `main` are never cancelled and deploys are queued one at
+a time. Redeploy without a new commit with `gh workflow run ci.yml --ref main`.
 
-1. Load the Neon main branch once: `DATABASE_URL=… pnpm db:migrate && pnpm cards:import && pnpm prices:sync`.
-2. `wrangler hyperdrive create opdex --connection-string=…` and put the id in
-   [apps/web/wrangler.jsonc](apps/web/wrangler.jsonc).
-3. Discord app redirect: `https://<your-domain>/api/auth/callback/discord`.
-4. Worker secrets: `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `DISCORD_CLIENT_ID`,
-   `DISCORD_CLIENT_SECRET` (`wrangler secret put …`).
-5. GitHub `production` environment: secrets `DATABASE_URL`,
-   `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, variable `PUBLIC_URL`.
+Set it up once with the wizard (Git Bash on Windows), from the repo root:
 
-Every push to `main` then runs migrations → build → `wrangler deploy` →
-`/api/health`. Cardmarket prices refresh daily at 04:00 UTC (Cron Trigger).
+```bash
+bash scripts/setup-production.sh
+```
+
+It turns off Cloudflare's own Git builds (they would deploy a second time,
+without migrations), fills the Neon production database, creates the
+Hyperdrive config, sets the Worker secrets and the GitHub `production`
+environment, and sets the `PRODUCTION_URL` repository variable last: the
+deploy job is skipped until that variable exists. Details:
+[docs/deploy.md](docs/deploy.md). Cardmarket prices refresh daily at 04:00 UTC
+(Cron Trigger).
 
 ## Tests
 
@@ -217,86 +224,6 @@ Every push to `main` then runs migrations → build → `wrangler deploy` →
 | `pnpm test:integration` | Lib functions against the test Postgres (`:5433`)        |
 | `pnpm test:e2e`         | Playwright against `pnpm dev`                            |
 | `pnpm screenshots`      | Regenerates `docs/screenshots/*.png` for PR descriptions |
-
-## Deployment
-
-Production and preview are two Workers built from the same script
-(`apps/web` → `vite build && wrangler deploy`). The only difference is the
-[Wrangler environment](https://developers.cloudflare.com/workers/wrangler/environments/)
-picked at build time with `CLOUDFLARE_ENV`, declared in
-[apps/web/wrangler.jsonc](apps/web/wrangler.jsonc):
-
-| Command                  | `CLOUDFLARE_ENV` | Worker          |
-| ------------------------ | ---------------- | --------------- |
-| `pnpm deploy:production` | _(unset)_        | `opdex`         |
-| `pnpm deploy:preview`    | `preview`        | `opdex-preview` |
-
-Use `pnpm deploy:*`, not `pnpm deploy` (a built-in pnpm command). The examples
-below are for production; for preview add `--env preview` to `wrangler` commands
-and use the `opdex-preview` names.
-
-### One-time setup (per environment)
-
-Run from `apps/web` after `pnpm wrangler login`:
-
-1. **Database**: create a PostgreSQL database (Neon, Supabase…) reachable from
-   Cloudflare, one per environment.
-2. **Hyperdrive**: create the config and paste the printed id into
-   `wrangler.jsonc` (top-level `hyperdrive` for production,
-   `env.preview.hyperdrive` for preview).
-
-   ```bash
-   pnpm wrangler hyperdrive create opdex --connection-string="postgresql://…"
-   ```
-
-3. **Secrets**: the Worker reads the same variables as `.env`, except the
-   database which comes from Hyperdrive.
-
-   ```bash
-   pnpm wrangler secret put BETTER_AUTH_SECRET     # openssl rand -base64 32
-   pnpm wrangler secret put BETTER_AUTH_URL        # e.g. https://opdex.<account>.workers.dev
-   pnpm wrangler secret put DISCORD_CLIENT_ID
-   pnpm wrangler secret put DISCORD_CLIENT_SECRET
-   pnpm wrangler secret put TRUSTED_ORIGINS        # optional, comma-separated
-   ```
-
-4. **Discord**: add `<BETTER_AUTH_URL>/api/auth/callback/discord` to the app's
-   redirects (or use a separate Discord app for preview).
-
-### Automatic production deploy (merge to main)
-
-Every push to `main` (i.e. a merged PR) runs CI; once all checks pass, the
-`deploy-production` job in [.github/workflows/ci.yml](.github/workflows/ci.yml)
-runs `pnpm db:migrate` then `pnpm deploy:production`. Runs on `main` are never
-cancelled, and deploys are queued one at a time.
-
-In GitHub → Settings → Environments, create a `production` environment with:
-
-| Kind     | Name                    | Value                                                                   |
-| -------- | ----------------------- | ----------------------------------------------------------------------- |
-| Secret   | `CLOUDFLARE_API_TOKEN`  | API token from the "Edit Cloudflare Workers" template                   |
-| Secret   | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → Workers & Pages → Account ID                     |
-| Secret   | `DATABASE_URL`          | Direct connection string of the production database (for migrations)    |
-| Variable | `PRODUCTION_URL`        | Optional, shown as the deployment link (e.g. same as `BETTER_AUTH_URL`) |
-
-Worker secrets (`BETTER_AUTH_SECRET`, Discord…) stay in Cloudflare (step 3
-above); `wrangler deploy` keeps them across deploys.
-
-### Manual release (preview, or production by hand)
-
-```bash
-# 1. Apply pending migrations to the target database (direct URL, not Hyperdrive)
-DATABASE_URL="postgresql://…" pnpm db:migrate
-
-# 2. Build and deploy
-pnpm deploy:production   # or: pnpm deploy:preview
-```
-
-Migrate before deploying so the new code never runs against an old schema. Logs
-are available with `pnpm wrangler tail` (add `--env preview` for preview).
-
-To run the production build locally, use `pnpm --filter @opdex/web build` then
-`pnpm --filter @opdex/web preview` (served on :3000 against the docker database).
 
 ## Quality gate
 

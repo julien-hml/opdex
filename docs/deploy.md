@@ -3,6 +3,11 @@
 One Worker (`apps/web`) serves the pages, the `/api` Hono app and the daily
 Cardmarket cron. PostgreSQL is reached through Hyperdrive.
 
+**Quick path:** run `bash scripts/setup-production.sh` (Git Bash on Windows)
+from the repo root. It walks through steps 1–5 below, and first turns off
+Cloudflare Workers Builds if the Worker is connected to the repository:
+production is deployed by GitHub Actions only, so migrations always run first.
+
 ## 1. PostgreSQL
 
 Any PostgreSQL 15+ reachable from Cloudflare works (Neon, Supabase, Crunchy,
@@ -43,17 +48,21 @@ pnpm exec wrangler secret put DISCORD_CLIENT_SECRET
 
 ## 5. GitHub Actions
 
-[deploy.yml](../.github/workflows/deploy.yml) runs on every push to `main`:
-migrations → build → `wrangler deploy` → `/api/health` smoke test.
+The `deploy-production` job in [ci.yml](../.github/workflows/ci.yml) runs on
+every push to `main`, once every check has passed: migrations → `vite build` →
+`wrangler deploy` → `/api/health` smoke test. `gh workflow run ci.yml --ref main`
+redeploys without a new commit.
 
-Create a `production` environment in the repository settings with:
+| Where                         | Kind     | Name                    | Value                                                                |
+| ----------------------------- | -------- | ----------------------- | -------------------------------------------------------------------- |
+| `production` environment      | secret   | `DATABASE_URL`          | direct connection string (migrations)                                |
+| repository (shared, previews) | secret   | `CLOUDFLARE_API_TOKEN`  | "Edit Cloudflare Workers" template **+ Account · Hyperdrive · Read** |
+| repository (shared, previews) | secret   | `CLOUDFLARE_ACCOUNT_ID` | your account id                                                      |
+| repository                    | variable | `PRODUCTION_URL`        | `https://<your-domain>` (or the `*.workers.dev` URL)                 |
 
-| Kind     | Name                    | Value                                                               |
-| -------- | ----------------------- | ------------------------------------------------------------------- |
-| secret   | `DATABASE_URL`          | direct connection string (migrations)                               |
-| secret   | `CLOUDFLARE_API_TOKEN`  | token with the "Edit Cloudflare Workers" template + Hyperdrive read |
-| secret   | `CLOUDFLARE_ACCOUNT_ID` | your account id                                                     |
-| variable | `PUBLIC_URL`            | `https://<your-domain>` (or the `*.workers.dev` URL)                |
+The job is skipped while `PRODUCTION_URL` is unset: set it last, once steps
+1–4 are done. It must be a **repository** variable (job conditions cannot read
+environment variables); previews use it too, for Discord sign-in.
 
 ## Cron
 

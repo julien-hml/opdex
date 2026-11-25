@@ -272,9 +272,16 @@ pause
 # ── 4 ─────────────────────────────────────────────────────────────────────
 stage "Cloudflare: Hyperdrive"
 say "The Worker reaches Postgres through Hyperdrive (connection pooling at the edge)."
-if grep -q "\"id\": \"$PLACEHOLDER_ID\"" "$WRANGLER_CONFIG"; then
-  say "Wrangler opens the browser once to log in to Cloudflare."
-  wrangler whoami >/dev/null 2>&1 || wrangler login
+say "Wrangler opens the browser once to log in to Cloudflare."
+wrangler whoami >/dev/null 2>&1 || wrangler login
+current_id=$(grep -oE '"id": *"[0-9a-f]{32}"' "$WRANGLER_CONFIG" |
+  grep -oE '[0-9a-f]{32}' | head -n1)
+# Only an id Cloudflare knows counts: a placeholder or a pasted example would
+# make every deploy fail.
+if [[ "$current_id" != "$PLACEHOLDER_ID" ]] &&
+  wrangler hyperdrive get "$current_id" >/dev/null 2>&1; then
+  note "$WRANGLER_CONFIG already points at Hyperdrive config $current_id: nothing to do."
+else
   created=$(wrangler hyperdrive create opdex \
     --connection-string="$PRODUCTION_DATABASE_URL" 2>&1 || true)
   HYPERDRIVE_ID=$(printf '%s' "$created" |
@@ -282,14 +289,16 @@ if grep -q "\"id\": \"$PLACEHOLDER_ID\"" "$WRANGLER_CONFIG"; then
   if [[ -z "$HYPERDRIVE_ID" ]]; then
     printf '%s\n' "$created" | tail -n 5
     note "Already created? Its id is listed by: cd apps/web && pnpm exec wrangler hyperdrive list"
-    ask HYPERDRIVE_ID "Paste the Hyperdrive id (32 hex characters):"
   fi
-  sed -i.bak "s/\"id\": \"$PLACEHOLDER_ID\"/\"id\": \"$HYPERDRIVE_ID\"/" "$WRANGLER_CONFIG"
+  until [[ -n "$HYPERDRIVE_ID" ]] &&
+    wrangler hyperdrive get "$HYPERDRIVE_ID" >/dev/null 2>&1; do
+    [[ -n "$HYPERDRIVE_ID" ]] && warn "Cloudflare has no Hyperdrive config $HYPERDRIVE_ID."
+    ask HYPERDRIVE_ID "Paste the Hyperdrive id (32 hex characters):"
+  done
+  sed -i.bak "s/\"id\": \"$current_id\"/\"id\": \"$HYPERDRIVE_ID\"/" "$WRANGLER_CONFIG"
   rm -f "$WRANGLER_CONFIG.bak"
   write_env HYPERDRIVE_ID "$HYPERDRIVE_ID"
   printf '  %s✓ wrote%s the Hyperdrive id → %s\n' "$GREEN" "$RESET" "$WRANGLER_CONFIG"
-else
-  note "$WRANGLER_CONFIG already has a Hyperdrive id: nothing to do."
 fi
 pause
 
@@ -298,9 +307,11 @@ stage "Cloudflare: let the CI token use Hyperdrive"
 say "The CLOUDFLARE_API_TOKEN secret (from the 'Edit Cloudflare Workers' template)"
 say "can't read Hyperdrive configs, which a deploy with a Hyperdrive binding needs."
 open_url "https://dash.cloudflare.com/profile/api-tokens"
-step "Find the token GitHub uses → ⋯ → Edit."
-step "Permissions → Add more → Account · Hyperdrive · Read."
+step "Find the token GitHub uses (made from the 'Edit Cloudflare Workers' template,"
+step "value starting with cfut_; not Workers Builds' 'opdex build token') → ⋯ → Edit."
+step "Policies → ✏️ on 'Account policy' → add Hyperdrive · Read → save the policy."
 step "Continue to summary → Update token. (Editing keeps the token value: no new secret.)"
+warn "Rolled the token instead? Store the new value: gh secret set CLOUDFLARE_API_TOKEN"
 pause "Done?"
 
 # ── 6 ─────────────────────────────────────────────────────────────────────
@@ -309,6 +320,8 @@ say "The address of the production Worker: a custom domain, or the workers.dev o
 say "(https://opdex.<your-subdomain>.workers.dev, see Workers & Pages → opdex)."
 ask PRODUCTION_URL "Production URL (https://…, no trailing slash):"
 PRODUCTION_URL="${PRODUCTION_URL%/}"
+# Better Auth needs a full URL: "opdex.x.workers.dev" alone crashes the Worker.
+[[ "$PRODUCTION_URL" == http*://* ]] || PRODUCTION_URL="https://$PRODUCTION_URL"
 write_env PRODUCTION_URL "$PRODUCTION_URL"
 open_url "https://discord.com/developers/applications"
 step "Your app → OAuth2 → Redirects → Add Redirect:"

@@ -81,7 +81,7 @@ export const CardDetailDialog = ({
       onOpenChange={(isOpen) => !isOpen && void open(null)}
     >
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+        <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
         <DialogPrimitive.Popup
           className="fixed inset-0 z-50 overflow-y-auto px-4 py-12 text-white outline-none sm:px-20"
           style={{ background: tint(card?.colors) }}

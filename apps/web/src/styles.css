@@ -148,10 +148,11 @@
     transition:
       transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
       box-shadow 0.3s;
-    will-change: transform;
   }
 
+  /* Only the card under the pointer gets its own compositor layer. */
   .holo-card[data-active] {
+    will-change: transform;
     transition:
       transform 0.12s ease-out,
       box-shadow 0.3s;

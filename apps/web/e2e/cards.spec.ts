@@ -68,6 +68,50 @@ test.describe("card detail", () => {
     await expect(page.getByTestId("card-detail-image")).toBeVisible()
   })
 
+  test("names a single tile for the open / close morph", async ({ page }) => {
+    // Every named element is painted above the page during a view
+    // transition: naming the whole grid paints it over the dialog.
+    const namedTiles = () =>
+      page
+        .getByTestId("card-tile")
+        .locator("img")
+        .evaluateAll((images: HTMLImageElement[]) =>
+          images
+            .filter((image) => image.style.viewTransitionName)
+            .map((image) => image.alt),
+        )
+
+    await gotoHydrated(page, "/sets/OP-09?lang=en")
+    const tile = page.getByTestId("card-tile").nth(2)
+    const name = await tile.locator("img").getAttribute("alt")
+
+    await tile.hover()
+    expect(await namedTiles()).toEqual([name])
+
+    await tile.click()
+    await expect(page.getByTestId("card-detail-image")).toBeVisible()
+    expect(await namedTiles()).toEqual([])
+
+    await page.getByTestId("card-detail-next").click()
+    const nextName = await page
+      .getByTestId("card-tile")
+      .nth(3)
+      .locator("img")
+      .getAttribute("alt")
+
+    await expect(page.getByTestId("card-detail-name")).toHaveText(
+      nextName ?? "",
+    )
+    expect(await namedTiles()).toEqual([])
+
+    // Off the grid, so no tile under the pointer re-arms on close.
+    await page.mouse.move(0, 0)
+    await page.keyboard.press("Escape")
+    await expect(page.getByTestId("card-detail")).toBeHidden()
+    // Closing morphs back into the card the dialog showed last.
+    expect(await namedTiles()).toEqual([nextName])
+  })
+
   test("navigates to the next card", async ({ page }) => {
     await gotoHydrated(page, "/sets/OP-09?lang=en")
     await page.getByTestId("card-tile").first().click()

@@ -8,7 +8,8 @@ const OUTPUT_DIR = path.resolve(
 
 // Wait for fonts and images so screenshots are stable, then save to docs/.
 export const gotoHydrated = async (page: Page, url: string) => {
-  await page.goto(url)
+  // Not "load": that would wait for every card image from the official CDN.
+  await page.goto(url, { waitUntil: "domcontentloaded" })
   await page.locator("html[data-hydrated=true]").waitFor({ state: "attached" })
 }
 

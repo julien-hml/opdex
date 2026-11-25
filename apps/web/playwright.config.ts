@@ -36,7 +36,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm dev",
+    // CI tests the production build (workerd + Hyperdrive, like Cloudflare);
+    // Locally the dev server is reused for speed.
+    command: process.env.CI ? "pnpm build && pnpm preview" : "pnpm dev",
     url: `${baseURL}/api/health`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

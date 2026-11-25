@@ -2,8 +2,9 @@ import { useSuspenseQuery } from "@tanstack/react-query"
 import { Link, createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowLeftIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { CardGrid } from "@/components/cards/card-grid"
 import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
-import { CardTile } from "@/components/cards/card-tile"
+import { CardDetailDialog } from "@/components/cards/detail/card-detail-dialog"
 import { PageTitle } from "@/components/layout/page-title"
 import { usePreferences } from "@/hooks/use-preferences"
 import { ApiError } from "@/lib/api"
@@ -15,13 +16,14 @@ import {
 } from "@/lib/cards"
 import { setQuery, setsQuery } from "@/lib/queries/sets"
 
-type SetSearch = { lang?: CardLanguage }
+type SetSearch = { lang?: CardLanguage; card?: string }
 
 const SetPage = () => {
   const { t } = useTranslation()
   const { code } = Route.useParams()
   const { locale } = usePreferences()
-  const lang = Route.useSearch().lang ?? defaultCardLanguage(locale)
+  const search = Route.useSearch()
+  const lang = search.lang ?? defaultCardLanguage(locale)
   const { data: set } = useSuspenseQuery(setQuery(code, lang))
   const { data: sets } = useSuspenseQuery(setsQuery)
   const counts = sets.find((s) => s.code === code)?.cardCounts ?? {}
@@ -54,21 +56,24 @@ const SetPage = () => {
           {t("sets.notReleased", { language: t(`cardLanguages.${lang}`) })}
         </p>
       ) : (
-        <ul className="grid grid-cols-2 gap-4 pt-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {set.cards.map((card, index) => (
-            <li key={card.printId}>
-              <CardTile card={card} index={index} />
-            </li>
-          ))}
-        </ul>
+        <div className="pt-6">
+          <CardGrid cards={set.cards} selected={search.card} />
+        </div>
       )}
+      <CardDetailDialog
+        printId={search.card}
+        language={lang}
+        ids={set.cards.map((card) => card.printId)}
+      />
     </main>
   )
 }
 
 export const Route = createFileRoute("/sets/$code")({
-  validateSearch: (search: Record<string, unknown>): SetSearch =>
-    isCardLanguage(search.lang) ? { lang: search.lang } : {},
+  validateSearch: (search: Record<string, unknown>): SetSearch => ({
+    ...(isCardLanguage(search.lang) ? { lang: search.lang } : {}),
+    ...(typeof search.card === "string" ? { card: search.card } : {}),
+  }),
   loaderDeps: ({ search }) => ({ lang: search.lang }),
   loader: async ({ context, params, deps }) => {
     const lang = deps.lang ?? defaultCardLanguage(context.preferences.locale)

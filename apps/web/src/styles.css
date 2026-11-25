@@ -133,3 +133,98 @@
     @apply font-sans;
   }
 }
+
+/* ---- Cards: tilt, glare, foil and entrance (pointer driven CSS variables) ---- */
+@layer components {
+  .holo-card {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
+    --o: 0;
+    position: relative;
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.3s;
+    will-change: transform;
+  }
+
+  .holo-card[data-active] {
+    transition:
+      transform 0.12s ease-out,
+      box-shadow 0.3s;
+  }
+
+  /* Glare following the pointer. */
+  .holo-card::after,
+  .holo-card[data-foil]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .holo-card::after {
+    z-index: 2;
+    opacity: var(--o);
+    background: radial-gradient(
+      circle at var(--mx) var(--my),
+      rgb(255 255 255 / 0.45),
+      transparent 45%
+    );
+    mix-blend-mode: overlay;
+  }
+
+  /* Rainbow sheen on rare prints. */
+  .holo-card[data-foil]::before {
+    z-index: 1;
+    opacity: calc(var(--o) * 0.55);
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgb(255 90 200 / 0.5) 36%,
+      rgb(120 220 255 / 0.5) 48%,
+      rgb(255 230 120 / 0.5) 60%,
+      transparent 76%
+    );
+    background-size: 240% 240%;
+    background-position: var(--mx) var(--my);
+    mix-blend-mode: color-dodge;
+  }
+
+  .card-in {
+    animation: card-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(min(var(--i, 0), 20) * 30ms);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-card {
+    transform: none !important;
+    transition: none;
+  }
+
+  .card-in {
+    animation: none;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0s;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

@@ -6,6 +6,7 @@ import { UserMenu } from "./user-menu"
 
 const NAV_LINKS = [
   { to: "/", key: "nav.home", exact: true },
+  { to: "/cards", key: "nav.cards", exact: false },
   { to: "/sets", key: "nav.sets", exact: false },
 ] as const
 

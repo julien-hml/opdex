@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 
 type CardLanguageTabsProps = {
   value: CardLanguage
-  counts: Partial<Record<CardLanguage, number>>
+  counts?: Partial<Record<CardLanguage, number>>
 }
 
 // EN / JP / FR switch for the current page, stored in the `lang` search param.
@@ -36,9 +36,11 @@ export const CardLanguageTabs = ({ value, counts }: CardLanguageTabsProps) => {
             {CARD_LANGUAGE_CODES[lang]}
           </span>
           {t(`cardLanguages.${lang}`)}
-          <span className="bg-muted rounded px-1.5 text-xs tabular-nums">
-            {counts[lang] ?? 0}
-          </span>
+          {counts ? (
+            <span className="bg-muted rounded px-1.5 text-xs tabular-nums">
+              {counts[lang] ?? 0}
+            </span>
+          ) : null}
         </Link>
       ))}
     </nav>

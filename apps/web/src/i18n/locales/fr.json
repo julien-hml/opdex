@@ -5,7 +5,8 @@
   },
   "nav": {
     "home": "Accueil",
-    "sets": "Extensions"
+    "sets": "Extensions",
+    "cards": "La cardlist"
   },
   "api": {
     "checking": "API…",
@@ -47,11 +48,63 @@
     }
   },
   "cards": {
-    "language": "Langue des cartes"
+    "language": "Langue des cartes",
+    "title": "La cardlist",
+    "kicker": "Toutes les cartes, toutes les langues",
+    "empty": "Aucune carte ne correspond à ces filtres.",
+    "loadMore": "Voir plus"
   },
   "cardLanguages": {
     "en": "anglais",
     "jp": "japonais",
     "fr": "français"
+  },
+  "filters": {
+    "search": "Rechercher une carte ou un numéro…",
+    "all": "Toutes",
+    "set": "Extension",
+    "color": "Couleur",
+    "category": "Type",
+    "rarity": "Rareté",
+    "clear": "Effacer"
+  },
+  "categories": {
+    "Leader": "Leader",
+    "Character": "Personnage",
+    "Event": "Événement",
+    "Stage": "Lieu"
+  },
+  "colors": {
+    "Red": "Rouge",
+    "Green": "Vert",
+    "Blue": "Bleu",
+    "Purple": "Violet",
+    "Black": "Noir",
+    "Yellow": "Jaune"
+  },
+  "rarities": {
+    "Leader": "Leader",
+    "Common": "Commune",
+    "Uncommon": "Peu commune",
+    "Rare": "Rare",
+    "SuperRare": "Super rare",
+    "SecretRare": "Secrète rare",
+    "TreasureRare": "Trésor rare",
+    "Special": "Spéciale",
+    "Promo": "Promo"
+  },
+  "detail": {
+    "title": "Carte",
+    "close": "Fermer",
+    "previous": "Carte précédente",
+    "next": "Carte suivante",
+    "cost": "Coût",
+    "life": "Vie",
+    "power": "Puissance",
+    "counter": "Contre",
+    "types": "Types",
+    "effect": "Effet",
+    "trigger": "Déclenchement",
+    "prints": "Versions"
   }
 }

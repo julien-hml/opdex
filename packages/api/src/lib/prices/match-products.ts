@@ -1,4 +1,5 @@
 import { parseOfficialId } from "../import/parse"
+import { PRICE_MARKETS, type PriceMarket } from "./markets"
 
 export type CardmarketProduct = {
   idProduct: number
@@ -68,30 +69,44 @@ const homeProducts = (products: CardmarketProduct[], trendOf: TrendOf) => {
   return base ? [base, ...home.filter((product) => product !== base)] : []
 }
 
-// Print id -> Cardmarket product id.
+export type ProductMatch = {
+  printId: string
+  market: PriceMarket
+  idProduct: number
+}
+
+type MatchOptions = {
+  trendOf: TrendOf
+  // Which market an expansion sells (English unless proven Japanese).
+  marketOfExpansion: (idExpansion: number) => PriceMarket
+}
+
+// Each print -> its Cardmarket product in every market that sells it.
 export const matchProducts = (
   products: CardmarketProduct[],
   prints: PrintRef[],
-  trendOf: TrendOf,
-) => {
-  const groups = groupByCode(products)
-  const matches = new Map<string, number>()
+  { trendOf, marketOfExpansion }: MatchOptions,
+): ProductMatch[] =>
+  PRICE_MARKETS.flatMap((market) => {
+    const groups = groupByCode(
+      products.filter(
+        (product) => marketOfExpansion(product.idExpansion) === market,
+      ),
+    )
 
-  for (const print of prints) {
-    const { code, variant } = parseOfficialId(print.officialId)
-    const rank = parallelRank(variant)
-    const product =
-      rank === null
-        ? null
-        : homeProducts(groups.get(code) ?? [], trendOf).at(rank)
+    return prints.flatMap((print) => {
+      const { code, variant } = parseOfficialId(print.officialId)
+      const rank = parallelRank(variant)
+      const product =
+        rank === null
+          ? null
+          : homeProducts(groups.get(code) ?? [], trendOf).at(rank)
 
-    if (product) {
-      matches.set(print.printId, product.idProduct)
-    }
-  }
-
-  return matches
-}
+      return product
+        ? [{ printId: print.printId, market, idProduct: product.idProduct }]
+        : []
+    })
+  })
 
 const toCents = (euros: number | null) =>
   euros === null ? null : Math.round(euros * 100)

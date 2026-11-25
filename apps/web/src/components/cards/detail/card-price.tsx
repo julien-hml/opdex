@@ -13,7 +13,8 @@ const Average = ({ label, value }: { label: string; value: string }) => (
   </div>
 )
 
-// Cardmarket price guide of the print (all languages together).
+// Cardmarket price guide of the print in the market of the shown language
+// (Japanese expansion for jp, English expansion for en and fr).
 export const CardPrice = ({ card }: { card: CardDetail }) => {
   const { t } = useTranslation()
   const { locale } = usePreferences()

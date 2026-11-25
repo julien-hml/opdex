@@ -17,12 +17,27 @@ const TRENDS: Record<number, number> = {
   11: 2.11,
   12: 3696,
   20: 1,
+  30: 25.65,
+  31: 0.07,
 }
 
-const trendOf = (id: number) => TRENDS[id] ?? null
+// Expansion 3 is the Japanese one ("(Non-English)" sealed products).
+const options = {
+  trendOf: (id: number) => TRENDS[id] ?? null,
+  marketOfExpansion: (id: number) =>
+    id === 3 ? ("jp" as const) : ("en" as const),
+}
 
 const prints = (...officialIds: string[]) =>
   officialIds.map((officialId) => ({ printId: officialId, officialId }))
+
+const productOf = (
+  matches: ReturnType<typeof matchProducts>,
+  printId: string,
+  market = "en",
+) =>
+  matches.find((match) => match.printId === printId && match.market === market)
+    ?.idProduct
 
 describe("cardCodeFromProductName", () => {
   it("reads the card number between parentheses", () => {
@@ -42,30 +57,49 @@ describe("matchProducts", () => {
   ]
 
   it("maps the base print to the cheapest product of the home expansion", () => {
-    const matches = matchProducts(products, prints("OP01-001"), trendOf)
+    const matches = matchProducts(products, prints("OP01-001"), options)
 
-    expect(matches.get("OP01-001")).toBe(11)
+    expect(productOf(matches, "OP01-001")).toBe(11)
   })
 
   it("maps parallels to the other products in creation order", () => {
     const matches = matchProducts(
       products,
       prints("OP01-001_p1", "OP01-001_p2"),
-      trendOf,
+      options,
     )
 
-    expect(matches.get("OP01-001_p1")).toBe(10)
-    expect(matches.get("OP01-001_p2")).toBe(12)
+    expect(productOf(matches, "OP01-001_p1")).toBe(10)
+    expect(productOf(matches, "OP01-001_p2")).toBe(12)
+  })
+
+  it("prices the Japanese copies from the Japanese expansion", () => {
+    // Like OP-09: the Japanese expansion was created first.
+    const matches = matchProducts(
+      [
+        product(31, "Shanks (OP09-001)", 3),
+        product(32, "Shanks (OP09-001)", 3),
+        product(40, "Shanks (OP09-001)"),
+        product(30, "Shanks (OP09-001)"),
+      ].sort((a, b) => a.idProduct - b.idProduct),
+      prints("OP09-001", "OP09-001_p1"),
+      options,
+    )
+
+    expect(productOf(matches, "OP09-001", "jp")).toBe(31)
+    expect(productOf(matches, "OP09-001_p1", "jp")).toBe(32)
+    expect(productOf(matches, "OP09-001", "en")).toBe(30)
+    expect(productOf(matches, "OP09-001_p1", "en")).toBe(40)
   })
 
   it("leaves reprints, extra parallels and unknown codes unpriced", () => {
     const matches = matchProducts(
       products,
       prints("OP01-001_r1", "OP01-001_p3", "OP99-001"),
-      trendOf,
+      options,
     )
 
-    expect(matches.size).toBe(0)
+    expect(matches).toHaveLength(0)
   })
 })
 

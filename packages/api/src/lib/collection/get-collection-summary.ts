@@ -7,6 +7,7 @@ import {
   sets,
 } from "../../db/schema"
 import { type CardLanguage, SET_KINDS } from "../cards/constants"
+import { marketOf } from "../prices/markets"
 
 type Scope = { userId: string; language: CardLanguage }
 
@@ -57,7 +58,13 @@ const collectionValue = async (db: Database, { userId, language }: Scope) => {
         ),
     })
     .from(collectionItems)
-    .innerJoin(cardPrices, eq(cardPrices.printId, collectionItems.printId))
+    .innerJoin(
+      cardPrices,
+      and(
+        eq(cardPrices.printId, collectionItems.printId),
+        eq(cardPrices.market, marketOf(language)),
+      ),
+    )
     .where(
       and(
         eq(collectionItems.userId, userId),

@@ -27,7 +27,8 @@ describe("syncPrices", () => {
     const result = await syncFixturePrices(db)
 
     expect(result.priced).toBeGreaterThan(0)
-    expect(result.priced).toBeLessThanOrEqual(result.prints)
+    // At most one price per print and market (en, jp).
+    expect(result.priced).toBeLessThanOrEqual(result.prints * 2)
 
     const card = await getCard(db, {
       printId: await printIdOf("OP01-001_p1"),
@@ -38,6 +39,24 @@ describe("syncPrices", () => {
       cardmarketProductId: 690369,
       trend: 56321,
     })
+  })
+
+  it("prices Japanese copies from the Japanese expansion", async () => {
+    await syncFixturePrices(db)
+    const printId = await printIdOf("OP09-001_p1")
+    const priceIn = async (language: "en" | "jp" | "fr") =>
+      (await getCard(db, { printId, language }))?.price
+
+    // Expansion 5887 sells "(Non-English)" boosters, 5755 the English ones.
+    expect(await priceIn("jp")).toMatchObject({
+      cardmarketProductId: 786302,
+      trend: 1501,
+    })
+    expect(await priceIn("en")).toMatchObject({
+      cardmarketProductId: 802859,
+      trend: 2565,
+    })
+    expect(await priceIn("fr")).toMatchObject({ cardmarketProductId: 802859 })
   })
 
   it("is idempotent", async () => {

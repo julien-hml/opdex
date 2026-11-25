@@ -1,4 +1,4 @@
-import { asc, eq, inArray } from "drizzle-orm"
+import { and, asc, eq, inArray } from "drizzle-orm"
 import type { Database } from "../../db"
 import {
   cardPrices,
@@ -7,6 +7,7 @@ import {
   cards,
   sets,
 } from "../../db/schema"
+import { marketOf } from "../prices/markets"
 import type { CardLanguage } from "./constants"
 
 // One print with its card stats, every localization (language switcher) and
@@ -21,7 +22,14 @@ export const getCard = async (
       .from(cardPrints)
       .innerJoin(cards, eq(cards.id, cardPrints.cardId))
       .innerJoin(sets, eq(sets.id, cardPrints.setId))
-      .leftJoin(cardPrices, eq(cardPrices.printId, cardPrints.id))
+      // The price of the market selling copies in this language.
+      .leftJoin(
+        cardPrices,
+        and(
+          eq(cardPrices.printId, cardPrints.id),
+          eq(cardPrices.market, marketOf(language)),
+        ),
+      )
       .where(eq(cardPrints.id, printId))
       .limit(1)
   ).at(0)

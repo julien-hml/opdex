@@ -49,12 +49,17 @@ served through `/api/images/:lang/:file` (edge-cached).
 ## Prices
 
 Prices come from Cardmarket public catalog files for One Piece (game 18,
-`products_singles_18.json` + `price_guide_18.json`), refreshed daily by a
-Cloudflare Cron Trigger (`0 4 * * *`, [apps/web/src/server.ts](apps/web/src/server.ts))
-or manually with `pnpm prices:sync`. A code home expansion on Cardmarket holds
-its base print (the cheapest product) and its parallels (creation order);
-reprints and promos are not matched yet. Prices are stored in euro cents and
-apply to every language.
+`products_singles_18.json`, `products_nonsingles_18.json` and
+`price_guide_18.json`), refreshed daily by a Cloudflare Cron Trigger
+(`0 4 * * *`, [apps/web/src/server.ts](apps/web/src/server.ts)) or manually with
+`pnpm prices:sync`.
+
+Cardmarket sells Japanese cards in their own expansions (their sealed products
+are named "… (Non-English)"), while English and French copies share the English
+expansion. Each print therefore has one price per market: `jp` for Japanese
+copies, `en` for English and French ones. In a market, the code home expansion
+holds its base print (the cheapest product) and its parallels (creation order);
+reprints and promos are not matched yet. Prices are stored in euro cents.
 
 ## Authentication
 

@@ -18,6 +18,10 @@ const envSchema = z.object({
   TRUSTED_ORIGINS: commaSeparated,
   DISCORD_CLIENT_ID: z.string().default(""),
   DISCORD_CLIENT_SECRET: z.string().default(""),
+  // Production URL owning the Discord callback: previews sign in through it.
+  OAUTH_PROXY_URL: z.url().optional(),
+  // Shared by production and previews to encrypt the proxied OAuth data.
+  OAUTH_PROXY_SECRET: z.string().min(32).optional(),
 })
 
 export type Env = z.infer<typeof envSchema>

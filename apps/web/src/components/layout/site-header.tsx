@@ -4,7 +4,10 @@ import { LanguageSwitcher } from "./language-switcher"
 import { ThemeToggle } from "./theme-toggle"
 import { UserMenu } from "./user-menu"
 
-const NAV_LINKS = [{ to: "/", key: "nav.home", exact: true }] as const
+const NAV_LINKS = [
+  { to: "/", key: "nav.home", exact: true },
+  { to: "/sets", key: "nav.sets", exact: false },
+] as const
 
 export const SiteHeader = () => {
   const { t } = useTranslation()

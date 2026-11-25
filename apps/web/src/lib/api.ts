@@ -31,7 +31,7 @@ type ResultOf<TResponse> = TResponse extends {
     : never
   : never
 
-class ApiError extends Error {
+export class ApiError extends Error {
   constructor(
     readonly status: number,
     readonly key: string,

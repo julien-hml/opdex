@@ -22,7 +22,9 @@
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
     "env-symlink": "ln -sf $PWD/.env ./apps/web/.env && ln -sf $PWD/.env ./packages/api/.env",
-    "prepare": "husky"
+    "prepare": "husky",
+    "cards:import": "pnpm --filter @opdex/api cards:import",
+    "db:seed": "pnpm --filter @opdex/api db:seed"
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",

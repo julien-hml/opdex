@@ -16,6 +16,8 @@
     "test:integration": "pnpm --filter @opdex/api test:integration",
     "test:e2e": "pnpm --filter @opdex/web test:e2e",
     "screenshots": "pnpm --filter @opdex/web screenshots",
+    "deploy:production": "pnpm --filter @opdex/web run deploy",
+    "deploy:preview": "cross-env CLOUDFLARE_ENV=preview pnpm --filter @opdex/web run deploy",
     "db:generate": "pnpm --filter @opdex/api db:generate",
     "db:migrate": "pnpm --filter @opdex/api db:migrate",
     "db:studio": "pnpm --filter @opdex/api db:studio",
@@ -29,6 +31,7 @@
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "cross-env": "^10.1.0",
     "husky": "^9.1.7",
     "knip": "^6.48.0",
     "prettier": "^3.10.1",

@@ -218,6 +218,86 @@ Every push to `main` then runs migrations → build → `wrangler deploy` →
 | `pnpm test:e2e`         | Playwright against `pnpm dev`                            |
 | `pnpm screenshots`      | Regenerates `docs/screenshots/*.png` for PR descriptions |
 
+## Deployment
+
+Production and preview are two Workers built from the same script
+(`apps/web` → `vite build && wrangler deploy`). The only difference is the
+[Wrangler environment](https://developers.cloudflare.com/workers/wrangler/environments/)
+picked at build time with `CLOUDFLARE_ENV`, declared in
+[apps/web/wrangler.jsonc](apps/web/wrangler.jsonc):
+
+| Command                  | `CLOUDFLARE_ENV` | Worker          |
+| ------------------------ | ---------------- | --------------- |
+| `pnpm deploy:production` | _(unset)_        | `opdex`         |
+| `pnpm deploy:preview`    | `preview`        | `opdex-preview` |
+
+Use `pnpm deploy:*`, not `pnpm deploy` (a built-in pnpm command). The examples
+below are for production; for preview add `--env preview` to `wrangler` commands
+and use the `opdex-preview` names.
+
+### One-time setup (per environment)
+
+Run from `apps/web` after `pnpm wrangler login`:
+
+1. **Database**: create a PostgreSQL database (Neon, Supabase…) reachable from
+   Cloudflare, one per environment.
+2. **Hyperdrive**: create the config and paste the printed id into
+   `wrangler.jsonc` (top-level `hyperdrive` for production,
+   `env.preview.hyperdrive` for preview).
+
+   ```bash
+   pnpm wrangler hyperdrive create opdex --connection-string="postgresql://…"
+   ```
+
+3. **Secrets**: the Worker reads the same variables as `.env`, except the
+   database which comes from Hyperdrive.
+
+   ```bash
+   pnpm wrangler secret put BETTER_AUTH_SECRET     # openssl rand -base64 32
+   pnpm wrangler secret put BETTER_AUTH_URL        # e.g. https://opdex.<account>.workers.dev
+   pnpm wrangler secret put DISCORD_CLIENT_ID
+   pnpm wrangler secret put DISCORD_CLIENT_SECRET
+   pnpm wrangler secret put TRUSTED_ORIGINS        # optional, comma-separated
+   ```
+
+4. **Discord**: add `<BETTER_AUTH_URL>/api/auth/callback/discord` to the app's
+   redirects (or use a separate Discord app for preview).
+
+### Automatic production deploy (merge to main)
+
+Every push to `main` (i.e. a merged PR) runs CI; once all checks pass, the
+`deploy-production` job in [.github/workflows/ci.yml](.github/workflows/ci.yml)
+runs `pnpm db:migrate` then `pnpm deploy:production`. Runs on `main` are never
+cancelled, and deploys are queued one at a time.
+
+In GitHub → Settings → Environments, create a `production` environment with:
+
+| Kind     | Name                    | Value                                                                   |
+| -------- | ----------------------- | ----------------------------------------------------------------------- |
+| Secret   | `CLOUDFLARE_API_TOKEN`  | API token from the "Edit Cloudflare Workers" template                   |
+| Secret   | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → Workers & Pages → Account ID                     |
+| Secret   | `DATABASE_URL`          | Direct connection string of the production database (for migrations)    |
+| Variable | `PRODUCTION_URL`        | Optional, shown as the deployment link (e.g. same as `BETTER_AUTH_URL`) |
+
+Worker secrets (`BETTER_AUTH_SECRET`, Discord…) stay in Cloudflare (step 3
+above); `wrangler deploy` keeps them across deploys.
+
+### Manual release (preview, or production by hand)
+
+```bash
+# 1. Apply pending migrations to the target database (direct URL, not Hyperdrive)
+DATABASE_URL="postgresql://…" pnpm db:migrate
+
+# 2. Build and deploy
+pnpm deploy:production   # or: pnpm deploy:preview
+```
+
+Migrate before deploying so the new code never runs against an old schema. Logs
+are available with `pnpm wrangler tail` (add `--env preview` for preview).
+
+To run the production build locally, use `pnpm --filter @opdex/web build` then
+`pnpm --filter @opdex/web preview` (served on :3000 against the docker database).
+
 ## Quality gate
 
 A [Husky](https://typicode.github.io/husky/) pre-commit hook

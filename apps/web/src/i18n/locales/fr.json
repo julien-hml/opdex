@@ -7,7 +7,8 @@
     "home": "Accueil",
     "sets": "Extensions",
     "cards": "La cardlist",
-    "collection": "Mon classeur"
+    "collection": "Mon classeur",
+    "menu": "Menu"
   },
   "api": {
     "checking": "API…",

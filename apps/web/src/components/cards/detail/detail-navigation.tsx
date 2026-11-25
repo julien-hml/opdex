@@ -1,8 +1,9 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
+// Phones: at the bottom, in thumb reach. Larger screens: on the sides.
 const ARROW =
-  "fixed top-1/2 z-50 hidden -translate-y-1/2 rounded-xl border border-white/15 bg-white/5 p-3 text-white transition hover:bg-white/15 disabled:opacity-20 md:block"
+  "fixed bottom-3 z-50 rounded-xl border border-white/15 bg-black/40 p-3 text-white backdrop-blur transition hover:bg-white/15 disabled:opacity-20 md:top-1/2 md:bottom-auto md:-translate-y-1/2 md:bg-white/5 md:backdrop-blur-none"
 
 type DetailNavigationProps = {
   index: number
@@ -43,7 +44,10 @@ export const DetailNavigation = ({
       >
         <ChevronRightIcon className="size-6" />
       </button>
-      <p className="fixed bottom-4 left-1/2 -translate-x-1/2 text-xs font-black tracking-widest text-white/60 tabular-nums">
+      <p
+        className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full bg-black/40 px-3 py-1.5 text-xs font-black tracking-widest text-white/60 tabular-nums backdrop-blur md:bg-transparent md:p-0 md:backdrop-blur-none"
+        data-testid="card-detail-position"
+      >
         {String(index + 1).padStart(2, "0")} — {total}
       </p>
     </>

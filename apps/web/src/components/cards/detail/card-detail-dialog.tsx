@@ -2,7 +2,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { useQuery } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import { XIcon } from "lucide-react"
-import { type KeyboardEvent, useState } from "react"
+import { type KeyboardEvent, type TouchEvent, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import type { CardLanguage } from "@/lib/cards"
 import { cardQuery } from "@/lib/queries/cards"
@@ -29,6 +29,9 @@ const tint = (colors: string[] | undefined) =>
   `radial-gradient(circle at 75% 40%, ${TINTS[colors?.[0] ?? ""] ?? "transparent"}, transparent 60%)`
 
 const STEP_KEYS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 }
+
+// Pixels a finger must travel sideways for a swipe to change card.
+const SWIPE_DISTANCE = 60
 
 export const CardDetailDialog = ({
   printId,
@@ -75,6 +78,35 @@ export const CardDetailDialog = ({
     }
   }
 
+  // Touch screens: a horizontal swipe steps like the arrow keys. A mostly
+  // vertical gesture is a scroll and is left alone.
+  const swipeStart = useRef<{ x: number; y: number } | null>(null)
+
+  const onTouchStart = (event: TouchEvent) => {
+    const touch = event.touches.item(0)
+
+    swipeStart.current =
+      event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+  }
+
+  const onTouchEnd = (event: TouchEvent) => {
+    const start = swipeStart.current
+    const touch = event.changedTouches.item(0)
+
+    swipeStart.current = null
+
+    if (!start) {
+      return
+    }
+
+    const dx = touch.clientX - start.x
+    const dy = touch.clientY - start.y
+
+    if (Math.abs(dx) > SWIPE_DISTANCE && Math.abs(dx) > 2 * Math.abs(dy)) {
+      step(dx < 0 ? 1 : -1)
+    }
+  }
+
   return (
     <DialogPrimitive.Root
       open={Boolean(printId)}
@@ -83,9 +115,12 @@ export const CardDetailDialog = ({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
         <DialogPrimitive.Popup
-          className="fixed inset-0 z-50 overflow-y-auto px-4 py-12 text-white outline-none sm:px-20"
+          // Phones: room for the close button above and the arrows below.
+          className="fixed inset-0 z-50 overflow-y-auto px-4 pt-16 pb-24 text-white outline-none sm:px-20 md:py-12"
           style={{ background: tint(card?.colors) }}
           onKeyDown={onKeyDown}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
           data-testid="card-detail"
         >
           <DialogPrimitive.Title className="sr-only">

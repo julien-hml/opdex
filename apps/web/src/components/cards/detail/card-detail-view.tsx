@@ -64,7 +64,7 @@ export const CardDetailView = ({
   const text = card.localization
 
   return (
-    <div className="grid w-full items-center gap-8 md:grid-cols-[1fr_minmax(0,400px)]">
+    <div className="grid w-full items-center gap-6 md:gap-8 md:grid-cols-[1fr_minmax(0,400px)]">
       <div className="flex min-w-0 flex-col gap-5">
         <p className="text-primary text-xs font-black tracking-[0.2em] uppercase">
           {text?.setCode ?? card.setCode} · {card.officialId.replace("_", " ")}{" "}
@@ -92,7 +92,8 @@ export const CardDetailView = ({
       {text ? (
         <HoloCard
           foil={isFoil(card)}
-          className="mx-auto w-full max-w-[400px] shadow-2xl shadow-black/60"
+          // Phones: a smaller card above the text, so it is seen first.
+          className="order-first mx-auto w-full max-w-60 shadow-2xl shadow-black/60 md:order-none md:max-w-[400px]"
         >
           <img
             src={cardImageSrc(text)}

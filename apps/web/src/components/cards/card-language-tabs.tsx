@@ -32,10 +32,11 @@ export const CardLanguageTabs = ({ value, counts }: CardLanguageTabsProps) => {
               : "text-muted-foreground hover:text-foreground border-transparent",
           )}
         >
-          <span className="text-muted-foreground text-[10px] font-black">
+          {/* Phones show the code alone: the full names do not fit. */}
+          <span className="text-xs font-black sm:text-muted-foreground sm:text-[10px]">
             {CARD_LANGUAGE_CODES[lang]}
           </span>
-          {t(`cardLanguages.${lang}`)}
+          <span className="hidden sm:inline">{t(`cardLanguages.${lang}`)}</span>
           {counts ? (
             <span className="bg-muted rounded px-1.5 text-xs tabular-nums">
               {counts[lang] ?? 0}

@@ -15,7 +15,7 @@
       "binding": "HYPERDRIVE",
       // Replace with the id printed by `wrangler hyperdrive create opdex`
       // (docs/deploy.md).
-      "id": "3f2c9a1b4d5e6f708192a3b4c5d6e7f8",
+      "id": "06dc556b728d4333b40f1a031f2819fc",
       // Used by `vite dev` / `vite preview`: the docker compose database.
       // Override with CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE.
       "localConnectionString": "postgresql://opdex:opdex@localhost:5432/opdex",

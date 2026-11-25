@@ -57,6 +57,17 @@ test.describe("card detail", () => {
     await expect(page).not.toHaveURL(/card=/u)
   })
 
+  test("loads the detail on hover, before the click", async ({ page }) => {
+    await gotoHydrated(page, "/sets/OP-09?lang=en")
+    const detailRequest = page.waitForRequest(/\/api\/cards\/[0-9a-f-]{36}/u)
+
+    await page.getByTestId("card-tile").first().hover()
+    await detailRequest
+
+    await page.getByTestId("card-tile").first().click()
+    await expect(page.getByTestId("card-detail-image")).toBeVisible()
+  })
+
   test("navigates to the next card", async ({ page }) => {
     await gotoHydrated(page, "/sets/OP-09?lang=en")
     await page.getByTestId("card-tile").first().click()

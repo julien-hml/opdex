@@ -1,0 +1,2625 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-25T12:38:11+0100",
+  "products": [
+    {
+      "idProduct": 691243,
+      "name": "Romance Dawn Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2023-01-09 15:14:54"
+    },
+    {
+      "idProduct": 691244,
+      "name": "Romance Dawn Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2023-01-09 15:43:14"
+    },
+    {
+      "idProduct": 692261,
+      "name": "Super PreRelease Starter Deck: Straw Hat Crew",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 5237,
+      "idMetacard": 0,
+      "dateAdded": "2023-01-17 16:36:06"
+    },
+    {
+      "idProduct": 692262,
+      "name": "Starter Deck: Straw Hat Crew",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 5237,
+      "idMetacard": 0,
+      "dateAdded": "2023-01-17 16:36:24"
+    },
+    {
+      "idProduct": 693904,
+      "name": "Romance Dawn Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5484,
+      "idMetacard": 0,
+      "dateAdded": "2023-01-24 13:18:13"
+    },
+    {
+      "idProduct": 693905,
+      "name": "Romance Dawn Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5484,
+      "idMetacard": 0,
+      "dateAdded": "2023-01-24 13:26:06"
+    },
+    {
+      "idProduct": 696228,
+      "name": "Romance Dawn Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-09 14:18:40"
+    },
+    {
+      "idProduct": 696229,
+      "name": "Romance Dawn Booster Box Case (12x Booster Box) (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5484,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-09 14:52:53"
+    },
+    {
+      "idProduct": 696451,
+      "name": "Romance Dawn Box Promotion Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-13 10:45:57"
+    },
+    {
+      "idProduct": 696452,
+      "name": "Romance Dawn Box Promotion Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5484,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-13 10:47:29"
+    },
+    {
+      "idProduct": 696674,
+      "name": "DON!! Card Pack Vol.1",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-14 15:44:21"
+    },
+    {
+      "idProduct": 696676,
+      "name": "Online Regional Participation Pack Vol.1",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-14 15:51:08"
+    },
+    {
+      "idProduct": 696696,
+      "name": "DON!! Card Pack Vol.2",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-14 16:13:09"
+    },
+    {
+      "idProduct": 696726,
+      "name": "Offline Regional Participation Pack 2023 Vol.1",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-15 16:23:21"
+    },
+    {
+      "idProduct": 698048,
+      "name": "Premium Card Collection 25th Edition (Non-English)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-20 14:28:28"
+    },
+    {
+      "idProduct": 698058,
+      "name": "Premium Card Collection 25th Edition",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-20 14:31:38"
+    },
+    {
+      "idProduct": 698579,
+      "name": "Demo Deck: Monkey.D.Luffy (OP01-003)",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6501,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-21 16:31:11"
+    },
+    {
+      "idProduct": 698581,
+      "name": "Demo Deck: Roronoa Zoro (OP01-001) (Incl. 1x Promotion Pack 2023 Vol.1)",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6501,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-21 16:37:16"
+    },
+    {
+      "idProduct": 699706,
+      "name": "Promotion Pack 2022 Vol.2 (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2023-02-24 18:01:29"
+    },
+    {
+      "idProduct": 701269,
+      "name": "Revision Pack",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5302,
+      "idMetacard": 0,
+      "dateAdded": "2023-03-06 09:31:53"
+    },
+    {
+      "idProduct": 701998,
+      "name": "Judge Pack Vol.1",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5312,
+      "idMetacard": 0,
+      "dateAdded": "2023-03-17 17:09:50"
+    },
+    {
+      "idProduct": 703017,
+      "name": "Premium Card Collection -ONE PIECE FILM RED Edition-",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2023-03-21 18:57:18"
+    },
+    {
+      "idProduct": 714443,
+      "name": "Pillars of Strength Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2023-05-19 14:24:22"
+    },
+    {
+      "idProduct": 714451,
+      "name": "Ultimate Deck: The Three Captains",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 5380,
+      "idMetacard": 0,
+      "dateAdded": "2023-05-19 15:16:43"
+    },
+    {
+      "idProduct": 714452,
+      "name": "Pillars of Strength Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5482,
+      "idMetacard": 0,
+      "dateAdded": "2023-05-19 15:29:57"
+    },
+    {
+      "idProduct": 714454,
+      "name": "Pillars of Strength Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5482,
+      "idMetacard": 0,
+      "dateAdded": "2023-05-19 15:32:22"
+    },
+    {
+      "idProduct": 714456,
+      "name": "Pillars of Strength Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2023-05-19 15:35:25"
+    },
+    {
+      "idProduct": 719922,
+      "name": "Strawhat-Crew DON!! - Set",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2023-06-23 12:46:35"
+    },
+    {
+      "idProduct": 720217,
+      "name": "Pillars of Strength Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2023-06-26 11:29:08"
+    },
+    {
+      "idProduct": 720218,
+      "name": "Pillars of Strength Booster Box Case (12x Booster Box) (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5482,
+      "idMetacard": 0,
+      "dateAdded": "2023-06-26 11:31:04"
+    },
+    {
+      "idProduct": 725745,
+      "name": "Awakening of the New Era Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2023-08-04 12:31:08"
+    },
+    {
+      "idProduct": 725746,
+      "name": "Awakening of the New Era Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5481,
+      "idMetacard": 0,
+      "dateAdded": "2023-08-04 12:33:19"
+    },
+    {
+      "idProduct": 725747,
+      "name": "Awakening of the New Era Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5481,
+      "idMetacard": 0,
+      "dateAdded": "2023-08-04 12:34:49"
+    },
+    {
+      "idProduct": 725748,
+      "name": "Awakening of the New Era Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2023-08-04 13:04:47"
+    },
+    {
+      "idProduct": 729845,
+      "name": "Offline Regional Participation Pack 2023 Vol.2",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2023-08-25 02:48:47"
+    },
+    {
+      "idProduct": 729846,
+      "name": "Judge Pack Vol.2",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5312,
+      "idMetacard": 0,
+      "dateAdded": "2023-08-25 02:49:20"
+    },
+    {
+      "idProduct": 733067,
+      "name": "Kingdoms of Intrigue Dash Pack",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5303,
+      "idMetacard": 0,
+      "dateAdded": "2023-09-15 15:03:05"
+    },
+    {
+      "idProduct": 733134,
+      "name": "Awakening of the New Era Booster Box Case (12x Booster Box) (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5481,
+      "idMetacard": 0,
+      "dateAdded": "2023-09-17 03:01:02"
+    },
+    {
+      "idProduct": 733135,
+      "name": "Awakening of the New Era Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2023-09-17 03:01:40"
+    },
+    {
+      "idProduct": 740378,
+      "name": "Premium Card Collection - Best Selection Vol.1",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2023-10-19 13:23:43"
+    },
+    {
+      "idProduct": 740846,
+      "name": "Premium Card Collection Uta (Non-English)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2023-10-24 18:14:21"
+    },
+    {
+      "idProduct": 741104,
+      "name": "Wings of the Captain Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2023-10-26 16:37:23"
+    },
+    {
+      "idProduct": 741105,
+      "name": "Wings of the Captain Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2023-10-26 16:38:00"
+    },
+    {
+      "idProduct": 741106,
+      "name": "Wings of the Captain Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2023-10-26 16:38:52"
+    },
+    {
+      "idProduct": 744669,
+      "name": "Premium Card Collection Girls Edition (Non-English)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2023-11-08 15:01:25"
+    },
+    {
+      "idProduct": 747229,
+      "name": "Ultimate Deck: The Three Captains (Non-English)",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 5558,
+      "idMetacard": 0,
+      "dateAdded": "2023-11-28 22:25:14"
+    },
+    {
+      "idProduct": 748063,
+      "name": "Double Pack Set Vol.2",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2023-12-07 10:46:31"
+    },
+    {
+      "idProduct": 749682,
+      "name": "Memorial Collection Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5580,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-02 16:02:41"
+    },
+    {
+      "idProduct": 749683,
+      "name": "Memorial Collection Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5580,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-02 16:04:11"
+    },
+    {
+      "idProduct": 749903,
+      "name": "Romance Dawn Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-05 06:00:47"
+    },
+    {
+      "idProduct": 749905,
+      "name": "Pillars of Strength Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-05 06:02:02"
+    },
+    {
+      "idProduct": 749907,
+      "name": "Awakening of the New Era Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-05 06:03:20"
+    },
+    {
+      "idProduct": 749908,
+      "name": "Online Regional Participation Pack Vol.2",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-05 06:28:48"
+    },
+    {
+      "idProduct": 750063,
+      "name": "Memorial Collection Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-09 09:57:29"
+    },
+    {
+      "idProduct": 750064,
+      "name": "Memorial Collection Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-09 09:58:02"
+    },
+    {
+      "idProduct": 750065,
+      "name": "Memorial Collection Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-09 09:59:16"
+    },
+    {
+      "idProduct": 750066,
+      "name": "Memorial Collection (12x Booster Box) (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5580,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-09 10:00:24"
+    },
+    {
+      "idProduct": 750519,
+      "name": "Wings of the Captain Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-12 07:31:38"
+    },
+    {
+      "idProduct": 752999,
+      "name": "Double Pack Set Vol.3",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-25 01:52:48"
+    },
+    {
+      "idProduct": 753286,
+      "name": "1st Anniversary Set (English Version)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2024-01-25 13:18:26"
+    },
+    {
+      "idProduct": 755369,
+      "name": "Romance Dawn Booster Box (Pre-Errata)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5624,
+      "idMetacard": 0,
+      "dateAdded": "2024-02-07 12:09:21"
+    },
+    {
+      "idProduct": 755371,
+      "name": "Romance Dawn Booster Box Case (12x Booster Box) (Pre-Errata)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5624,
+      "idMetacard": 0,
+      "dateAdded": "2024-02-07 12:10:01"
+    },
+    {
+      "idProduct": 762660,
+      "name": "Online Regional Participation Pack 2024 Vol.1",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2024-03-25 00:16:14"
+    },
+    {
+      "idProduct": 763460,
+      "name": "Uta Deck Battle Participation Pack",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5303,
+      "idMetacard": 0,
+      "dateAdded": "2024-03-26 14:03:19"
+    },
+    {
+      "idProduct": 764459,
+      "name": "Offline Regional Participation Pack 2024 Vol.1",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2024-04-04 16:13:53"
+    },
+    {
+      "idProduct": 765985,
+      "name": "Chinese New Year Red Envelope - Roronoa Zoro",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5510,
+      "idMetacard": 0,
+      "dateAdded": "2024-04-16 13:57:42"
+    },
+    {
+      "idProduct": 765986,
+      "name": "Premium Card Collection - Best Selection Vol.2",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2024-04-16 14:17:47"
+    },
+    {
+      "idProduct": 766003,
+      "name": "Premium Card Collection - Best Selection Vol.1 (Non-English)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2024-04-16 15:22:18"
+    },
+    {
+      "idProduct": 766868,
+      "name": "Two Legends Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5744,
+      "idMetacard": 0,
+      "dateAdded": "2024-04-23 14:05:02"
+    },
+    {
+      "idProduct": 766869,
+      "name": "Two Legends Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5744,
+      "idMetacard": 0,
+      "dateAdded": "2024-04-23 14:05:41"
+    },
+    {
+      "idProduct": 768726,
+      "name": "Emperors in the New World Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2024-05-06 06:07:03"
+    },
+    {
+      "idProduct": 768727,
+      "name": "Emperors in the New World Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2024-05-06 06:07:47"
+    },
+    {
+      "idProduct": 768728,
+      "name": "Emperors in the New World Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2024-05-06 06:08:24"
+    },
+    {
+      "idProduct": 776437,
+      "name": "The Best Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5804,
+      "idMetacard": 0,
+      "dateAdded": "2024-07-02 10:46:21"
+    },
+    {
+      "idProduct": 776438,
+      "name": "The Best Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5805,
+      "idMetacard": 0,
+      "dateAdded": "2024-07-02 10:46:53"
+    },
+    {
+      "idProduct": 780227,
+      "name": "Judge Pack Vol.3",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5312,
+      "idMetacard": 0,
+      "dateAdded": "2024-07-26 07:11:37"
+    },
+    {
+      "idProduct": 786291,
+      "name": "Emperors in the New World Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5887,
+      "idMetacard": 0,
+      "dateAdded": "2024-09-03 23:03:56"
+    },
+    {
+      "idProduct": 786292,
+      "name": "Emperors in the New World Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5887,
+      "idMetacard": 0,
+      "dateAdded": "2024-09-03 23:04:58"
+    },
+    {
+      "idProduct": 786293,
+      "name": "Emperors in the New World Booster Box Case (12x Booster Box) (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5887,
+      "idMetacard": 0,
+      "dateAdded": "2024-09-03 23:09:19"
+    },
+    {
+      "idProduct": 792750,
+      "name": "Two Legends Booster Box Case (12x Booster Box) (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5744,
+      "idMetacard": 0,
+      "dateAdded": "2024-10-10 00:52:54"
+    },
+    {
+      "idProduct": 792753,
+      "name": "The Best Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5804,
+      "idMetacard": 0,
+      "dateAdded": "2024-10-10 10:03:03"
+    },
+    {
+      "idProduct": 794731,
+      "name": "Judge Pack Vol.4",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5312,
+      "idMetacard": 0,
+      "dateAdded": "2024-10-24 06:27:25"
+    },
+    {
+      "idProduct": 799449,
+      "name": "The Best Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5805,
+      "idMetacard": 0,
+      "dateAdded": "2024-11-07 18:50:43"
+    },
+    {
+      "idProduct": 802850,
+      "name": "Double Pack Set Vol.6",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2024-12-05 11:23:11"
+    },
+    {
+      "idProduct": 803085,
+      "name": "Emperors in the New World: 2nd Anniversary Tournament Pack",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5979,
+      "idMetacard": 0,
+      "dateAdded": "2024-12-05 14:02:00"
+    },
+    {
+      "idProduct": 804897,
+      "name": "Emperors in the New World Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-01-07 07:26:38"
+    },
+    {
+      "idProduct": 804898,
+      "name": "The Best Booster Box Case (10x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5805,
+      "idMetacard": 0,
+      "dateAdded": "2025-01-07 07:31:45"
+    },
+    {
+      "idProduct": 808198,
+      "name": "Anime 25th Collection Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6018,
+      "idMetacard": 0,
+      "dateAdded": "2025-01-26 23:21:12"
+    },
+    {
+      "idProduct": 808199,
+      "name": "Anime 25th Collection Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6018,
+      "idMetacard": 0,
+      "dateAdded": "2025-01-26 23:22:14"
+    },
+    {
+      "idProduct": 808200,
+      "name": "Anime 25th Collection Booster Box Case (12x Booster Box) (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6018,
+      "idMetacard": 0,
+      "dateAdded": "2025-01-26 23:22:39"
+    },
+    {
+      "idProduct": 808732,
+      "name": "Judge Pack Vol.5",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5312,
+      "idMetacard": 0,
+      "dateAdded": "2025-01-28 16:14:32"
+    },
+    {
+      "idProduct": 808782,
+      "name": "Chinese New Year Red Envelope - Monkey.D.Luffy",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5510,
+      "idMetacard": 0,
+      "dateAdded": "2025-01-29 02:58:24"
+    },
+    {
+      "idProduct": 808783,
+      "name": "Chinese New Year Red Envelope - Boa Hancock",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5510,
+      "idMetacard": 0,
+      "dateAdded": "2025-01-29 02:58:49"
+    },
+    {
+      "idProduct": 809495,
+      "name": "Anime 25th Collection Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6028,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-03 15:49:58"
+    },
+    {
+      "idProduct": 809496,
+      "name": "Anime 25th Collection Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6028,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-03 15:50:29"
+    },
+    {
+      "idProduct": 809497,
+      "name": "Anime 25th Collection Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6028,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-03 15:51:23"
+    },
+    {
+      "idProduct": 809523,
+      "name": "Starter Deck: Straw Hat Crew (Non-English)",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6029,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-03 16:26:26"
+    },
+    {
+      "idProduct": 811401,
+      "name": "Common Set - Romance Dawn (OP01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-12 15:18:08"
+    },
+    {
+      "idProduct": 811404,
+      "name": "Uncommon Set - Romance Dawn (OP01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-12 15:18:39"
+    },
+    {
+      "idProduct": 811405,
+      "name": "Rare Set - Romance Dawn (OP01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-12 15:19:03"
+    },
+    {
+      "idProduct": 811406,
+      "name": "Super Rare Set - Romance Dawn (OP01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-12 15:19:25"
+    },
+    {
+      "idProduct": 811407,
+      "name": "Leader Set - Romance Dawn (OP01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-12 15:19:47"
+    },
+    {
+      "idProduct": 811409,
+      "name": "Full Set - Romance Dawn (OP01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-12 15:20:06"
+    },
+    {
+      "idProduct": 811413,
+      "name": "Common / Uncommon / Rare Set - Romance Dawn (OP01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-12 15:20:47"
+    },
+    {
+      "idProduct": 811627,
+      "name": "Common Set - Pillars of Strength (OP03)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-13 11:05:09"
+    },
+    {
+      "idProduct": 811628,
+      "name": "Uncommon Set - Pillars of Strength (OP03)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-13 11:05:26"
+    },
+    {
+      "idProduct": 811629,
+      "name": "Rare Set - Pillars of Strength (OP03)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-13 11:05:44"
+    },
+    {
+      "idProduct": 811630,
+      "name": "Super Rare Set - Pillars of Strength (OP03)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-13 11:06:09"
+    },
+    {
+      "idProduct": 811631,
+      "name": "Leader Set - Pillars of Strength (OP03)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-13 11:06:40"
+    },
+    {
+      "idProduct": 811632,
+      "name": "Full Set - Pillars of Strength (OP03)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-13 11:07:23"
+    },
+    {
+      "idProduct": 811633,
+      "name": "Common / Uncommon / Rare Set - Pillars of Strength (OP03)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-13 11:07:50"
+    },
+    {
+      "idProduct": 812287,
+      "name": "Alternate Art Set - Romance Dawn (OP01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 16:56:54"
+    },
+    {
+      "idProduct": 812292,
+      "name": "Alternate Art Leader Set - Romance Dawn (OP01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5229,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 16:57:43"
+    },
+    {
+      "idProduct": 812363,
+      "name": "Alternate Art Set - Pillars of Strength (OP03)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 17:23:31"
+    },
+    {
+      "idProduct": 812365,
+      "name": "Alternate Art Leader Set - Pillars of Strength (OP03)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 17:23:53"
+    },
+    {
+      "idProduct": 812368,
+      "name": "Special Card Set - Pillars of Strength (OP03)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5364,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 17:24:16"
+    },
+    {
+      "idProduct": 812395,
+      "name": "Common Set - Awakening of the New Era (OP05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:02:54"
+    },
+    {
+      "idProduct": 812396,
+      "name": "Uncommon Set - Awakening of the New Era (OP05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:03:08"
+    },
+    {
+      "idProduct": 812397,
+      "name": "Rare Set - Awakening of the New Era (OP05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:03:21"
+    },
+    {
+      "idProduct": 812398,
+      "name": "Super Rare Set - Awakening of the New Era (OP05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:03:46"
+    },
+    {
+      "idProduct": 812399,
+      "name": "Leader Set - Awakening of the New Era (OP05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:04:05"
+    },
+    {
+      "idProduct": 812400,
+      "name": "Full Set - Awakening of the New Era (OP05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:04:39"
+    },
+    {
+      "idProduct": 812401,
+      "name": "Common / Uncommon / Rare Set - Awakening of the New Era (OP05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:07:46"
+    },
+    {
+      "idProduct": 812402,
+      "name": "Alternate Art Set - Awakening of the New Era (OP05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:08:01"
+    },
+    {
+      "idProduct": 812403,
+      "name": "Alternate Art Leader Set - Awakening of the New Era (OP05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:08:24"
+    },
+    {
+      "idProduct": 812404,
+      "name": "Special Card Set - Awakening of the New Era (OP05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5426,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:11:47"
+    },
+    {
+      "idProduct": 812408,
+      "name": "Common Set - Wings of the Captain (OP06)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:33:50"
+    },
+    {
+      "idProduct": 812409,
+      "name": "Uncommon Set - Wings of the Captain (OP06)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:34:07"
+    },
+    {
+      "idProduct": 812410,
+      "name": "Rare Set - Wings of the Captain (OP06)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:34:22"
+    },
+    {
+      "idProduct": 812411,
+      "name": "Super Rare Set - Wings of the Captain (OP06)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:35:25"
+    },
+    {
+      "idProduct": 812412,
+      "name": "Leader Set - Wings of the Captain (OP06)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:35:39"
+    },
+    {
+      "idProduct": 812413,
+      "name": "Common / Uncommon / Rare Set - Wings of the Captain (OP06)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:36:21"
+    },
+    {
+      "idProduct": 812414,
+      "name": "Alternate Art Set - Wings of the Captain (OP06)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:36:38"
+    },
+    {
+      "idProduct": 812415,
+      "name": "Alternate Art Leader Set - Wings of the Captain (OP06)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:36:54"
+    },
+    {
+      "idProduct": 812416,
+      "name": "Special Card Set - Wings of the Captain (OP06)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:37:31"
+    },
+    {
+      "idProduct": 812417,
+      "name": "Full Set - Wings of the Captain (OP06)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5524,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 18:38:38"
+    },
+    {
+      "idProduct": 812438,
+      "name": "Common Set - Emperors in the New World (OP09)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:14:35"
+    },
+    {
+      "idProduct": 812439,
+      "name": "Uncommon Set - Emperors in the New World (OP09)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:14:55"
+    },
+    {
+      "idProduct": 812440,
+      "name": "Rare Set - Emperors in the New World (OP09)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:15:11"
+    },
+    {
+      "idProduct": 812441,
+      "name": "Super Rare Set - Emperors in the New World (OP09)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:16:18"
+    },
+    {
+      "idProduct": 812442,
+      "name": "Leader Set - Emperors in the New World (OP09)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:16:37"
+    },
+    {
+      "idProduct": 812443,
+      "name": "Common / Uncommon / Rare Set - Emperors in the New World (OP09)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:17:09"
+    },
+    {
+      "idProduct": 812444,
+      "name": "Full Set - Emperors in the New World (OP09)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:17:27"
+    },
+    {
+      "idProduct": 812445,
+      "name": "Alternate Art Set - Emperors in the New World (OP09)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:17:44"
+    },
+    {
+      "idProduct": 812446,
+      "name": "Alternate Art Leader Set - Emperors in the New World (OP09)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:18:06"
+    },
+    {
+      "idProduct": 812447,
+      "name": "Special Card Set - Emperors in the New World (OP09)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:18:23"
+    },
+    {
+      "idProduct": 812448,
+      "name": "Common Set - Memorial Collection (EB01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:36:06"
+    },
+    {
+      "idProduct": 812449,
+      "name": "Rare Set - Memorial Collection (EB01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:36:24"
+    },
+    {
+      "idProduct": 812450,
+      "name": "Super Rare Set - Memorial Collection (EB01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:36:40"
+    },
+    {
+      "idProduct": 812451,
+      "name": "Common / Rare Set - Memorial Collection (EB01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:37:05"
+    },
+    {
+      "idProduct": 812452,
+      "name": "Leader Set - Memorial Collection (EB01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:37:31"
+    },
+    {
+      "idProduct": 812453,
+      "name": "Full Set - Memorial Collection (EB01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:37:56"
+    },
+    {
+      "idProduct": 812454,
+      "name": "Alternate Art Set - Memorial Collection (EB01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:38:13"
+    },
+    {
+      "idProduct": 812455,
+      "name": "Alternate Art Leader Set - Memorial Collection (EB01)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5585,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:38:32"
+    },
+    {
+      "idProduct": 812459,
+      "name": "A Fist of Divine Speed Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:44:24"
+    },
+    {
+      "idProduct": 812462,
+      "name": "A Fist of Divine Speed Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:45:21"
+    },
+    {
+      "idProduct": 812463,
+      "name": "A Fist of Divine Speed Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-17 21:45:52"
+    },
+    {
+      "idProduct": 813738,
+      "name": "A Fist of Divine Speed Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6034,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-24 17:10:05"
+    },
+    {
+      "idProduct": 813739,
+      "name": "A Fist of Divine Speed Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6034,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-24 17:10:49"
+    },
+    {
+      "idProduct": 813740,
+      "name": "A Fist of Divine Speed Booster Box Case (12x Booster Box) (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6034,
+      "idMetacard": 0,
+      "dateAdded": "2025-02-24 17:11:18"
+    },
+    {
+      "idProduct": 814904,
+      "name": "2nd Japanese Anniversary Set (English Version)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2025-03-05 14:27:01"
+    },
+    {
+      "idProduct": 814926,
+      "name": "2nd Japanese Anniversary Set (Asia Region Legal)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2025-03-05 14:34:51"
+    },
+    {
+      "idProduct": 823239,
+      "name": "Premium Card Collection - Best Selection Vol.3",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2025-04-28 14:41:10"
+    },
+    {
+      "idProduct": 824418,
+      "name": "Premium Card Collection - Best Selection Vol.3 (Non-English)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2025-05-13 07:30:08"
+    },
+    {
+      "idProduct": 824428,
+      "name": "The Best Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5805,
+      "idMetacard": 0,
+      "dateAdded": "2025-05-13 09:38:00"
+    },
+    {
+      "idProduct": 826846,
+      "name": "Starter Deck: Red Shanks",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6152,
+      "idMetacard": 0,
+      "dateAdded": "2025-05-22 12:17:28"
+    },
+    {
+      "idProduct": 827273,
+      "name": "Legacy of the Master Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6157,
+      "idMetacard": 0,
+      "dateAdded": "2025-05-27 16:06:10"
+    },
+    {
+      "idProduct": 827276,
+      "name": "Legacy of the Master Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6157,
+      "idMetacard": 0,
+      "dateAdded": "2025-05-27 16:07:40"
+    },
+    {
+      "idProduct": 827277,
+      "name": "Legacy of the Master Booster Box Case (12x Booster Box) (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6157,
+      "idMetacard": 0,
+      "dateAdded": "2025-05-27 16:09:55"
+    },
+    {
+      "idProduct": 829473,
+      "name": "Double Pack Set Vol.7",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-06 13:24:02"
+    },
+    {
+      "idProduct": 829731,
+      "name": "Online Regional Participation Pack 2025 Vol.1",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-10 08:11:50"
+    },
+    {
+      "idProduct": 829825,
+      "name": "Let’s Get Started Promotion Pack (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5510,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-11 00:01:46"
+    },
+    {
+      "idProduct": 830481,
+      "name": "Starter Deck: Red Shanks Deck Pack",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6152,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-20 15:35:27"
+    },
+    {
+      "idProduct": 830567,
+      "name": "Judge Pack Vol.6",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5312,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 00:27:47"
+    },
+    {
+      "idProduct": 830579,
+      "name": "Common Set - Anime 25th Collection (EB02)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6028,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:43:02"
+    },
+    {
+      "idProduct": 830580,
+      "name": "Unommon Set - Anime 25th Collection (EB02)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6028,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:43:26"
+    },
+    {
+      "idProduct": 830581,
+      "name": "Rare Set - Anime 25th Collection (EB02)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6028,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:43:44"
+    },
+    {
+      "idProduct": 830582,
+      "name": "Super Rare Set - Anime 25th Collection (EB02)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6028,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:44:00"
+    },
+    {
+      "idProduct": 830583,
+      "name": "Leader Set - Anime 25th Collection (EB02)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6028,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:44:16"
+    },
+    {
+      "idProduct": 830584,
+      "name": "Full Set - Anime 25th Collection (EB02)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6028,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:44:35"
+    },
+    {
+      "idProduct": 830585,
+      "name": "Common / Uncommon / Rare Set - Anime 25th Collection (EB02)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6028,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:45:05"
+    },
+    {
+      "idProduct": 830586,
+      "name": "Common Set - A Fist of Divine Speed (OP11)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:46:44"
+    },
+    {
+      "idProduct": 830587,
+      "name": "Uncommon Set - A Fist of Divine Speed (OP11)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:46:59"
+    },
+    {
+      "idProduct": 830588,
+      "name": "Rare Set - A Fist of Divine Speed (OP11)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:47:13"
+    },
+    {
+      "idProduct": 830589,
+      "name": "Super Rare Set - A Fist of Divine Speed (OP11)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:47:27"
+    },
+    {
+      "idProduct": 830590,
+      "name": "Leader Set - A Fist of Divine Speed (OP11)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:47:43"
+    },
+    {
+      "idProduct": 830591,
+      "name": "Full Set - A Fist of Divine Speed (OP11)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:48:05"
+    },
+    {
+      "idProduct": 830592,
+      "name": "Common / Uncommon / Rare Set - A Fist of Divine Speed (OP11)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-24 02:48:24"
+    },
+    {
+      "idProduct": 830647,
+      "name": "Legacy of the Master Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-26 15:43:25"
+    },
+    {
+      "idProduct": 830648,
+      "name": "Legacy of the Master Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-26 15:43:48"
+    },
+    {
+      "idProduct": 830649,
+      "name": "Legacy of the Master Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-26 15:44:28"
+    },
+    {
+      "idProduct": 830650,
+      "name": "Carrying on his Will Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-26 15:46:12"
+    },
+    {
+      "idProduct": 830651,
+      "name": "Carrying on his Will Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-26 15:46:43"
+    },
+    {
+      "idProduct": 830652,
+      "name": "Carrying on his Will Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-06-26 15:47:14"
+    },
+    {
+      "idProduct": 838036,
+      "name": "Starter Deck: Red Shanks (Non-English)",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6229,
+      "idMetacard": 0,
+      "dateAdded": "2025-07-24 14:29:01"
+    },
+    {
+      "idProduct": 838441,
+      "name": "The Best Vol.2 Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6233,
+      "idMetacard": 0,
+      "dateAdded": "2025-07-26 08:38:36"
+    },
+    {
+      "idProduct": 838442,
+      "name": "The Best Vol.2 Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6233,
+      "idMetacard": 0,
+      "dateAdded": "2025-07-26 08:39:39"
+    },
+    {
+      "idProduct": 840412,
+      "name": "The Best Vol.2 Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6242,
+      "idMetacard": 0,
+      "dateAdded": "2025-07-31 23:38:55"
+    },
+    {
+      "idProduct": 840414,
+      "name": "The Best Vol.2 Booster Box Case (10x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6242,
+      "idMetacard": 0,
+      "dateAdded": "2025-07-31 23:40:12"
+    },
+    {
+      "idProduct": 840415,
+      "name": "The Best Vol.2 Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6242,
+      "idMetacard": 0,
+      "dateAdded": "2025-07-31 23:40:42"
+    },
+    {
+      "idProduct": 840858,
+      "name": "Offline Regional Finalist Card Set 2025 Vol.2",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-04 12:03:55"
+    },
+    {
+      "idProduct": 840860,
+      "name": "Offline Regional Champion Card Set 2025 Vol.2",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-04 12:04:11"
+    },
+    {
+      "idProduct": 842368,
+      "name": "CS 25-26 Top Player Card Set",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-12 23:00:51"
+    },
+    {
+      "idProduct": 842369,
+      "name": "CS 25-26 Finalist Card Set 1",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-12 23:01:10"
+    },
+    {
+      "idProduct": 843751,
+      "name": "Common Set - Legacy of the Master (OP12)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-19 11:42:36"
+    },
+    {
+      "idProduct": 843752,
+      "name": "Unommon Set - Legacy of the Master (OP12)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-19 11:42:58"
+    },
+    {
+      "idProduct": 843753,
+      "name": "Rare Set - Legacy of the Master (OP12)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-19 11:43:22"
+    },
+    {
+      "idProduct": 843754,
+      "name": "Super Rare Set - Legacy of the Master (OP12)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-19 11:43:41"
+    },
+    {
+      "idProduct": 843755,
+      "name": "Leader Set - Legacy of the Master (OP12)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-19 11:44:08"
+    },
+    {
+      "idProduct": 843756,
+      "name": "Common / Uncommon / Rare Set - Legacy of the Master (OP12)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-19 11:45:04"
+    },
+    {
+      "idProduct": 843757,
+      "name": "Full Set - Legacy of the Master (OP12)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-19 11:45:33"
+    },
+    {
+      "idProduct": 844831,
+      "name": "Carrying on his Will Booster Box (Non-English)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6277,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-24 23:59:11"
+    },
+    {
+      "idProduct": 844832,
+      "name": "Carrying on his Will Booster (Non-English)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6277,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-25 00:00:11"
+    },
+    {
+      "idProduct": 845308,
+      "name": "Double Pack Set Vol.8",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-08-26 08:13:33"
+    },
+    {
+      "idProduct": 845917,
+      "name": "July Exchange Meeting 2025 Theme Pack",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5511,
+      "idMetacard": 0,
+      "dateAdded": "2025-09-02 08:10:21"
+    },
+    {
+      "idProduct": 847920,
+      "name": "The Best Premium Storage Box Set",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5804,
+      "idMetacard": 0,
+      "dateAdded": "2025-09-09 03:09:20"
+    },
+    {
+      "idProduct": 847931,
+      "name": "3rd Anniversary! One Piece Card Treasure Campaign Pack",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5510,
+      "idMetacard": 0,
+      "dateAdded": "2025-09-09 04:26:44"
+    },
+    {
+      "idProduct": 850404,
+      "name": "A FIst of Divine Speed Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-09-23 12:42:49"
+    },
+    {
+      "idProduct": 850405,
+      "name": "Legacy of the Master Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-09-23 12:43:20"
+    },
+    {
+      "idProduct": 851810,
+      "name": "Official Limited Edition Vol.3 \"\"Nami\"\" Playmat + Usopp Leader Card",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2025-09-30 13:58:33"
+    },
+    {
+      "idProduct": 852789,
+      "name": "Learn Together Deck Set 01",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6338,
+      "idMetacard": 0,
+      "dateAdded": "2025-10-03 23:50:39"
+    },
+    {
+      "idProduct": 855015,
+      "name": "The Best Vol.2 Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6242,
+      "idMetacard": 0,
+      "dateAdded": "2025-10-22 11:43:58"
+    },
+    {
+      "idProduct": 858376,
+      "name": "Seven Warlords of the Sea Binder Set",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2025-11-10 16:00:00"
+    },
+    {
+      "idProduct": 858548,
+      "name": "The 5 Elders \"\"God Pack\"\" Set",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-11-11 08:11:22"
+    },
+    {
+      "idProduct": 859078,
+      "name": "Common / Uncommon / Rare Set - Carrying on his Will (OP13)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-11-13 13:20:48"
+    },
+    {
+      "idProduct": 859079,
+      "name": "Full Set - Carrying on his Will (OP13)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-11-13 13:21:27"
+    },
+    {
+      "idProduct": 859080,
+      "name": "Common Set - Carrying on his Will (OP13)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-11-13 13:21:51"
+    },
+    {
+      "idProduct": 859081,
+      "name": "Uncommon Set - Carrying on his Will (OP13)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-11-13 13:22:12"
+    },
+    {
+      "idProduct": 859082,
+      "name": "Super Rare Set - Carrying on his Will (OP13)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-11-13 13:23:06"
+    },
+    {
+      "idProduct": 859083,
+      "name": "Leader Set - Carrying on his Will (OP13)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-11-13 13:23:29"
+    },
+    {
+      "idProduct": 859084,
+      "name": "Rare Set - Carrying on his Will (OP13)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-11-13 13:23:52"
+    },
+    {
+      "idProduct": 861762,
+      "name": "The Azure Sea's Seven Booster (Asia Region Legal)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6411,
+      "idMetacard": 0,
+      "dateAdded": "2025-12-02 05:47:36"
+    },
+    {
+      "idProduct": 861763,
+      "name": "The Azure Sea's Seven Booster Box (Asia Region Legal)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6411,
+      "idMetacard": 0,
+      "dateAdded": "2025-12-02 05:48:15"
+    },
+    {
+      "idProduct": 863581,
+      "name": "Emperors in the New World Sleeved Booster Pack Case (24x Packs)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5755,
+      "idMetacard": 0,
+      "dateAdded": "2025-12-18 22:56:02"
+    },
+    {
+      "idProduct": 863583,
+      "name": "A Fist of Divine Speed Sleeved Booster Pack Case (24x Packs)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6033,
+      "idMetacard": 0,
+      "dateAdded": "2025-12-18 22:57:28"
+    },
+    {
+      "idProduct": 863584,
+      "name": "Legacy of the Master Sleeved Booster Pack Case (24x Packs)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6186,
+      "idMetacard": 0,
+      "dateAdded": "2025-12-18 22:57:56"
+    },
+    {
+      "idProduct": 863585,
+      "name": "Carrying on his Will Sleeved Booster Pack Case (24x Packs)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2025-12-18 22:58:23"
+    },
+    {
+      "idProduct": 863588,
+      "name": "The Best Vol.2 Sleeved Booster Pack Case (20x Packs)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6242,
+      "idMetacard": 0,
+      "dateAdded": "2025-12-18 22:59:44"
+    },
+    {
+      "idProduct": 864451,
+      "name": "The Azure Sea's Seven Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2025-12-29 18:13:58"
+    },
+    {
+      "idProduct": 864452,
+      "name": "The Azure Sea's Seven Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2025-12-29 18:15:14"
+    },
+    {
+      "idProduct": 864453,
+      "name": "The Azure Sea's Seven Booster Box Case (12x Booster Box)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2025-12-30 10:24:37"
+    },
+    {
+      "idProduct": 865139,
+      "name": "Carrying on his Will Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6187,
+      "idMetacard": 0,
+      "dateAdded": "2026-01-07 15:56:24"
+    },
+    {
+      "idProduct": 865598,
+      "name": "Double Pack Set Vol.9",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2026-01-09 07:10:42"
+    },
+    {
+      "idProduct": 865599,
+      "name": "Common / Uncommon / Rare Set - The Azure Sea's Seven (OP14)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2026-01-09 07:15:06"
+    },
+    {
+      "idProduct": 865600,
+      "name": "Full Set - The Azure Sea's Seven (OP14)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2026-01-09 07:15:28"
+    },
+    {
+      "idProduct": 865601,
+      "name": "Super Rare Set - The Azure Sea's Seven (OP14)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2026-01-09 07:15:49"
+    },
+    {
+      "idProduct": 865602,
+      "name": "Common Set - The Azure Sea's Seven (OP14)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2026-01-09 07:16:10"
+    },
+    {
+      "idProduct": 865603,
+      "name": "Uncommon Set - The Azure Sea's Seven (OP14)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2026-01-09 07:16:32"
+    },
+    {
+      "idProduct": 865604,
+      "name": "Rare Set - The Azure Sea's Seven (OP14)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2026-01-09 07:16:56"
+    },
+    {
+      "idProduct": 870124,
+      "name": "Judge Pack Vol.7",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5312,
+      "idMetacard": 0,
+      "dateAdded": "2026-01-29 23:54:20"
+    },
+    {
+      "idProduct": 873903,
+      "name": "Demo Deck: Monkey.D.Luffy (OP01-003) (Pre-Errate Map)",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6501,
+      "idMetacard": 0,
+      "dateAdded": "2026-02-20 15:08:05"
+    },
+    {
+      "idProduct": 873905,
+      "name": "The Azure Sea's Seven Booster Box Case (12x Booster Box) (Asia Region Legal)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6411,
+      "idMetacard": 0,
+      "dateAdded": "2026-02-20 16:11:24"
+    },
+    {
+      "idProduct": 874388,
+      "name": "CS 25-26 Finalist Card Set 2",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2026-02-25 15:31:50"
+    },
+    {
+      "idProduct": 874408,
+      "name": "The Azure Sea's Seven Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2026-02-26 01:27:52"
+    },
+    {
+      "idProduct": 874420,
+      "name": "The Azure's Sea Seven Sleeved Booster Pack Case (24x Packs)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6432,
+      "idMetacard": 0,
+      "dateAdded": "2026-02-26 04:00:31"
+    },
+    {
+      "idProduct": 874460,
+      "name": "Offline Regional Finalist Card Set 2023",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2026-02-26 11:43:33"
+    },
+    {
+      "idProduct": 874461,
+      "name": "Online Regional Finalist Card Set 2023",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 5262,
+      "idMetacard": 0,
+      "dateAdded": "2026-02-26 11:43:56"
+    },
+    {
+      "idProduct": 874925,
+      "name": "Romance Dawn Sleeved Booster (Pre-Errata)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5624,
+      "idMetacard": 0,
+      "dateAdded": "2026-02-27 20:40:51"
+    },
+    {
+      "idProduct": 880080,
+      "name": "The Best Booster Box Case (Asia Region Legal)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 5804,
+      "idMetacard": 0,
+      "dateAdded": "2026-03-30 13:45:12"
+    },
+    {
+      "idProduct": 880081,
+      "name": "The Best Vol.2 Booster Box Case (Asia Region Legal)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6233,
+      "idMetacard": 0,
+      "dateAdded": "2026-03-30 13:45:49"
+    },
+    {
+      "idProduct": 884604,
+      "name": "Heroines Special Full Set",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-04-24 12:26:03"
+    },
+    {
+      "idProduct": 884606,
+      "name": "Heroines Special - Storage Box",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-04-24 12:26:42"
+    },
+    {
+      "idProduct": 884760,
+      "name": "Heroines Edition Vol.2 Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6562,
+      "idMetacard": 0,
+      "dateAdded": "2026-04-27 11:40:08"
+    },
+    {
+      "idProduct": 884761,
+      "name": "Heroines Edition Vol.2 Booster Box",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6562,
+      "idMetacard": 0,
+      "dateAdded": "2026-04-27 11:40:40"
+    },
+    {
+      "idProduct": 884762,
+      "name": "Heroines Edition Vol.2 Booster Box Case",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6562,
+      "idMetacard": 0,
+      "dateAdded": "2026-04-27 11:41:05"
+    },
+    {
+      "idProduct": 896427,
+      "name": "Sound Loader Volume 4 \"\"Ace&Sabo Edition\"\" (SL-04)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5510,
+      "idMetacard": 0,
+      "dateAdded": "2026-07-09 06:31:41"
+    },
+    {
+      "idProduct": 897426,
+      "name": "Starter Deck: Red Monkey.D.Luffy",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6650,
+      "idMetacard": 0,
+      "dateAdded": "2026-07-14 12:51:21"
+    },
+    {
+      "idProduct": 897446,
+      "name": "Official Limited Edition Vol.6 Playmat + Yamato Leader Card",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-07-14 12:55:49"
+    },
+    {
+      "idProduct": 897455,
+      "name": "Premium Card Collection - Best Selection Vol.7",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-07-14 12:58:45"
+    },
+    {
+      "idProduct": 897457,
+      "name": "Premium Card Collection - Best Selection Vol.6",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-07-14 13:00:45"
+    },
+    {
+      "idProduct": 897461,
+      "name": "Official Playmat Limited Edition Vol.5 + Monkey.D.Luffy Leader Card",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-07-14 13:06:16"
+    },
+    {
+      "idProduct": 897464,
+      "name": "Premium Card Collection - 29th Anniversary Edition",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-07-14 13:08:37"
+    },
+    {
+      "idProduct": 900755,
+      "name": "Starter Deck: Red Monkey.D.Luffy Deck Pack",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6650,
+      "idMetacard": 0,
+      "dateAdded": "2026-08-02 03:18:49"
+    },
+    {
+      "idProduct": 901326,
+      "name": "Carrying on His Will Booster Box Case (12x Booster Box) (Asia Region Legal)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6277,
+      "idMetacard": 0,
+      "dateAdded": "2026-08-07 02:53:37"
+    },
+    {
+      "idProduct": 903931,
+      "name": "Premium Card Collection - Best Selection Vol.2 (Asia Region Legal)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 6625,
+      "idMetacard": 0,
+      "dateAdded": "2026-08-20 01:33:24"
+    },
+    {
+      "idProduct": 904402,
+      "name": "Starter Deck: Red Monkey.D.Luffy (Asia Region Legal)",
+      "idCategory": 1625,
+      "categoryName": "One Piece Preconstructed Decks",
+      "idExpansion": 6713,
+      "idMetacard": 0,
+      "dateAdded": "2026-08-25 23:01:54"
+    },
+    {
+      "idProduct": 906853,
+      "name": "Premium Card Collection - Flame-Flame Fruit Coliseum Edition",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-09-04 23:04:48"
+    },
+    {
+      "idProduct": 906854,
+      "name": "Official Playmat - Flame-Flame Fruit Coliseum Edition (With Ace Leader Card)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-09-04 23:06:04"
+    },
+    {
+      "idProduct": 912142,
+      "name": "Premium Card Collection -Live Action Edition Vol.2 Straw Hat Crew-",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-09-23 16:16:03"
+    },
+    {
+      "idProduct": 912144,
+      "name": "Premium Card Collection -Live Action Edition Vol.2 Baroque Works-",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 5267,
+      "idMetacard": 0,
+      "dateAdded": "2026-09-23 16:16:21"
+    },
+    {
+      "idProduct": 914238,
+      "name": "Judge Pack Vol.8",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 5312,
+      "idMetacard": 0,
+      "dateAdded": "2026-09-30 07:48:26"
+    },
+    {
+      "idProduct": 922136,
+      "name": "Heroines Edition Vol.2 Booster Box (Asia Region Legal)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6945,
+      "idMetacard": 0,
+      "dateAdded": "2026-11-05 13:16:20"
+    },
+    {
+      "idProduct": 922143,
+      "name": "Heroines Edition Vol.2 Booster (Asia Region Legal)",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6945,
+      "idMetacard": 0,
+      "dateAdded": "2026-11-05 13:18:09"
+    },
+    {
+      "idProduct": 922146,
+      "name": "Heroines Edition Vol.2 Booster Box Case (Asia Region Legal)",
+      "idCategory": 1624,
+      "categoryName": "One Piece Booster Boxes",
+      "idExpansion": 6945,
+      "idMetacard": 0,
+      "dateAdded": "2026-11-05 13:27:49"
+    },
+    {
+      "idProduct": 923830,
+      "name": "Gift Collection - Heriones (GC-2026)",
+      "idCategory": 1628,
+      "categoryName": "One Piece Promo Products",
+      "idExpansion": 6562,
+      "idMetacard": 0,
+      "dateAdded": "2026-11-16 06:53:00"
+    },
+    {
+      "idProduct": 923950,
+      "name": "Heroines Edition Vol.2 Sleeved Booster",
+      "idCategory": 1622,
+      "categoryName": "One Piece Booster",
+      "idExpansion": 6562,
+      "idMetacard": 0,
+      "dateAdded": "2026-11-17 07:01:40"
+    },
+    {
+      "idProduct": 925549,
+      "name": "Common Set - Heroines Edition Vol.2 (EB05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6562,
+      "idMetacard": 0,
+      "dateAdded": "2026-11-23 05:54:49"
+    },
+    {
+      "idProduct": 925550,
+      "name": "Rare Set - Heroines Edition Vol.2 (EB05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6562,
+      "idMetacard": 0,
+      "dateAdded": "2026-11-23 05:55:07"
+    },
+    {
+      "idProduct": 925551,
+      "name": "Super Rare Set - Heroines Edition Vol.2 (EB05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6562,
+      "idMetacard": 0,
+      "dateAdded": "2026-11-23 05:55:20"
+    },
+    {
+      "idProduct": 925552,
+      "name": "Full Set - Heroines Edition Vol.2 (EB05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6562,
+      "idMetacard": 0,
+      "dateAdded": "2026-11-23 05:55:35"
+    },
+    {
+      "idProduct": 925837,
+      "name": "Common / Rare Set - Heroines Edition Vol.2 (EB05)",
+      "idCategory": 1626,
+      "categoryName": "One Piece Lots",
+      "idExpansion": 6562,
+      "idMetacard": 0,
+      "dateAdded": "2026-11-24 11:50:36"
+    }
+  ]
+}

@@ -44,10 +44,13 @@ jobs:
           PARENT: ${{ vars.NEON_PREVIEW_PARENT_BRANCH || 'preview' }}
           BRANCH: ${{ env.DB_BRANCH }}
 
-      - name: Migrate and seed the preview database
+      # The branch already holds the full catalog (copied from its parent): only
+      # apply the migrations and refresh today's Cardmarket prices (not the
+      # fixture of `db:seed`, which would overwrite them with test values).
+      - name: Migrate the preview database and sync prices
         run: |
           pnpm db:migrate
-          pnpm db:seed
+          pnpm prices:sync
         env:
           DATABASE_URL: ${{ steps.db.outputs.db_url }}
 
@@ -120,7 +123,7 @@ jobs:
             | --- | --- |
             | App | ${{ steps.deploy.outputs.url }} |
             | Worker | `${{ env.WORKER_NAME }}` |
-            | Database | Neon branch `${{ env.DB_BRANCH }}` (migrated, seeded with the fixture catalog + prices) |
+            | Database | Neon branch `${{ env.DB_BRANCH }}` (full catalog, migrated, today's Cardmarket prices) |
             | Commit | ${{ github.event.pull_request.head.sha }} |
 
             Refreshed on every push, deleted when the pull request is closed.

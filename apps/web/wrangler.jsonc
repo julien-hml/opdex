@@ -8,6 +8,8 @@
     "enabled": true,
   },
   "upload_source_maps": true,
+  // Cardmarket publishes its price guide around 02:45 CET: refresh after it.
+  "triggers": { "crons": ["0 4 * * *"] },
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",

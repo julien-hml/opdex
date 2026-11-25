@@ -12,6 +12,7 @@ import {
   isCardLanguage,
   pickSetName,
 } from "@/lib/cards"
+import { formatEuros } from "@/lib/money"
 import { collectionSummaryQuery } from "@/lib/queries/collection"
 import { meQuery } from "@/lib/queries/me"
 import { setsQuery } from "@/lib/queries/sets"
@@ -37,7 +38,7 @@ const CollectionPage = () => {
       <PageTitle kicker={t("collection.kicker")}>
         {t("collection.title")}
       </PageTitle>
-      <div className="mb-6 grid grid-cols-3 gap-3 sm:max-w-xl">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:max-w-3xl sm:grid-cols-4">
         <Stat
           label={t("collection.unique")}
           value={summary.unique}
@@ -52,6 +53,11 @@ const CollectionPage = () => {
           label={t("collection.duplicatesLabel")}
           value={summary.duplicates}
           testId="stat-duplicates"
+        />
+        <Stat
+          label={t("collection.value")}
+          value={formatEuros(summary.value, locale)}
+          testId="stat-value"
         />
       </div>
       <CardLanguageTabs value={lang} />

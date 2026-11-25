@@ -46,6 +46,21 @@ stable), `pnpm db:seed` loads a small committed fixture
 Official images send `Cross-Origin-Resource-Policy: same-site`, so they are
 served through `/api/images/:lang/:file` (edge-cached).
 
+## Prices
+
+Prices come from Cardmarket public catalog files for One Piece (game 18,
+`products_singles_18.json`, `products_nonsingles_18.json` and
+`price_guide_18.json`), refreshed daily by a Cloudflare Cron Trigger
+(`0 4 * * *`, [apps/web/src/server.ts](apps/web/src/server.ts)) or manually with
+`pnpm prices:sync`.
+
+Cardmarket sells Japanese cards in their own expansions (their sealed products
+are named "… (Non-English)"), while English and French copies share the English
+expansion. Each print therefore has one price per market: `jp` for Japanese
+copies, `en` for English and French ones. In a market, the code home expansion
+holds its base print (the cheapest product) and its parallels (creation order);
+reprints and promos are not matched yet. Prices are stored in euro cents.
+
 ## Authentication
 
 [Better Auth](https://better-auth.com) is mounted at `/api/auth/*` with Discord as
@@ -59,8 +74,139 @@ which uses Better Auth `testUtils` to create a user and a signed session cookie.
 
 ## Deployment
 
-Cloudflare Workers + Hyperdrive, deployed by GitHub Actions on `main`: see
-[docs/deploy.md](docs/deploy.md).
+One Cloudflare Worker (`apps/web`) serves the pages, the `/api` Hono app and
+the daily Cardmarket cron. Each environment has its own database:
+
+| Environment | Where                                  | Database                                        | Deployed by                                                    |
+| ----------- | -------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------- |
+| Local       | `pnpm dev` → http://localhost:3000     | docker compose Postgres (`:5432`)               | you                                                            |
+| PR preview  | `opdex-pr-<n>.<subdomain>.workers.dev` | Neon branch `preview/pr-<n>`                    | [preview.yml](.github/workflows/preview.yml), on every PR push |
+| Production  | your domain (Worker `opdex`)           | Neon main branch, through Cloudflare Hyperdrive | [deploy.yml](.github/workflows/deploy.yml), on push to `main`  |
+
+Both workflows are **skipped until they are configured**, so CI stays green
+before that. The full runbook is [docs/deploy.md](docs/deploy.md); the
+essentials are below.
+
+### PR preview deployments
+
+Every pull request gets its own app **and** its own database:
+
+```text
+PR opened / pushed
+  ├─ Neon branch preview/pr-<n>     copied from the `preview` branch (catalog + prices, no users)
+  │    └─ pnpm db:migrate + pnpm db:seed
+  ├─ Worker opdex-pr-<n>            CLOUDFLARE_ENV=preview build (no Hyperdrive, no cron)
+  │    └─ secrets: DATABASE_URL = the PR branch, BETTER_AUTH_*, DISCORD_*, OAUTH_PROXY_*
+  ├─ smoke test GET /api/health
+  └─ sticky PR comment with the preview URL
+PR closed
+  └─ Worker and Neon branch deleted
+```
+
+#### Set it up (once)
+
+You need a [Neon](https://neon.tech) account (database branching) and a
+[Cloudflare](https://dash.cloudflare.com) account (Workers). Then, from the repo
+root (Git Bash on Windows):
+
+```bash
+gh auth login                      # if not done yet: the script sets GitHub secrets with gh
+bash scripts/setup-previews.sh
+```
+
+The [setup script](scripts/setup-previews.sh) opens each page, tells you what
+to copy and does the rest. Values are kept in `.env.preview` (git-ignored), so
+you can stop and re-run it at any time.
+
+| Stage | What you do                                                      | What it sets                                                                           |
+| ----- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 1     | Create a Neon project, copy its Project ID                       | variable `NEON_PROJECT_ID`                                                             |
+| 2     | Create a Neon branch named `preview`, copy its connection string | `.env.preview` only                                                                    |
+| 3     | Confirm                                                          | migrates + imports the full catalog and prices into `preview`                          |
+| 4     | Create a Neon API key                                            | secret `NEON_API_KEY`                                                                  |
+| 5     | Pick your workers.dev subdomain, copy the Cloudflare Account ID  | secret `CLOUDFLARE_ACCOUNT_ID`                                                         |
+| 6     | Create an "Edit Cloudflare Workers" API token                    | secret `CLOUDFLARE_API_TOKEN`                                                          |
+| 7     | (optional) Discord client id/secret                              | secrets `BETTER_AUTH_SECRET` (generated), `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` |
+| 8     | Confirm                                                          | re-runs the Preview workflow on every open PR                                          |
+
+About 3 minutes later every open PR has a comment with its preview link. From
+then on, previews are created and updated automatically.
+
+<details>
+<summary>Manual setup (without the script)</summary>
+
+1. Neon: create a project, then a branch named `preview`. Load it once (never
+   with user data on it):
+   ```bash
+   DATABASE_URL="<preview branch url>" pnpm db:migrate
+   DATABASE_URL="<preview branch url>" pnpm cards:import
+   DATABASE_URL="<preview branch url>" pnpm prices:sync
+   ```
+2. Neon: Account settings → API keys → create one.
+3. Cloudflare: enable a workers.dev subdomain, note the Account ID, create an
+   API token from the "Edit Cloudflare Workers" template.
+4. GitHub (Settings → Secrets and variables → Actions):
+
+   | Kind     | Name                                          | Value                                   |
+   | -------- | --------------------------------------------- | --------------------------------------- |
+   | variable | `NEON_PROJECT_ID`                             | Neon project id                         |
+   | variable | `NEON_PREVIEW_PARENT_BRANCH`                  | optional, defaults to `preview`         |
+   | secret   | `NEON_API_KEY`                                | Neon API key                            |
+   | secret   | `CLOUDFLARE_ACCOUNT_ID`                       | Cloudflare account id                   |
+   | secret   | `CLOUDFLARE_API_TOKEN`                        | Cloudflare API token                    |
+   | secret   | `BETTER_AUTH_SECRET`                          | preview-only, `openssl rand -base64 32` |
+   | secret   | `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` | optional, see below                     |
+   | variable | `PRODUCTION_URL`                              | optional, see below                     |
+   | secret   | `OAUTH_PROXY_SECRET`                          | optional, see below                     |
+
+5. Push a commit to a PR (or re-run its Preview workflow).
+
+</details>
+
+#### Discord sign-in on previews
+
+Discord only accepts redirect URLs registered in advance, so previews sign in
+**through production** with Better Auth's OAuth proxy. Once production is live:
+
+- GitHub: variable `PRODUCTION_URL` (`https://<your-domain>`) and secret
+  `OAUTH_PROXY_SECRET` (≥ 32 chars, shared with production).
+- Production Worker (`cd apps/web`):
+  ```bash
+  pnpm exec wrangler secret put OAUTH_PROXY_URL      # https://<your-domain> (itself)
+  pnpm exec wrangler secret put OAUTH_PROXY_SECRET   # same value as above
+  pnpm exec wrangler secret put TRUSTED_ORIGINS      # https://opdex-pr-*.<subdomain>.workers.dev
+  ```
+
+Until then previews work for everything except Discord sign-in.
+
+#### Troubleshooting
+
+| Symptom                                                          | Fix                                                                                                                             |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| The "Preview" check is **skipped**                               | `NEON_PROJECT_ID` is not set, or the PR comes from a fork (no secrets for forks)                                                |
+| No preview after configuring                                     | Push any commit to the PR branch (runs created before the setup stay skipped)                                                   |
+| "Create the preview database branch" fails                       | The step prints Neon's message; check `NEON_API_KEY`, `NEON_PROJECT_ID` and that a branch named `preview` exists                |
+| "Branches with an expiration date cannot have child branches"    | Remove the expiration date of the `preview` branch (Neon console → Branches → `preview`)                                        |
+| A "Workers Builds" check fails with "missing a `previews` block" | The repo is connected to Cloudflare Workers Builds: disable it (Worker → Settings → Build → Disconnect), GitHub Actions deploys |
+| `wrangler deploy` fails with auth errors                         | The API token needs the "Edit Cloudflare Workers" permissions and no IP filtering (`code: 9109` = IP restricted)                |
+| Preview URL returns 500                                          | Look at the Worker logs: Cloudflare dashboard → Workers → `opdex-pr-<n>` → Logs                                                 |
+| Preview has no cards                                             | Fill the `preview` branch (stage 3 / manual step 1), then push to the PR again                                                  |
+
+### Production
+
+Summary of [docs/deploy.md](docs/deploy.md):
+
+1. Load the Neon main branch once: `DATABASE_URL=… pnpm db:migrate && pnpm cards:import && pnpm prices:sync`.
+2. `wrangler hyperdrive create opdex --connection-string=…` and put the id in
+   [apps/web/wrangler.jsonc](apps/web/wrangler.jsonc).
+3. Discord app redirect: `https://<your-domain>/api/auth/callback/discord`.
+4. Worker secrets: `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `DISCORD_CLIENT_ID`,
+   `DISCORD_CLIENT_SECRET` (`wrangler secret put …`).
+5. GitHub `production` environment: secrets `DATABASE_URL`,
+   `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, variable `PUBLIC_URL`.
+
+Every push to `main` then runs migrations → build → `wrangler deploy` →
+`/api/health`. Cardmarket prices refresh daily at 04:00 UTC (Cron Trigger).
 
 ## Tests
 

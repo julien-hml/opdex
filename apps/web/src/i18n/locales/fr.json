@@ -128,6 +128,16 @@
     "empty": {
       "cards": "Aucune carte dans cette langue. Ouvre une carte et appuie sur +.",
       "duplicates": "Aucun double dans cette langue."
-    }
+    },
+    "value": "Valeur"
+  },
+  "price": {
+    "title": "Cote Cardmarket",
+    "trend": "Prix tendance",
+    "updated": "mis à jour le {{date}}",
+    "low": "À partir de",
+    "avg7": "Moy. 7 jours",
+    "avg30": "Moy. 30 jours",
+    "missing": "Pas encore de prix Cardmarket pour cette version."
   }
 }

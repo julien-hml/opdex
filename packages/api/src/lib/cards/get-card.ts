@@ -1,11 +1,13 @@
-import { asc, eq, inArray } from "drizzle-orm"
+import { and, asc, eq, inArray } from "drizzle-orm"
 import type { Database } from "../../db"
 import {
+  cardPrices,
   cardPrintLocalizations,
   cardPrints,
   cards,
   sets,
 } from "../../db/schema"
+import { marketOf } from "../prices/markets"
 import type { CardLanguage } from "./constants"
 
 // One print with its card stats, every localization (language switcher) and
@@ -16,10 +18,18 @@ export const getCard = async (
 ) => {
   const row = (
     await db
-      .select({ print: cardPrints, card: cards, set: sets })
+      .select({ print: cardPrints, card: cards, set: sets, price: cardPrices })
       .from(cardPrints)
       .innerJoin(cards, eq(cards.id, cardPrints.cardId))
       .innerJoin(sets, eq(sets.id, cardPrints.setId))
+      // The price of the market selling copies in this language.
+      .leftJoin(
+        cardPrices,
+        and(
+          eq(cardPrices.printId, cardPrints.id),
+          eq(cardPrices.market, marketOf(language)),
+        ),
+      )
       .where(eq(cardPrints.id, printId))
       .limit(1)
   ).at(0)
@@ -75,6 +85,15 @@ export const getCard = async (
     power: row.card.power,
     counter: row.card.counter,
     language,
+    price: row.price && {
+      cardmarketProductId: row.price.cardmarketProductId,
+      low: row.price.low,
+      trend: row.price.trend,
+      avg1: row.price.avg1,
+      avg7: row.price.avg7,
+      avg30: row.price.avg30,
+      pricedAt: row.price.pricedAt.toISOString(),
+    },
     localization: own.find((l) => l.language === language) ?? own.at(0) ?? null,
     languages: own.map((l) => l.language),
     prints: prints.map((print) => ({

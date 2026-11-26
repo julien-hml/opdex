@@ -22,9 +22,10 @@ type SetSearch = { lang?: CardLanguage; card?: string }
 const SetPage = () => {
   const { t } = useTranslation()
   const { code } = Route.useParams()
-  const { locale } = usePreferences()
+  const preferences = usePreferences()
+  const { locale } = preferences
   const search = Route.useSearch()
-  const lang = search.lang ?? defaultCardLanguage(locale)
+  const lang = search.lang ?? defaultCardLanguage(preferences)
   const { data: set } = useSuspenseQuery(setQuery(code, lang))
   const { data: sets } = useSuspenseQuery(setsQuery)
   const owned = useOwnedQuantities(lang)
@@ -82,7 +83,7 @@ export const Route = createFileRoute("/sets/$code")({
   }),
   loaderDeps: ({ search }) => ({ lang: search.lang }),
   loader: async ({ context, params, deps }) => {
-    const lang = deps.lang ?? defaultCardLanguage(context.preferences.locale)
+    const lang = deps.lang ?? defaultCardLanguage(context.preferences)
 
     try {
       await Promise.all([

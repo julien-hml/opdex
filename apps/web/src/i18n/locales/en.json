@@ -17,6 +17,9 @@
   },
   "language": {
     "label": "Language",
+    "interface": "Interface",
+    "cards": "Cards shown first",
+    "cardsAuto": "Same as the interface",
     "en": "English",
     "fr": "Français"
   },
@@ -116,6 +119,7 @@
     "copies": "Copies",
     "duplicatesLabel": "Duplicates",
     "add": "Add a copy",
+    "quickAdd": "Add {{name}} to my collection ({{language}})",
     "remove": "Remove a copy",
     "duplicates_one": "+{{count}} duplicate",
     "duplicates_other": "+{{count}} duplicates",

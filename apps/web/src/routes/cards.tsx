@@ -18,9 +18,9 @@ import { setsQuery } from "@/lib/queries/sets"
 const CardsPage = () => {
   const { t } = useTranslation()
   const navigate = useNavigate({ from: "/cards" })
-  const { locale } = usePreferences()
+  const preferences = usePreferences()
   const { card, ...search } = Route.useSearch()
-  const lang = search.lang ?? defaultCardLanguage(locale)
+  const lang = search.lang ?? defaultCardLanguage(preferences)
   const query = useSuspenseInfiniteQuery(cardsQuery({ ...search, lang }))
   const cards = query.data.pages.flatMap((page) => page.items)
   const total = query.data.pages[0]?.total ?? 0
@@ -116,7 +116,7 @@ export const Route = createFileRoute("/cards")({
   validateSearch: parseCardListSearch,
   loaderDeps: ({ search: { card: _card, ...search } }) => search,
   loader: async ({ context, deps }) => {
-    const lang = deps.lang ?? defaultCardLanguage(context.preferences.locale)
+    const lang = deps.lang ?? defaultCardLanguage(context.preferences)
 
     await Promise.all([
       context.queryClient.ensureInfiniteQueryData(

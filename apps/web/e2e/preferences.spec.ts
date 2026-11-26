@@ -18,7 +18,9 @@ test.describe("language", () => {
     await expect(page.getByTestId("tagline")).toContainText("Every One Piece")
 
     await page.getByTestId("language-switcher").click()
-    await page.getByRole("menuitemradio", { name: "Français" }).click()
+    await page
+      .getByRole("menuitemradio", { name: "Français", exact: true })
+      .click()
 
     await expect(page.getByTestId("tagline")).toContainText("Toutes les")
     await expect(page.locator("html")).toHaveAttribute("lang", "fr")
@@ -26,6 +28,36 @@ test.describe("language", () => {
     await page.reload()
     await expect(page.getByTestId("tagline")).toContainText("Toutes les")
     await expect(page).toHaveTitle(/Le dex/u)
+  })
+})
+
+test.describe("card language", () => {
+  test("opens every list on the preferred card language", async ({ page }) => {
+    await gotoHydrated(page, "/sets/OP-09")
+    await expect(page.getByTestId("card-language-en")).toHaveClass(
+      /border-primary/u,
+    )
+
+    await page.getByTestId("language-switcher").click()
+    await page.getByTestId("card-language-preference-jp").click()
+
+    await expect(page.getByTestId("card-language-jp")).toHaveClass(
+      /border-primary/u,
+    )
+    // The interface stays in English.
+    await expect(page.locator("html")).toHaveAttribute("lang", "en")
+
+    await gotoHydrated(page, "/cards")
+    await expect(page.getByTestId("card-language-jp")).toHaveClass(
+      /border-primary/u,
+    )
+
+    // Back to following the interface language.
+    await page.getByTestId("language-switcher").click()
+    await page.getByTestId("card-language-preference-auto").click()
+    await expect(page.getByTestId("card-language-en")).toHaveClass(
+      /border-primary/u,
+    )
   })
 })
 

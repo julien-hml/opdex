@@ -6,8 +6,21 @@ export { CARD_LANGUAGES, type CardLanguage }
 export const isCardLanguage = (value: unknown): value is CardLanguage =>
   CARD_LANGUAGES.includes(value as CardLanguage)
 
-// The card language shown by default matches the interface language.
-export const defaultCardLanguage = (locale: Locale): CardLanguage => locale
+// Preferred card language, picked in the header language menu. "auto" (or no
+// cookie) follows the interface language.
+export const CARD_LANGUAGE_COOKIE = "card-language"
+
+export const parseCardLanguage = (value: string | null): CardLanguage | null =>
+  isCardLanguage(value) ? value : null
+
+// The card language tab shown when the URL has none.
+export const defaultCardLanguage = ({
+  locale,
+  cardLanguage,
+}: {
+  locale: Locale
+  cardLanguage: CardLanguage | null
+}): CardLanguage => cardLanguage ?? locale
 
 export const CARD_LANGUAGE_CODES: Record<CardLanguage, string> = {
   en: "EN",

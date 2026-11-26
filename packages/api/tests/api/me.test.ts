@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { createApp } from "../../src/app"
+import {
+  getUserSettings,
+  updateUserSettings,
+} from "../../src/lib/settings/user-settings"
 import { buildAuthUser, testDatabase, testEnv } from "./helpers/app"
 import { fakeAuth, signInAs } from "./helpers/auth"
 
@@ -8,6 +12,7 @@ vi.mock("../../src/auth", async () => {
 
   return { createAuth: () => helpers.fakeAuth }
 })
+vi.mock("../../src/lib/settings/user-settings")
 
 const app = createApp({ database: testDatabase })
 
@@ -16,10 +21,11 @@ describe("GET /api/me", () => {
     vi.clearAllMocks()
   })
 
-  it("returns the signed-in user", async () => {
+  it("returns the signed-in user with their settings", async () => {
     const user = buildAuthUser()
 
     signInAs(user)
+    vi.mocked(getUserSettings).mockResolvedValue({ cardLanguage: "jp" })
 
     const response = await app.request("/api/me", {}, testEnv)
 
@@ -30,6 +36,7 @@ describe("GET /api/me", () => {
         name: user.name,
         email: user.email,
         image: user.image,
+        settings: { cardLanguage: "jp" },
       },
       meta: {},
     })
@@ -41,6 +48,68 @@ describe("GET /api/me", () => {
     const response = await app.request("/api/me", {}, testEnv)
 
     expect(await response.json()).toEqual({ result: null, meta: {} })
+  })
+})
+
+describe("PUT /api/me/settings", () => {
+  const put = (body: unknown) =>
+    app.request(
+      "/api/me/settings",
+      {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      },
+      testEnv,
+    )
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it("saves the preferred card language of the signed-in user", async () => {
+    const user = buildAuthUser()
+
+    signInAs(user)
+    vi.mocked(updateUserSettings).mockResolvedValue({ cardLanguage: "fr" })
+
+    const response = await put({ cardLanguage: "fr" })
+
+    expect(response.status).toBe(200)
+    expect(updateUserSettings).toHaveBeenCalledWith(testDatabase, {
+      userId: user.id,
+      cardLanguage: "fr",
+    })
+    expect(await response.json()).toEqual({
+      result: { cardLanguage: "fr" },
+      meta: {},
+    })
+  })
+
+  it("accepts null to follow the interface language", async () => {
+    signInAs(buildAuthUser())
+    vi.mocked(updateUserSettings).mockResolvedValue({ cardLanguage: null })
+
+    const response = await put({ cardLanguage: null })
+
+    expect(response.status).toBe(200)
+  })
+
+  it("rejects an unknown language", async () => {
+    signInAs(buildAuthUser())
+
+    const response = await put({ cardLanguage: "de" })
+
+    expect(response.status).toBe(400)
+    expect(updateUserSettings).not.toHaveBeenCalled()
+  })
+
+  it("requires a signed-in user", async () => {
+    signInAs(null)
+
+    const response = await put({ cardLanguage: "fr" })
+
+    expect(response.status).toBe(401)
   })
 })
 

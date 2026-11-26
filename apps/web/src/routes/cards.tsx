@@ -8,8 +8,11 @@ import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
 import { CardDetailDialog } from "@/components/cards/detail/card-detail-dialog"
 import { PageTitle } from "@/components/layout/page-title"
 import { Button } from "@/components/ui/button"
+import {
+  preferredCardLanguage,
+  useCardLanguage,
+} from "@/hooks/use-card-language"
 import { useOwnedQuantities } from "@/hooks/use-owned"
-import { usePreferences } from "@/hooks/use-preferences"
 import { parseCardListSearch } from "@/lib/card-search"
 import { defaultCardLanguage } from "@/lib/cards"
 import { cardsQuery } from "@/lib/queries/cards"
@@ -18,9 +21,9 @@ import { setsQuery } from "@/lib/queries/sets"
 const CardsPage = () => {
   const { t } = useTranslation()
   const navigate = useNavigate({ from: "/cards" })
-  const preferences = usePreferences()
+  const { defaultLanguage } = useCardLanguage()
   const { card, ...search } = Route.useSearch()
-  const lang = search.lang ?? defaultCardLanguage(preferences)
+  const lang = search.lang ?? defaultLanguage
   const query = useSuspenseInfiniteQuery(cardsQuery({ ...search, lang }))
   const cards = query.data.pages.flatMap((page) => page.items)
   const total = query.data.pages[0]?.total ?? 0
@@ -116,7 +119,12 @@ export const Route = createFileRoute("/cards")({
   validateSearch: parseCardListSearch,
   loaderDeps: ({ search: { card: _card, ...search } }) => search,
   loader: async ({ context, deps }) => {
-    const lang = deps.lang ?? defaultCardLanguage(context.preferences)
+    const lang =
+      deps.lang ??
+      defaultCardLanguage({
+        locale: context.preferences.locale,
+        cardLanguage: preferredCardLanguage(context.queryClient),
+      })
 
     await Promise.all([
       context.queryClient.ensureInfiniteQueryData(

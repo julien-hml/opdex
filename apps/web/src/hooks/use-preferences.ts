@@ -1,6 +1,5 @@
 import { useRouteContext, useRouter } from "@tanstack/react-router"
 import { LOCALE_COOKIE, type Locale } from "@/i18n/locales"
-import { CARD_LANGUAGE_COOKIE, type CardLanguage } from "@/lib/cards"
 import { writeCookie } from "@/lib/cookies"
 import { THEME_COOKIE, type Theme, applyTheme } from "@/lib/theme"
 
@@ -19,11 +18,5 @@ export const usePreferences = () => {
     await router.invalidate()
   }
 
-  // Null goes back to following the interface language.
-  const setCardLanguage = async (cardLanguage: CardLanguage | null) => {
-    writeCookie(CARD_LANGUAGE_COOKIE, cardLanguage ?? "auto")
-    await router.invalidate()
-  }
-
-  return { ...preferences, setLocale, setTheme, setCardLanguage }
+  return { ...preferences, setLocale, setTheme }
 }

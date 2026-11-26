@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useCardLanguage } from "@/hooks/use-card-language"
 import { usePreferences } from "@/hooks/use-preferences"
 import { LOCALES, isLocale } from "@/i18n/locales"
 import {
@@ -26,7 +27,8 @@ const AUTO = "auto"
 // EN / JP / FR tab picked when the URL has none).
 export const LanguageSwitcher = () => {
   const { t } = useTranslation()
-  const { locale, cardLanguage, setLocale, setCardLanguage } = usePreferences()
+  const { locale, setLocale } = usePreferences()
+  const { preferred, setPreferred } = useCardLanguage()
 
   return (
     <DropdownMenu>
@@ -65,9 +67,9 @@ export const LanguageSwitcher = () => {
         <DropdownMenuGroup>
           <DropdownMenuLabel>{t("language.cards")}</DropdownMenuLabel>
           <DropdownMenuRadioGroup
-            value={cardLanguage ?? AUTO}
+            value={preferred ?? AUTO}
             onValueChange={(value) => {
-              void setCardLanguage(isCardLanguage(value) ? value : null)
+              void setPreferred(isCardLanguage(value) ? value : null)
             }}
           >
             <DropdownMenuRadioItem

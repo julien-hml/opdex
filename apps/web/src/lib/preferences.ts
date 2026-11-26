@@ -1,19 +1,12 @@
 import { createIsomorphicFn } from "@tanstack/react-start"
 import { getRequestHeader } from "@tanstack/react-start/server"
 import { LOCALE_COOKIE, type Locale, resolveLocale } from "@/i18n/locales"
-import {
-  CARD_LANGUAGE_COOKIE,
-  type CardLanguage,
-  parseCardLanguage,
-} from "./cards"
 import { readCookie } from "./cookies"
 import { THEME_COOKIE, type Theme, parseTheme } from "./theme"
 
 export type Preferences = {
   locale: Locale
   theme: Theme
-  // Null: cards follow the interface language.
-  cardLanguage: CardLanguage | null
 }
 
 // Read on the server from the request, in the browser from document.cookie and
@@ -28,9 +21,6 @@ export const getPreferences = createIsomorphicFn()
         getRequestHeader("accept-language") ?? null,
       ),
       theme: parseTheme(readCookie(cookies, THEME_COOKIE)),
-      cardLanguage: parseCardLanguage(
-        readCookie(cookies, CARD_LANGUAGE_COOKIE),
-      ),
     }
   })
   .client((): Preferences => ({
@@ -39,7 +29,4 @@ export const getPreferences = createIsomorphicFn()
       document.documentElement.lang,
     ),
     theme: parseTheme(readCookie(document.cookie, THEME_COOKIE)),
-    cardLanguage: parseCardLanguage(
-      readCookie(document.cookie, CARD_LANGUAGE_COOKIE),
-    ),
   }))

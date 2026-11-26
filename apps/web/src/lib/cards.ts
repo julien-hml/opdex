@@ -6,14 +6,11 @@ export { CARD_LANGUAGES, type CardLanguage }
 export const isCardLanguage = (value: unknown): value is CardLanguage =>
   CARD_LANGUAGES.includes(value as CardLanguage)
 
-// Preferred card language, picked in the header language menu. "auto" (or no
-// cookie) follows the interface language.
-export const CARD_LANGUAGE_COOKIE = "card-language"
-
 export const parseCardLanguage = (value: string | null): CardLanguage | null =>
   isCardLanguage(value) ? value : null
 
-// The card language tab shown when the URL has none.
+// The card language tab shown when the URL has none: the preferred one (user
+// setting, see hooks/use-card-language), else the interface language.
 export const defaultCardLanguage = ({
   locale,
   cardLanguage,

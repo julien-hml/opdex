@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test"
 import { expect, test } from "./fixtures"
 import { gotoHydrated } from "./helpers"
 
@@ -32,32 +33,66 @@ test.describe("language", () => {
 })
 
 test.describe("card language", () => {
-  test("opens every list on the preferred card language", async ({ page }) => {
-    await gotoHydrated(page, "/sets/OP-09")
-    await expect(page.getByTestId("card-language-en")).toHaveClass(
+  const activeTab = (page: Page, lang: string) =>
+    expect(page.getByTestId(`card-language-${lang}`)).toHaveClass(
       /border-primary/u,
     )
 
+  const pick = async (page: Page, choice: string) => {
     await page.getByTestId("language-switcher").click()
-    await page.getByTestId("card-language-preference-jp").click()
+    await page.getByTestId(`card-language-preference-${choice}`).click()
+    await page.keyboard.press("Escape")
+  }
 
-    await expect(page.getByTestId("card-language-jp")).toHaveClass(
-      /border-primary/u,
-    )
+  test("visitors keep it in this browser", async ({ page }) => {
+    await gotoHydrated(page, "/sets/OP-09")
+    await activeTab(page, "en")
+
+    await pick(page, "jp")
+    await activeTab(page, "jp")
     // The interface stays in English.
     await expect(page.locator("html")).toHaveAttribute("lang", "en")
+    expect(
+      await page.evaluate(() => localStorage.getItem("opdex:card-language")),
+    ).toBe("jp")
 
     await gotoHydrated(page, "/cards")
-    await expect(page.getByTestId("card-language-jp")).toHaveClass(
-      /border-primary/u,
-    )
+    await activeTab(page, "jp")
 
     // Back to following the interface language.
-    await page.getByTestId("language-switcher").click()
-    await page.getByTestId("card-language-preference-auto").click()
-    await expect(page.getByTestId("card-language-en")).toHaveClass(
-      /border-primary/u,
-    )
+    await pick(page, "auto")
+    await activeTab(page, "en")
+    expect(
+      await page.evaluate(() => localStorage.getItem("opdex:card-language")),
+    ).toBeNull()
+  })
+
+  test("signed-in users keep it in their settings, on every device", async ({
+    page,
+    browser,
+    signIn,
+  }) => {
+    await signIn()
+    await gotoHydrated(page, "/sets/OP-09")
+    await pick(page, "fr")
+    await activeTab(page, "fr")
+
+    // Another browser with the same session but no localStorage: the
+    // setting comes from the database, already in the server-rendered page.
+    const other = await browser.newContext({
+      storageState: { cookies: await page.context().cookies(), origins: [] },
+    })
+    const otherPage = await other.newPage()
+
+    await otherPage.route("**/api/images/**", (route) => route.abort())
+    await gotoHydrated(otherPage, "/sets/OP-09")
+    await activeTab(otherPage, "fr")
+    expect(
+      await otherPage.evaluate(() =>
+        localStorage.getItem("opdex:card-language"),
+      ),
+    ).toBeNull()
+    await other.close()
   })
 })
 

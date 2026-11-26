@@ -5,6 +5,10 @@ import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
 import { CollectionCards, Stat } from "@/components/collection/collection-cards"
 import { SetProgress } from "@/components/collection/set-progress"
 import { PageTitle } from "@/components/layout/page-title"
+import {
+  preferredCardLanguage,
+  useCardLanguage,
+} from "@/hooks/use-card-language"
 import { usePreferences } from "@/hooks/use-preferences"
 import {
   type CardLanguage,
@@ -26,10 +30,10 @@ type CollectionSearch = { lang?: CardLanguage; view?: View; card?: string }
 
 const CollectionPage = () => {
   const { t } = useTranslation()
-  const preferences = usePreferences()
-  const { locale } = preferences
+  const { locale } = usePreferences()
+  const { defaultLanguage } = useCardLanguage()
   const search = Route.useSearch()
-  const lang = search.lang ?? defaultCardLanguage(preferences)
+  const lang = search.lang ?? defaultLanguage
   const view = search.view ?? "sets"
   const { data: summary } = useSuspenseQuery(collectionSummaryQuery(lang))
   const { data: sets } = useSuspenseQuery(setsQuery)
@@ -116,7 +120,12 @@ export const Route = createFileRoute("/collection/")({
   },
   loaderDeps: ({ search }) => ({ lang: search.lang }),
   loader: ({ context, deps }) => {
-    const lang = deps.lang ?? defaultCardLanguage(context.preferences)
+    const lang =
+      deps.lang ??
+      defaultCardLanguage({
+        locale: context.preferences.locale,
+        cardLanguage: preferredCardLanguage(context.queryClient),
+      })
 
     return Promise.all([
       context.queryClient.ensureQueryData(collectionSummaryQuery(lang)),

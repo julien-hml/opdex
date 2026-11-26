@@ -76,15 +76,18 @@ export const useSetQuantity = ({
 
     // An in-flight fetch must not overwrite the optimistic value.
     void queryClient.cancelQueries({ queryKey: [COLLECTION] })
-    const quantity = Math.max(
-      0,
-      (queryClient.getQueryData(key)?.[lang] ?? 0) + delta,
-    )
+    // The detail dialog has the print's quantities, a grid tile only the
+    // list's (quick add): either one is the current count.
+    const owned =
+      queryClient.getQueryData(key)?.[lang] ??
+      queryClient.getQueryData(quantitiesQuery(lang).queryKey)?.[printId] ??
+      0
+    const quantity = Math.max(0, owned + delta)
 
-    queryClient.setQueryData(key, (current = {}) => ({
-      ...current,
-      [lang]: quantity,
-    }))
+    queryClient.setQueryData(
+      key,
+      (current) => current && { ...current, [lang]: quantity },
+    )
     queryClient.setQueryData(
       quantitiesQuery(lang).queryKey,
       (current) => current && { ...current, [printId]: quantity },

@@ -6,6 +6,10 @@ import { CardGrid } from "@/components/cards/card-grid"
 import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
 import { CardDetailDialog } from "@/components/cards/detail/card-detail-dialog"
 import { PageTitle } from "@/components/layout/page-title"
+import {
+  preferredCardLanguage,
+  useCardLanguage,
+} from "@/hooks/use-card-language"
 import { useOwnedQuantities } from "@/hooks/use-owned"
 import { usePreferences } from "@/hooks/use-preferences"
 import { ApiError } from "@/lib/api"
@@ -23,8 +27,9 @@ const SetPage = () => {
   const { t } = useTranslation()
   const { code } = Route.useParams()
   const { locale } = usePreferences()
+  const { defaultLanguage } = useCardLanguage()
   const search = Route.useSearch()
-  const lang = search.lang ?? defaultCardLanguage(locale)
+  const lang = search.lang ?? defaultLanguage
   const { data: set } = useSuspenseQuery(setQuery(code, lang))
   const { data: sets } = useSuspenseQuery(setsQuery)
   const owned = useOwnedQuantities(lang)
@@ -82,7 +87,12 @@ export const Route = createFileRoute("/sets/$code")({
   }),
   loaderDeps: ({ search }) => ({ lang: search.lang }),
   loader: async ({ context, params, deps }) => {
-    const lang = deps.lang ?? defaultCardLanguage(context.preferences.locale)
+    const lang =
+      deps.lang ??
+      defaultCardLanguage({
+        locale: context.preferences.locale,
+        cardLanguage: preferredCardLanguage(context.queryClient),
+      })
 
     try {
       await Promise.all([

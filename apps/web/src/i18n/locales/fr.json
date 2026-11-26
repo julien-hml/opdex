@@ -17,6 +17,9 @@
   },
   "language": {
     "label": "Langue",
+    "interface": "Interface",
+    "cards": "Cartes affichées",
+    "cardsAuto": "Comme l’interface",
     "en": "English",
     "fr": "Français"
   },
@@ -116,6 +119,7 @@
     "copies": "Exemplaires",
     "duplicatesLabel": "Doubles",
     "add": "Ajouter un exemplaire",
+    "quickAdd": "Ajouter {{name}} à mon classeur ({{language}})",
     "remove": "Retirer un exemplaire",
     "duplicates_one": "+{{count}} double",
     "duplicates_other": "+{{count}} doubles",

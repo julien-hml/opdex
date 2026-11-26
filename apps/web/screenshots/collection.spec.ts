@@ -51,3 +51,30 @@ test("collection: controls in the card detail", async ({ page, signIn }) => {
   await page.waitForTimeout(500)
   await capture(page, "collection-detail")
 })
+
+test("collection: quick add from the grid", async ({ page, signIn }) => {
+  await signIn("Robin")
+  await gotoHydrated(page, "/sets/OP-09?lang=fr")
+  const tile = page
+    .getByRole("listitem")
+    .filter({ has: page.getByTestId("card-tile") })
+    .nth(2)
+
+  await tile.hover()
+  await tile.getByTestId("quick-add").click()
+  await expect(tile.getByTestId("owned-badge")).toHaveText("×1")
+  await tile.getByTestId("quick-add").hover()
+  await capture(page, "collection-quick-add")
+})
+
+test("card language preference in the language menu", async ({ page }) => {
+  await gotoHydrated(page, "/sets/OP-09")
+  await page.getByTestId("language-switcher").click()
+  await page.getByTestId("card-language-preference-jp").click()
+  await expect(page.getByTestId("card-language-jp")).toHaveClass(
+    /border-primary/u,
+  )
+  // Radio items keep the menu open: it shows the choice next to the tab.
+  await expect(page.getByRole("menu")).toBeVisible()
+  await capture(page, "card-language-preference")
+})

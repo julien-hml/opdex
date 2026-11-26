@@ -36,6 +36,13 @@
       "when": 1795611810970,
       "tag": "0004_card_prices_markets",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795653721883,
+      "tag": "0005_user_settings",
+      "breakpoints": true
     }
   ]
 }

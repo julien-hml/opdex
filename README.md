@@ -87,6 +87,33 @@ Both deploys are **skipped until they are configured**, so CI stays green
 before that. The full runbook is [docs/deploy.md](docs/deploy.md); the
 essentials are below.
 
+### How to deploy
+
+There is no deploy command to run: **merging a pull request into `main` is the
+deploy**.
+
+```text
+git push → PR → CI + preview (opdex-pr-<n>)  →  merge  →  CI on main
+                                                           └─ deploy-production
+                                                                ├─ pnpm db:migrate     (production database)
+                                                                ├─ pnpm deploy:production
+                                                                └─ GET /api/health
+```
+
+| I want to…                       | Run                                                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| ship a change                    | merge its PR; production is updated ~4 minutes later                                                             |
+| follow the deploy                | `gh run watch $(gh run list --workflow ci.yml --branch main --limit 1 --json databaseId --jq '.[0].databaseId')` |
+| redeploy `main` without a commit | `gh workflow run ci.yml --ref main`                                                                              |
+| roll the Worker back             | `cd apps/web && pnpm exec wrangler rollback` (code only: migrations stay, they only add)                         |
+| read production logs             | `cd apps/web && pnpm exec wrangler tail opdex`                                                                   |
+| deploy by hand (CI down)         | `DATABASE_URL="…" pnpm db:migrate && pnpm deploy:production`                                                     |
+| set production up from scratch   | `bash scripts/setup-production.sh` ([Production](#production) below)                                             |
+
+Cloudflare's own Git integration (Workers Builds) stays **disconnected**: it
+would deploy a second time on every push, without waiting for CI and without
+running the migrations.
+
 ### PR preview deployments
 
 Every pull request gets its own app **and** its own database:

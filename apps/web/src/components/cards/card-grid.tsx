@@ -2,6 +2,8 @@ import type { CardSummary } from "@opdex/api"
 import { useQueryClient } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { type CSSProperties, useState } from "react"
+import { QuickAdd } from "@/components/collection/quick-add"
+import { useMe } from "@/hooks/use-me"
 import { cardQuery } from "@/lib/queries/cards"
 import { CardTile } from "./card-tile"
 
@@ -20,12 +22,23 @@ type CardGridProps = {
 // over the dialog.
 export const cardTransitionName = (printId: string) => `card-${printId}`
 
+const OwnedBadge = ({ quantity }: { quantity: number }) =>
+  quantity > 0 ? (
+    <span
+      className="rounded-full bg-emerald-500 px-2 py-0.5 text-xs font-black text-white shadow"
+      data-testid="owned-badge"
+    >
+      ×{quantity}
+    </span>
+  ) : null
+
 export const CardGrid = ({
   cards,
   selected,
   quantities = {},
 }: CardGridProps) => {
   const queryClient = useQueryClient()
+  const me = useMe()
   // The tile that morphs: the one about to be opened (pointer / focus), or
   // the one the dialog last showed, so closing morphs back into it. Synced
   // during render so stepping through the dialog moves it along.
@@ -50,7 +63,7 @@ export const CardGrid = ({
       {cards.map((card, index) => (
         <li
           key={card.printId}
-          className="card-in"
+          className="card-in group relative"
           style={{ "--i": index % 60 } as CSSProperties}
         >
           <Link
@@ -74,7 +87,6 @@ export const CardGrid = ({
             <CardTile
               card={card}
               index={index}
-              quantity={quantities[card.printId]}
               // No tile is named while the dialog is open: the detail image
               // holds the name, and stepping to another card must not morph
               // it into a tile behind the dialog.
@@ -85,6 +97,17 @@ export const CardGrid = ({
               }
             />
           </Link>
+          {/* Outside the link: a button inside <a> is invalid and would open
+              the dialog. The "+" shows on hover / focus, always on touch. */}
+          <div className="pointer-events-none absolute right-1.5 bottom-1.5 z-10 flex items-center gap-1">
+            <OwnedBadge quantity={quantities[card.printId] ?? 0} />
+            {me ? (
+              <QuickAdd
+                card={card}
+                className="opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+              />
+            ) : null}
+          </div>
         </li>
       ))}
     </ul>

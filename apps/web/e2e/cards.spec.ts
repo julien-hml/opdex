@@ -86,11 +86,11 @@ test.describe("card detail", () => {
     const name = await tile.locator("img").getAttribute("alt")
 
     await tile.hover()
-    expect(await namedTiles()).toEqual([name])
+    await expect.poll(namedTiles).toEqual([name])
 
     await tile.click()
     await expect(page.getByTestId("card-detail-image")).toBeVisible()
-    expect(await namedTiles()).toEqual([])
+    await expect.poll(namedTiles).toEqual([])
 
     await page.getByTestId("card-detail-next").click()
     const nextName = await page
@@ -102,14 +102,14 @@ test.describe("card detail", () => {
     await expect(page.getByTestId("card-detail-name")).toHaveText(
       nextName ?? "",
     )
-    expect(await namedTiles()).toEqual([])
+    await expect.poll(namedTiles).toEqual([])
 
     // Off the grid, so no tile under the pointer re-arms on close.
     await page.mouse.move(0, 0)
     await page.keyboard.press("Escape")
     await expect(page.getByTestId("card-detail")).toBeHidden()
     // Closing morphs back into the card the dialog showed last.
-    expect(await namedTiles()).toEqual([nextName])
+    await expect.poll(namedTiles).toEqual([nextName])
   })
 
   test("navigates to the next card", async ({ page }) => {

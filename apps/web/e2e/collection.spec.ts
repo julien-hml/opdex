@@ -19,6 +19,39 @@ test.describe("collection", () => {
     )
   })
 
+  test("visitors get no quick add on the tiles", async ({ page }) => {
+    await gotoHydrated(page, "/sets/OP-09?lang=en")
+    await expect(page.getByTestId("card-tile").first()).toBeVisible()
+
+    await expect(page.getByTestId("quick-add")).toHaveCount(0)
+  })
+
+  test("quick add puts a copy in the tab's language from the grid", async ({
+    page,
+    signIn,
+  }) => {
+    await signIn()
+    await gotoHydrated(page, "/sets/OP-09?lang=jp")
+    const tile = page
+      .locator("li")
+      .filter({ has: page.getByTestId("card-tile") })
+      .first()
+
+    await tile.hover()
+    await tile.getByTestId("quick-add").click()
+    await tile.getByTestId("quick-add").click()
+
+    await expect(tile.getByTestId("owned-badge")).toHaveText("×2")
+    // The click stays on the grid: no detail dialog.
+    await expect(page).not.toHaveURL(/card=/u)
+
+    await page.reload()
+    await expect(tile.getByTestId("owned-badge")).toHaveText("×2")
+    await tile.getByTestId("card-tile").click()
+    await expect(page.getByTestId("quantity-jp")).toHaveText("2")
+    await expect(page.getByTestId("quantity-en")).toHaveText("0")
+  })
+
   test("adds copies per language and tracks duplicates", async ({
     page,
     signIn,
@@ -41,8 +74,13 @@ test.describe("collection", () => {
     await expect(page.getByTestId("quantity-jp")).toHaveText("1")
 
     await page.keyboard.press("Escape")
+    // The badge sits next to the tile (with the quick add), in its <li>.
     await expect(
-      page.getByTestId("card-tile").first().getByTestId("owned-badge"),
+      page
+        .getByRole("listitem")
+        .filter({ has: page.getByTestId("card-tile") })
+        .first()
+        .getByTestId("owned-badge"),
     ).toHaveText("×2")
 
     await gotoHydrated(page, "/collection?lang=fr")

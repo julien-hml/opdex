@@ -1,6 +1,8 @@
 import { zValidator } from "@hono/zod-validator"
 import { Hono } from "hono"
 import { z } from "zod"
+import { fetchWithRetry } from "../lib/images/fetch-with-retry"
+import { logger } from "../lib/logger/logger"
 import { cardLanguageSchema } from "../schemas/cards"
 import type { AppEnv } from "../types/http"
 
@@ -14,8 +16,13 @@ const HOSTS = {
 const ONE_WEEK_IN_SECONDS = 60 * 60 * 24 * 7
 
 // Cloudflare-only fetch option (ignored elsewhere): cache at the edge.
+// Only successes are kept: a plain `cacheTtl` also caches 404s/5xx, so an
+// Image fetched before the official site published it stayed broken a week.
 const EDGE_CACHE = {
-  cf: { cacheEverything: true, cacheTtl: ONE_WEEK_IN_SECONDS },
+  cf: {
+    cacheEverything: true,
+    cacheTtlByStatus: { "200-299": ONE_WEEK_IN_SECONDS, "300-599": 0 },
+  },
 } as RequestInit
 
 const paramsSchema = z.object({
@@ -34,12 +41,25 @@ export const imagesRoutes = new Hono<AppEnv>().get(
   zValidator("param", paramsSchema),
   async ({ req, body, var: { fail } }) => {
     const { lang, file } = req.valid("param")
-    const upstream = await fetch(
-      `https://${HOSTS[lang]}/images/cardlist/card/${file}`,
+    const startedAt = Date.now()
+    const upstream = await fetchWithRetry(
+      // `?v=` is ignored upstream; bump it to drop the edge cache (no purge
+      // On workers.dev).
+      `https://${HOSTS[lang]}/images/cardlist/card/${file}?v=2`,
       EDGE_CACHE,
     )
 
-    if (!upstream.ok || !upstream.body) {
+    if (!upstream?.ok || !upstream.body) {
+      logger.warn(
+        {
+          lang,
+          file,
+          status: upstream?.status ?? "timeout",
+          ms: Date.now() - startedAt,
+        },
+        "Card image upstream failed",
+      )
+
       return fail("notFound", "Image not found")
     }
 

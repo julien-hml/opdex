@@ -21,12 +21,21 @@
       "localConnectionString": "postgresql://opdex:opdex@localhost:5432/opdex",
     },
   ],
+  // Official card images, copied by `pnpm images:mirror` (the official site
+  // Drops many connections from Workers). Shared by production and previews.
+  "r2_buckets": [
+    { "binding": "CARD_IMAGES", "bucket_name": "opdex-card-images" },
+  ],
   "env": {
     // PR previews (.github/workflows/preview.yml): one Worker per PR, deployed
     // With --name opdex-pr-<n>, talking to its Neon branch through the
     // DATABASE_URL secret (no Hyperdrive), and no cron.
     "preview": {
       "triggers": { "crons": [] },
+      // Bindings are not inherited by environments.
+      "r2_buckets": [
+        { "binding": "CARD_IMAGES", "bucket_name": "opdex-card-images" },
+      ],
     },
   },
 }

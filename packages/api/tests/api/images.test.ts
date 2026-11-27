@@ -110,3 +110,83 @@ describe("GET /api/images/:lang/:file", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })
+
+describe("GET /api/images/:lang/:file with the R2 mirror", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const storeWith = (stored: Record<string, string>) => {
+    const objects = new Map(Object.entries(stored))
+    const put = vi.fn((key: string, value: ArrayBuffer) => {
+      objects.set(key, new TextDecoder().decode(value))
+
+      return Promise.resolve()
+    })
+    const get = vi.fn((key: string) => {
+      const value = objects.get(key)
+
+      return Promise.resolve(
+        !objects.has(key) || !value
+          ? null
+          : {
+              body: new Response(value).body!,
+              httpMetadata: { contentType: "image/webp" },
+            },
+      )
+    })
+
+    return { get, put }
+  }
+
+  it("serves a mirrored image without asking the official site", async () => {
+    const fetchMock = mockUpstream(new Response("official"))
+    const store = storeWith({ "fr/OP18-003.webp": "mirrored-bytes" })
+
+    const response = await app.request(
+      "/api/images/fr/OP18-003.webp",
+      {},
+      { ...testEnv, CARD_IMAGES: store },
+    )
+
+    expect(response.status).toBe(200)
+    expect(await response.text()).toBe("mirrored-bytes")
+    expect(response.headers.get("content-type")).toBe("image/webp")
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("mirrors an image fetched from the official site", async () => {
+    mockUpstream(
+      new Response("new-set", { headers: { "content-type": "image/png" } }),
+    )
+    const store = storeWith({})
+
+    const response = await app.request(
+      "/api/images/en/OP19-001.png",
+      {},
+      { ...testEnv, CARD_IMAGES: store },
+    )
+
+    expect(await response.text()).toBe("new-set")
+    expect(store.put).toHaveBeenCalledWith(
+      "en/OP19-001.png",
+      expect.any(ArrayBuffer),
+      { httpMetadata: { contentType: "image/png" } },
+    )
+  })
+
+  it("still serves the image when mirroring it fails", async () => {
+    mockUpstream(new Response("png"))
+    const store = storeWith({})
+
+    store.put.mockRejectedValueOnce(new Error("R2 down"))
+
+    const response = await app.request(
+      "/api/images/en/OP19-001.png",
+      {},
+      { ...testEnv, CARD_IMAGES: store },
+    )
+
+    expect(response.status).toBe(200)
+  })
+})

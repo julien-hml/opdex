@@ -20,7 +20,8 @@
     "db:reset": "tsx scripts/db-reset.ts",
     "cards:import": "tsx scripts/import-cards.ts",
     "db:seed": "tsx scripts/import-cards.ts --fixture && tsx scripts/sync-prices.ts --fixture",
-    "prices:sync": "tsx scripts/sync-prices.ts"
+    "prices:sync": "tsx scripts/sync-prices.ts",
+    "images:mirror": "tsx scripts/mirror-images.ts"
   },
   "dependencies": {
     "@hono/zod-validator": "^0.9.1",

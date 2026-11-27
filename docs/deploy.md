@@ -64,6 +64,23 @@ The job is skipped while `PRODUCTION_URL` is unset: set it last, once steps
 1–4 are done. It must be a **repository** variable (job conditions cannot read
 environment variables); previews use it too, for Discord sign-in.
 
+## Card images
+
+The official sites refuse to be hot-linked and drop many connections from
+Workers, so card images are served from the `opdex-card-images` R2 bucket
+(binding `CARD_IMAGES`, shared by production and previews). Create it once and
+fill it from your machine:
+
+```bash
+pnpm --filter @opdex/web exec wrangler r2 bucket create opdex-card-images
+CLOUDFLARE_ACCOUNT_ID=… CLOUDFLARE_API_TOKEN=… pnpm images:mirror
+```
+
+Only missing images are downloaded. [images.yml](../.github/workflows/images.yml)
+runs it every Monday (and by hand: `gh workflow run images.yml`) to pick up
+new sets; until then, the Worker fetches a missing image from the official
+site and saves it to the bucket.
+
 ## Cron
 
 `wrangler.jsonc` declares `"crons": ["0 4 * * *"]`: the Worker refreshes

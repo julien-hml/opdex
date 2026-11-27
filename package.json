@@ -26,7 +26,8 @@
     "prepare": "husky",
     "cards:import": "pnpm --filter @opdex/api cards:import",
     "db:seed": "pnpm --filter @opdex/api db:seed",
-    "prices:sync": "pnpm --filter @opdex/api prices:sync"
+    "prices:sync": "pnpm --filter @opdex/api prices:sync",
+    "images:mirror": "pnpm --filter @opdex/api images:mirror"
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",

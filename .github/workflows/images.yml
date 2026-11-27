@@ -1,0 +1,32 @@
+name: Mirror card images
+
+# Copies new card images from the official sites into the opdex-card-images
+# R2 bucket the Worker serves them from. The official site drops many
+# connections from Workers, but not from GitHub runners. Only images missing
+# from the bucket are downloaded.
+on:
+  schedule:
+    # Mondays: new sets are added to the dataset during the week.
+    - cron: "30 5 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: images-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: vars.PRODUCTION_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup
+        uses: ./.github/setup
+
+      # The "Edit Cloudflare Workers" token template includes R2 Storage: Edit.
+      - name: Mirror card images
+        run: pnpm images:mirror
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

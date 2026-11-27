@@ -2,8 +2,18 @@ import type { Auth } from "../auth"
 import type { Env } from "../env"
 import type { Context } from "../lib/http/context"
 
+// The subset of an R2 bucket binding the image route uses.
+export type CardImageStore = {
+  get: (key: string) => Promise<{
+    body: ReadableStream
+    httpMetadata?: { contentType?: string }
+  } | null>
+}
+
 // Worker bindings and secrets read by the API (see wrangler.jsonc / .env).
 export type ApiBindings = {
+  // R2 mirror of the official card images (`pnpm images:mirror`).
+  CARD_IMAGES?: CardImageStore
   DATABASE_URL?: string
   HYPERDRIVE?: { connectionString: string }
   BETTER_AUTH_SECRET?: string

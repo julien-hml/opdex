@@ -1,6 +1,7 @@
 import { zValidator } from "@hono/zod-validator"
 import { Hono } from "hono"
 import { z } from "zod"
+import { logger } from "../lib/logger/logger"
 import { cardLanguageSchema } from "../schemas/cards"
 import type { AppEnv } from "../types/http"
 
@@ -39,6 +40,7 @@ export const imagesRoutes = new Hono<AppEnv>().get(
   zValidator("param", paramsSchema),
   async ({ req, body, var: { fail } }) => {
     const { lang, file } = req.valid("param")
+    const startedAt = Date.now()
     const upstream = await fetch(
       // `?v=` is ignored upstream; bump it to drop the edge cache (no purge
       // On workers.dev).
@@ -47,6 +49,17 @@ export const imagesRoutes = new Hono<AppEnv>().get(
     )
 
     if (!upstream.ok || !upstream.body) {
+      logger.warn(
+        {
+          lang,
+          file,
+          status: upstream.status,
+          server: upstream.headers.get("server"),
+          ms: Date.now() - startedAt,
+        },
+        "Card image upstream failed",
+      )
+
       return fail("notFound", "Image not found")
     }
 

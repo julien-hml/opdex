@@ -1,6 +1,7 @@
 import { zValidator } from "@hono/zod-validator"
 import { Hono } from "hono"
 import { z } from "zod"
+import { fetchWithRetry } from "../lib/images/fetch-with-retry"
 import { logger } from "../lib/logger/logger"
 import { cardLanguageSchema } from "../schemas/cards"
 import type { AppEnv } from "../types/http"
@@ -41,20 +42,19 @@ export const imagesRoutes = new Hono<AppEnv>().get(
   async ({ req, body, var: { fail } }) => {
     const { lang, file } = req.valid("param")
     const startedAt = Date.now()
-    const upstream = await fetch(
+    const upstream = await fetchWithRetry(
       // `?v=` is ignored upstream; bump it to drop the edge cache (no purge
       // On workers.dev).
       `https://${HOSTS[lang]}/images/cardlist/card/${file}?v=2`,
       EDGE_CACHE,
     )
 
-    if (!upstream.ok || !upstream.body) {
+    if (!upstream?.ok || !upstream.body) {
       logger.warn(
         {
           lang,
           file,
-          status: upstream.status,
-          server: upstream.headers.get("server"),
+          status: upstream?.status ?? "timeout",
           ms: Date.now() - startedAt,
         },
         "Card image upstream failed",

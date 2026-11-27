@@ -82,4 +82,31 @@ describe("GET /api/images/:lang/:file", () => {
     expect(init.cf.cacheTtl).toBeUndefined()
     expect(init.cf.cacheTtlByStatus["300-599"]).toBe(0)
   })
+
+  it("retries when the official site cannot be reached", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("", { status: 522 }))
+      .mockRejectedValueOnce(new DOMException("timeout", "TimeoutError"))
+      .mockResolvedValueOnce(new Response("png"))
+
+    vi.stubGlobal("fetch", fetchMock)
+
+    const response = await app.request(
+      "/api/images/fr/OP18-003.webp",
+      {},
+      testEnv,
+    )
+
+    expect(response.status).toBe(200)
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+  })
+
+  it("does not retry an image the official site does not have", async () => {
+    const fetchMock = mockUpstream(new Response("missing", { status: 404 }))
+
+    await app.request("/api/images/en/OP99-999.png", {}, testEnv)
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
 })

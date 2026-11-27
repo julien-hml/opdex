@@ -14,8 +14,13 @@ const HOSTS = {
 const ONE_WEEK_IN_SECONDS = 60 * 60 * 24 * 7
 
 // Cloudflare-only fetch option (ignored elsewhere): cache at the edge.
+// Only successes are kept: a plain `cacheTtl` also caches 404s/5xx, so an
+// Image fetched before the official site published it stayed broken a week.
 const EDGE_CACHE = {
-  cf: { cacheEverything: true, cacheTtl: ONE_WEEK_IN_SECONDS },
+  cf: {
+    cacheEverything: true,
+    cacheTtlByStatus: { "200-299": ONE_WEEK_IN_SECONDS, "300-599": 0 },
+  },
 } as RequestInit
 
 const paramsSchema = z.object({
@@ -35,7 +40,9 @@ export const imagesRoutes = new Hono<AppEnv>().get(
   async ({ req, body, var: { fail } }) => {
     const { lang, file } = req.valid("param")
     const upstream = await fetch(
-      `https://${HOSTS[lang]}/images/cardlist/card/${file}`,
+      // `?v=` is ignored upstream; bump it to drop the edge cache (no purge
+      // On workers.dev).
+      `https://${HOSTS[lang]}/images/cardlist/card/${file}?v=2`,
       EDGE_CACHE,
     )
 

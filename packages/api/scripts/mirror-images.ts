@@ -17,7 +17,8 @@ import "./load-env"
 // Usage: CLOUDFLARE_ACCOUNT_ID=… CLOUDFLARE_API_TOKEN=… pnpm images:mirror
 // (the token needs "Workers R2 Storage: Edit").
 const BUCKET = "opdex-card-images"
-const CONCURRENCY = 8
+const CONCURRENCY = 4
+const PATIENT_ATTEMPTS = 6
 
 const { CLOUDFLARE_ACCOUNT_ID: accountId, CLOUDFLARE_API_TOKEN: token } =
   process.env
@@ -28,6 +29,44 @@ if (!accountId || !token) {
 
 const objectsUrl = `https://api.cloudflare.com/client/v4/accounts/${accountId}/r2/buckets/${BUCKET}/objects`
 const authorization = { authorization: `Bearer ${token}` }
+
+const wait = (ms: number) =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms)
+  })
+
+// The Cloudflare API allows ~1,200 requests per 5 minutes (429 beyond, or a
+// Closed connection) and GitHub sometimes times out: wait and try again.
+const fetchPatiently = async (
+  url: string | URL | Request,
+  init?: RequestInit,
+): Promise<Response> => {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      const response = await fetch(url, init)
+
+      if (
+        (response.status !== 429 && response.status < 500) ||
+        attempt === PATIENT_ATTEMPTS
+      ) {
+        return response
+      }
+
+      const retryAfter = Number(response.headers.get("retry-after"))
+
+      // eslint-disable-next-line no-await-in-loop
+      await wait(retryAfter > 0 ? retryAfter * 1000 : attempt * 15_000)
+    } catch (err) {
+      if (attempt === PATIENT_ATTEMPTS) {
+        throw err
+      }
+
+      // eslint-disable-next-line no-await-in-loop
+      await wait(attempt * 15_000)
+    }
+  }
+}
 
 type ListPage = {
   result: { key: string }[]
@@ -40,7 +79,7 @@ const listMirroredKeys = async () => {
 
   do {
     // eslint-disable-next-line no-await-in-loop
-    const response = await fetch(
+    const response = await fetchPatiently(
       `${objectsUrl}?per_page=1000${cursor && `&cursor=${cursor}`}`,
       { headers: authorization },
     )
@@ -77,7 +116,7 @@ const mirror = async ({ language, file, key }: ImageFile): Promise<Outcome> => {
     return "failed"
   }
 
-  const uploaded = await fetch(`${objectsUrl}/${key}`, {
+  const uploaded = await fetchPatiently(`${objectsUrl}/${key}`, {
     method: "PUT",
     headers: {
       ...authorization,
@@ -90,7 +129,7 @@ const mirror = async ({ language, file, key }: ImageFile): Promise<Outcome> => {
   return uploaded.ok ? "mirrored" : "failed"
 }
 
-const packs = await loadPacks(githubReader())
+const packs = await loadPacks(githubReader(fetchPatiently))
 const files = catalogImageFiles(buildCatalog(packs).localizations)
 const mirrored = await listMirroredKeys()
 const todo = files.filter(({ key }) => !mirrored.has(key))
@@ -113,7 +152,7 @@ const worker = async () => {
 
     next += 1
     // eslint-disable-next-line no-await-in-loop
-    const outcome = await mirror(image)
+    const outcome = await mirror(image).catch((): Outcome => "failed")
 
     results[outcome].push(image.key)
 

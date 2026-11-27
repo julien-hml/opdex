@@ -76,10 +76,10 @@ pnpm --filter @opdex/web exec wrangler r2 bucket create opdex-card-images
 CLOUDFLARE_ACCOUNT_ID=… CLOUDFLARE_API_TOKEN=… pnpm images:mirror
 ```
 
-Only missing images are downloaded. [images.yml](../.github/workflows/images.yml)
-runs it every Monday (and by hand: `gh workflow run images.yml`) to pick up
-new sets; until then, the Worker fetches a missing image from the official
-site and saves it to the bucket.
+The Worker only reads the bucket: an image that is not mirrored is a 404. Only
+missing images are downloaded, so run it again after `pnpm cards:import`.
+[images.yml](../.github/workflows/images.yml) runs it every Monday (and by
+hand: `gh workflow run images.yml`) to pick up new sets.
 
 ## Cron
 

@@ -8,11 +8,6 @@ export type CardImageStore = {
     body: ReadableStream
     httpMetadata?: { contentType?: string }
   } | null>
-  put: (
-    key: string,
-    value: ArrayBuffer,
-    options: { httpMetadata: { contentType: string } },
-  ) => Promise<unknown>
 }
 
 // Worker bindings and secrets read by the API (see wrangler.jsonc / .env).

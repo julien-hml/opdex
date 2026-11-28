@@ -5,9 +5,9 @@ import { db, useTestDb } from "../helpers/db"
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u
 
-describe("auth", () => {
-  useTestDb()
+useTestDb()
 
+describe("auth", () => {
   it("stores users and sessions with uuid ids", async () => {
     const { user, headers } = await signIn(db)
     const session = await createTestAuth(db).api.getSession({ headers })
@@ -97,5 +97,34 @@ describe("auth", () => {
       (await signInFrom("https://opdex-pr-12.example.workers.dev/")).status,
     ).toBe(200)
     expect((await signInFrom("https://evil.example.org/")).status).toBe(403)
+  })
+})
+
+describe("admin role", () => {
+  it("flags users whose role (admin plugin) is admin", async () => {
+    const app = createApp({ database: db })
+    const admin = await signIn(db, { role: "admin" })
+    const member = await signIn(db)
+
+    const me = async (headers: Headers) =>
+      (await app.request("/api/me", { headers }, testBindings)).json()
+
+    expect(await me(admin.headers)).toMatchObject({ result: { isAdmin: true } })
+    expect(await me(member.headers)).toMatchObject({
+      result: { isAdmin: false },
+    })
+  })
+
+  it("refuses the admin refresh to users who are not admins", async () => {
+    const { headers } = await signIn(db)
+    const app = createApp({ database: db })
+
+    const response = await app.request(
+      "/api/admin/refresh",
+      { method: "POST", headers },
+      testBindings,
+    )
+
+    expect(response.status).toBe(403)
   })
 })

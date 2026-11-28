@@ -16,6 +16,11 @@ export const users = pgTable("users", {
   email: text().notNull().unique(),
   emailVerified: boolean().default(false).notNull(),
   image: text(),
+  // Better Auth admin plugin: "admin" unlocks the admin routes (set by SQL).
+  role: text(),
+  banned: boolean().default(false),
+  banReason: text(),
+  banExpires: timestamp(),
   ...timestamps,
 })
 
@@ -27,6 +32,8 @@ export const sessions = pgTable(
     token: text().notNull().unique(),
     ipAddress: text(),
     userAgent: text(),
+    // Better Auth admin plugin.
+    impersonatedBy: text(),
     userId: uuid()
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),

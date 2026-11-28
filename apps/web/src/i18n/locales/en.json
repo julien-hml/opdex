@@ -36,6 +36,13 @@
     "signInSubtitle": "Sign in to track your collection.",
     "continueWithDiscord": "Continue with Discord"
   },
+  "admin": {
+    "title": "Admin",
+    "refresh": "Refresh cards & prices",
+    "refreshing": "Refreshing…",
+    "refreshed": "Cards & prices refreshed",
+    "refreshFailed": "Refresh failed, try again"
+  },
   "sets": {
     "title": "Sets",
     "kicker_one": "{{count}} set",

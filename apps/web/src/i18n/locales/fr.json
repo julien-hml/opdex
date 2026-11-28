@@ -36,6 +36,13 @@
     "signInSubtitle": "Connecte-toi pour suivre ta collection.",
     "continueWithDiscord": "Continuer avec Discord"
   },
+  "admin": {
+    "title": "Admin",
+    "refresh": "Actualiser cartes et prix",
+    "refreshing": "Actualisation…",
+    "refreshed": "Cartes et prix actualisés",
+    "refreshFailed": "Échec de l’actualisation, réessaie"
+  },
   "sets": {
     "title": "Extensions",
     "kicker_one": "{{count}} extension",

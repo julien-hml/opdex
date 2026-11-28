@@ -1,6 +1,6 @@
 import { type BetterAuthPlugin, betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
-import { oAuthProxy } from "better-auth/plugins"
+import { admin, oAuthProxy } from "better-auth/plugins"
 import type { Database } from "../db"
 import * as schema from "../db/schema/auth"
 import type { Env } from "../env"
@@ -23,6 +23,10 @@ const oAuthProxyPlugins = (env: Env): BetterAuthPlugin[] =>
         }),
       ]
     : []
+
+// Adds users.role: "admin" unlocks /api/admin (granted by SQL, see
+// Docs/deploy.md).
+const adminPlugin = admin()
 
 // Built per request on Workers (bindings and the DB client are per request).
 export const createAuth = <TPlugins extends BetterAuthPlugin[] = []>({
@@ -60,7 +64,10 @@ export const createAuth = <TPlugins extends BetterAuthPlugin[] = []>({
       // For 5 minutes before the session row is checked again.
       cookieCache: { enabled: true, maxAge: 5 * 60 },
     },
-    plugins: [...plugins, ...oAuthProxyPlugins(env)] as TPlugins,
+    plugins: [adminPlugin, ...plugins, ...oAuthProxyPlugins(env)] as [
+      typeof adminPlugin,
+      ...TPlugins,
+    ],
   })
 
 export type Auth = ReturnType<typeof createAuth<[]>>

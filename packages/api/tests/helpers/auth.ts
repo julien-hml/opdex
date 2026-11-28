@@ -15,9 +15,12 @@ export const testBindings = {
 export const createTestAuth = (db: Database) =>
   createAuth({ db, env: parseEnv(testBindings), plugins: [testUtils()] })
 
-export const signIn = async (db: Database) => {
+export const signIn = async (
+  db: Database,
+  overrides: { role?: string } = {},
+) => {
   const ctx = await createTestAuth(db).$context
-  const user = await ctx.test.saveUser(ctx.test.createUser())
+  const user = await ctx.test.saveUser(ctx.test.createUser(overrides))
   const { headers } = await ctx.test.login({ userId: user.id })
 
   return { user, headers }

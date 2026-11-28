@@ -41,6 +41,7 @@ test.describe("collection lists", () => {
       "aria-pressed",
       "true",
     )
+    await expect(page.getByTestId("set-panel-wanted")).toHaveText("1")
 
     await gotoHydrated(page, "/collection?lang=en&view=wanted")
     await expect(page.getByTestId("stat-wanted")).toHaveText("1")
@@ -93,6 +94,26 @@ test.describe("collection lists", () => {
       "Booster",
     )
     expect(await page.getByTestId("collection-kind").count()).toBeGreaterThan(1)
+  })
+
+  test("a set page shows my progress", async ({ page, signIn }) => {
+    await signIn()
+    await gotoHydrated(page, "/sets/OP-09?lang=en")
+    const total = await page.getByTestId("card-tile").count()
+
+    await addCopies(page, { nth: 0, copies: 3 })
+
+    const panel = page.getByTestId("set-collection-panel")
+
+    await expect(panel.getByTestId("set-panel-owned")).toHaveText("1")
+    await expect(panel.getByTestId("set-panel-missing")).toHaveText(
+      String(total - 1),
+    )
+    await expect(panel.getByTestId("set-panel-copies")).toHaveText("3")
+    await expect(panel.getByTestId("set-panel-duplicates")).toHaveText("2")
+    await expect(panel.getByTestId("trade-summary")).toHaveText(
+      "0 wanted · 2 duplicates to give",
+    )
   })
 
   test("a set page filters its cards, without a set filter", async ({

@@ -159,5 +159,14 @@
   "wanted": {
     "add": "Add {{name}} to my wanted cards",
     "remove": "Remove {{name}} from my wanted cards"
+  },
+  "setPanel": {
+    "title": "My progress",
+    "missing": "missing",
+    "copies": "copies",
+    "duplicates": "duplicates",
+    "wanted": "wanted",
+    "tradeList": "My trade list",
+    "tradeSummary": "{{wanted}} wanted · {{duplicates}} duplicates to give"
   }
 }

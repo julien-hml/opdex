@@ -12,11 +12,13 @@ import { CardFilters } from "@/components/cards/card-filters"
 import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
 import { CardDetailDialog } from "@/components/cards/detail/card-detail-dialog"
 import { FilteredCardGrid } from "@/components/cards/filtered-card-grid"
+import { SetCollectionPanel } from "@/components/collection/set-collection-panel"
 import { PageTitle } from "@/components/layout/page-title"
 import {
   preferredCardLanguage,
   useCardLanguage,
 } from "@/hooks/use-card-language"
+import { useMe } from "@/hooks/use-me"
 import { usePreferences } from "@/hooks/use-preferences"
 import { ApiError } from "@/lib/api"
 import { type CardListSearch, parseCardListSearch } from "@/lib/card-search"
@@ -33,6 +35,7 @@ const SetPage = () => {
   const { locale } = usePreferences()
   const { defaultLanguage } = useCardLanguage()
   const navigate = useNavigate({ from: "/sets/$code" })
+  const me = useMe()
   const search = Route.useSearch()
   const lang = search.lang ?? defaultLanguage
   const { data: set } = useSuspenseQuery(setQuery(code, lang))
@@ -77,6 +80,9 @@ const SetPage = () => {
       >
         {pickSetName(set.names, locale) ?? set.code}
       </PageTitle>
+      {me && set.cards.length > 0 ? (
+        <SetCollectionPanel cards={set.cards} lang={lang} setCode={set.code} />
+      ) : null}
       <div className="flex flex-col gap-4">
         {set.cards.length > 0 ? (
           <CardFilters

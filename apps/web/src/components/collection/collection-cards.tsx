@@ -37,13 +37,12 @@ export const CollectionCards = ({
   const { data: cards } = useSuspenseQuery(
     collectionCardsQuery(lang, view === "duplicates"),
   )
-  // Duplicates show the spare copies (tradeable), the binder the copies owned.
-  const quantities = Object.fromEntries(
-    cards.map((c) => [
-      c.printId,
-      view === "duplicates" ? c.quantity - 1 : c.quantity,
-    ]),
-  )
+  // Duplicates show the spare copies (tradeable); owned copies are on the
+  // Tiles' steppers.
+  const spares =
+    view === "duplicates"
+      ? Object.fromEntries(cards.map((c) => [c.printId, c.quantity - 1]))
+      : {}
 
   return cards.length === 0 ? (
     <p
@@ -54,7 +53,7 @@ export const CollectionCards = ({
     </p>
   ) : (
     <>
-      <CardGrid cards={cards} selected={card} quantities={quantities} />
+      <CardGrid cards={cards} selected={card} spares={spares} />
       <CardDetailDialog
         printId={card}
         language={lang}

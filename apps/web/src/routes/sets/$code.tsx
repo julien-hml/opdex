@@ -10,7 +10,6 @@ import {
   preferredCardLanguage,
   useCardLanguage,
 } from "@/hooks/use-card-language"
-import { useOwnedQuantities } from "@/hooks/use-owned"
 import { usePreferences } from "@/hooks/use-preferences"
 import { ApiError } from "@/lib/api"
 import {
@@ -32,7 +31,6 @@ const SetPage = () => {
   const lang = search.lang ?? defaultLanguage
   const { data: set } = useSuspenseQuery(setQuery(code, lang))
   const { data: sets } = useSuspenseQuery(setsQuery)
-  const owned = useOwnedQuantities(lang)
   const counts = sets.find((s) => s.code === code)?.cardCounts ?? {}
 
   return (
@@ -64,11 +62,7 @@ const SetPage = () => {
         </p>
       ) : (
         <div className="pt-6">
-          <CardGrid
-            cards={set.cards}
-            selected={search.card}
-            quantities={owned}
-          />
+          <CardGrid cards={set.cards} selected={search.card} />
         </div>
       )}
       <CardDetailDialog

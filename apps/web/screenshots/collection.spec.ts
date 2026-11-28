@@ -52,7 +52,7 @@ test("collection: controls in the card detail", async ({ page, signIn }) => {
   await capture(page, "collection-detail")
 })
 
-test("collection: quick add from the grid", async ({ page, signIn }) => {
+test("collection: stepper on the grid", async ({ page, signIn }) => {
   await signIn("Robin")
   await gotoHydrated(page, "/sets/OP-09?lang=fr")
   const tile = page
@@ -61,9 +61,9 @@ test("collection: quick add from the grid", async ({ page, signIn }) => {
     .nth(2)
 
   await tile.hover()
-  await tile.getByTestId("quick-add").click()
-  await expect(tile.getByTestId("owned-badge")).toHaveText("×1")
-  await tile.getByTestId("quick-add").hover()
+  await tile.getByTestId("quantity-increment").click()
+  await expect(tile.getByTestId("quantity-value")).toHaveText("1")
+  await tile.getByTestId("quantity-increment").hover()
   await capture(page, "collection-quick-add")
 })
 

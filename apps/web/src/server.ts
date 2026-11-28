@@ -1,4 +1,4 @@
-import { createApp, syncCardmarketPrices } from "@opdex/api"
+import { createApp, runDailyRefresh } from "@opdex/api"
 import handler from "@tanstack/react-start/server-entry"
 
 const api = createApp()
@@ -16,8 +16,8 @@ export default {
     return handler.fetch(request)
   },
 
-  // Cron Trigger (wrangler.jsonc): daily Cardmarket price refresh.
+  // Cron Trigger (wrangler.jsonc): daily card import + Cardmarket prices.
   scheduled(...[, env, ctx]) {
-    ctx.waitUntil(syncCardmarketPrices(env))
+    ctx.waitUntil(runDailyRefresh(env))
   },
 } satisfies ExportedHandler<Env>

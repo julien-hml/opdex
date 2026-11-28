@@ -83,8 +83,10 @@ hand: `gh workflow run images.yml`) to pick up new sets.
 
 ## Cron
 
-`wrangler.jsonc` declares `"crons": ["0 4 * * *"]`: the Worker refreshes
-Cardmarket prices every day at 04:00 UTC. Locally:
+`wrangler.jsonc` declares `"crons": ["0 4 * * *"]`: every day at 04:00 UTC the
+Worker imports the punk-records card catalog (new sets and languages, like
+`pnpm cards:import`), then refreshes Cardmarket prices. A failed import is
+logged and prices are still refreshed. Locally:
 `curl "http://localhost:3000/cdn-cgi/handler/scheduled?cron=0+4+*+*+*"`.
 
 ## PR previews

@@ -116,7 +116,12 @@ export const SetCollectionPanel = ({
           />
         </div>
       </div>
-      <TradeListBanner wanted={stats.wanted} duplicates={stats.duplicates} />
+      <TradeListBanner
+        lang={lang}
+        setCode={setCode}
+        wanted={stats.wanted}
+        duplicates={stats.duplicates}
+      />
     </section>
   )
 }

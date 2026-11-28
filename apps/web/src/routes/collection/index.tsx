@@ -10,6 +10,7 @@ import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
 import { CollectionCards } from "@/components/collection/collection-cards"
 import { CollectionSets } from "@/components/collection/collection-sets"
 import { CollectionStats } from "@/components/collection/collection-stats"
+import { ListImageButton } from "@/components/collection/list-image/list-image-button"
 import { PageTitle } from "@/components/layout/page-title"
 import {
   preferredCardLanguage,
@@ -50,7 +51,10 @@ const CollectionPage = () => {
 
   return (
     <main className="container mx-auto px-4 pb-16">
-      <PageTitle kicker={t("collection.kicker")}>
+      <PageTitle
+        kicker={t("collection.kicker")}
+        aside={<ListImageButton lang={lang} />}
+      >
         {t("collection.title")}
       </PageTitle>
       <CollectionStats lang={lang} />

@@ -7,6 +7,7 @@ import {
 } from "../lib/collection/get-quantities"
 import { listCollectionCards } from "../lib/collection/list-collection-cards"
 import { isPrintReleasedIn, setQuantity } from "../lib/collection/set-quantity"
+import { getWantedPrintIds, setWanted } from "../lib/collection/wanted"
 import { requireUser } from "../middleware/auth"
 import {
   collectionCardsQuerySchema,
@@ -14,6 +15,7 @@ import {
   languageQuerySchema,
   printIdParamSchema,
   quantityBodySchema,
+  wantedBodySchema,
 } from "../schemas/cards"
 import type { AppEnv } from "../types/http"
 
@@ -34,13 +36,13 @@ export const collectionRoutes = new Hono<AppEnv>()
     "/cards",
     zValidator("query", collectionCardsQuerySchema),
     async ({ req, var: { db, send, user } }) => {
-      const { lang, duplicates } = req.valid("query")
+      const { lang, view } = req.valid("query")
 
       return send(
         await listCollectionCards(db, {
           userId: user.id,
           language: lang,
-          duplicatesOnly: duplicates,
+          view,
         }),
       )
     },
@@ -85,6 +87,38 @@ export const collectionRoutes = new Hono<AppEnv>()
           printId,
           language: lang,
           quantity,
+        }),
+      )
+    },
+  )
+  .get(
+    "/wanted",
+    zValidator("query", languageQuerySchema),
+    async ({ req, var: { db, send, user } }) =>
+      send(
+        await getWantedPrintIds(db, {
+          userId: user.id,
+          language: req.valid("query").lang,
+        }),
+      ),
+  )
+  .put(
+    "/wanted/:printId/:lang",
+    zValidator("param", collectionItemParamSchema),
+    zValidator("json", wantedBodySchema),
+    async ({ req, var: { db, send, fail, user } }) => {
+      const { printId, lang } = req.valid("param")
+
+      if (!(await isPrintReleasedIn(db, { printId, language: lang }))) {
+        return fail("notFound", "This print does not exist in this language")
+      }
+
+      return send(
+        await setWanted(db, {
+          userId: user.id,
+          printId,
+          language: lang,
+          wanted: req.valid("json").wanted,
         }),
       )
     },

@@ -1,77 +1,71 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { Link, createFileRoute, redirect } from "@tanstack/react-router"
+import {
+  Link,
+  createFileRoute,
+  redirect,
+  useNavigate,
+} from "@tanstack/react-router"
+import { useCallback } from "react"
 import { useTranslation } from "react-i18next"
 import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
-import { CollectionCards, Stat } from "@/components/collection/collection-cards"
-import { SetProgress } from "@/components/collection/set-progress"
+import { CollectionCards } from "@/components/collection/collection-cards"
+import { CollectionSets } from "@/components/collection/collection-sets"
+import { CollectionStats } from "@/components/collection/collection-stats"
+import { ListImageButton } from "@/components/collection/list-image/list-image-button"
 import { PageTitle } from "@/components/layout/page-title"
 import {
   preferredCardLanguage,
   useCardLanguage,
 } from "@/hooks/use-card-language"
-import { usePreferences } from "@/hooks/use-preferences"
-import {
-  type CardLanguage,
-  defaultCardLanguage,
-  isCardLanguage,
-  pickSetName,
-} from "@/lib/cards"
-import { formatEuros } from "@/lib/money"
+import { type CardListSearch, parseCardListSearch } from "@/lib/card-search"
+import { defaultCardLanguage } from "@/lib/cards"
 import { collectionSummaryQuery } from "@/lib/queries/collection"
 import { meQuery } from "@/lib/queries/me"
 import { setsQuery } from "@/lib/queries/sets"
 import { cn } from "@/lib/utils"
 
-const VIEWS = ["sets", "cards", "duplicates"] as const
+const VIEWS = ["sets", "cards", "duplicates", "wanted"] as const
 
 type View = (typeof VIEWS)[number]
 
-type CollectionSearch = { lang?: CardLanguage; view?: View; card?: string }
+type CollectionSearch = CardListSearch & { view?: View }
 
 const CollectionPage = () => {
   const { t } = useTranslation()
-  const { locale } = usePreferences()
   const { defaultLanguage } = useCardLanguage()
-  const search = Route.useSearch()
+  const navigate = useNavigate({ from: "/collection/" })
+  const { card, view = "sets", ...search } = Route.useSearch()
   const lang = search.lang ?? defaultLanguage
-  const view = search.view ?? "sets"
-  const { data: summary } = useSuspenseQuery(collectionSummaryQuery(lang))
-  const { data: sets } = useSuspenseQuery(setsQuery)
+
+  const onFiltersChange = useCallback(
+    (patch: Record<string, string | null>) =>
+      navigate({
+        search: (prev) => ({
+          ...parseCardListSearch({ ...prev, ...patch, card: null }),
+          ...(prev.view ? { view: prev.view } : {}),
+        }),
+        replace: true,
+        resetScroll: false,
+      }),
+    [navigate],
+  )
 
   return (
     <main className="container mx-auto px-4 pb-16">
-      <PageTitle kicker={t("collection.kicker")}>
+      <PageTitle
+        kicker={t("collection.kicker")}
+        aside={<ListImageButton lang={lang} />}
+      >
         {t("collection.title")}
       </PageTitle>
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:max-w-3xl sm:grid-cols-4">
-        <Stat
-          label={t("collection.unique")}
-          value={summary.unique}
-          testId="stat-unique"
-        />
-        <Stat
-          label={t("collection.copies")}
-          value={summary.copies}
-          testId="stat-copies"
-        />
-        <Stat
-          label={t("collection.duplicatesLabel")}
-          value={summary.duplicates}
-          testId="stat-duplicates"
-        />
-        <Stat
-          label={t("collection.value")}
-          value={formatEuros(summary.value, locale)}
-          testId="stat-value"
-        />
-      </div>
+      <CollectionStats lang={lang} />
       <CardLanguageTabs value={lang} />
-      <nav className="flex gap-2 py-4">
+      <nav className="flex flex-wrap gap-2 py-4">
         {VIEWS.map((option) => (
           <Link
             key={option}
             to="."
-            search={(prev) => ({ ...prev, view: option })}
+            // Filters belong to the card views: switching view keeps them.
+            search={({ card: _card, ...prev }) => ({ ...prev, view: option })}
             data-testid={`view-${option}`}
             className={cn(
               "rounded-full px-4 py-1.5 text-sm font-bold transition",
@@ -85,21 +79,15 @@ const CollectionPage = () => {
         ))}
       </nav>
       {view === "sets" ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {summary.sets.map((set) => (
-            <SetProgress
-              key={set.code}
-              {...set}
-              lang={lang}
-              name={pickSetName(
-                sets.find((s) => s.code === set.code)?.names ?? {},
-                locale,
-              )}
-            />
-          ))}
-        </div>
+        <CollectionSets lang={lang} />
       ) : (
-        <CollectionCards lang={lang} view={view} card={search.card} />
+        <CollectionCards
+          lang={lang}
+          view={view}
+          filters={search}
+          onFiltersChange={onFiltersChange}
+          card={card}
+        />
       )}
     </main>
   )
@@ -107,11 +95,10 @@ const CollectionPage = () => {
 
 export const Route = createFileRoute("/collection/")({
   validateSearch: (search: Record<string, unknown>): CollectionSearch => ({
-    ...(isCardLanguage(search.lang) ? { lang: search.lang } : {}),
+    ...parseCardListSearch(search),
     ...(VIEWS.includes(search.view as View)
       ? { view: search.view as View }
       : {}),
-    ...(typeof search.card === "string" ? { card: search.card } : {}),
   }),
   beforeLoad: async ({ context }) => {
     if (!(await context.queryClient.ensureQueryData(meQuery))) {

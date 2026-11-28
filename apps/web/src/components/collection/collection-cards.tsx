@@ -1,9 +1,14 @@
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import type { CardLanguage } from "@/lib/cards"
-import { collectionCardsQuery } from "@/lib/queries/collection"
-import { CardGrid } from "../cards/card-grid"
+import { type CardFilterValues, filterCards } from "@/lib/filter-cards"
+import {
+  type CollectionView,
+  collectionCardsQuery,
+} from "@/lib/queries/collection"
+import { CardFilters } from "../cards/card-filters"
 import { CardDetailDialog } from "../cards/detail/card-detail-dialog"
+import { GroupedCardGrid } from "../cards/grouped-card-grid"
 
 export const Stat = ({
   label,
@@ -24,37 +29,60 @@ export const Stat = ({
   </div>
 )
 
+// A card view of the collection (owned, duplicates or wanted), filtered and
+// Grouped by set.
 export const CollectionCards = ({
   lang,
   view,
+  filters,
+  onFiltersChange,
   card,
 }: {
   lang: CardLanguage
-  view: "cards" | "duplicates"
+  view: CollectionView
+  filters: CardFilterValues
+  onFiltersChange: (patch: Record<string, string | null>) => void
   card?: string
 }) => {
   const { t } = useTranslation()
-  const { data: cards } = useSuspenseQuery(
-    collectionCardsQuery(lang, view === "duplicates"),
-  )
-  // Duplicates show the spare copies (tradeable), the binder the copies owned.
-  const quantities = Object.fromEntries(
-    cards.map((c) => [
-      c.printId,
-      view === "duplicates" ? c.quantity - 1 : c.quantity,
-    ]),
-  )
+  const { data } = useSuspenseQuery(collectionCardsQuery(lang, view))
+  const cards = filterCards(data, filters)
+  // Duplicates show the spare copies (tradeable).
+  const spares =
+    view === "duplicates"
+      ? Object.fromEntries(cards.map((c) => [c.printId, c.quantity - 1]))
+      : {}
 
-  return cards.length === 0 ? (
-    <p
-      className="text-muted-foreground py-16 text-center"
-      data-testid="collection-empty"
-    >
-      {t(`collection.empty.${view}`)}
-    </p>
-  ) : (
+  if (data.length === 0) {
+    return (
+      <p
+        className="text-muted-foreground py-16 text-center"
+        data-testid="collection-empty"
+      >
+        {t(`collection.empty.${view}`)}
+      </p>
+    )
+  }
+
+  return (
     <>
-      <CardGrid cards={cards} selected={card} quantities={quantities} />
+      <div className="pb-6">
+        <CardFilters
+          search={filters}
+          onChange={onFiltersChange}
+          setCodes={[...new Set(data.map((c) => c.setCode))]}
+        />
+      </div>
+      {cards.length === 0 ? (
+        <p
+          className="text-muted-foreground py-16 text-center"
+          data-testid="cards-empty"
+        >
+          {t("cards.empty")}
+        </p>
+      ) : (
+        <GroupedCardGrid cards={cards} selected={card} spares={spares} />
+      )}
       <CardDetailDialog
         printId={card}
         language={lang}

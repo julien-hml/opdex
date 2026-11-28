@@ -105,7 +105,7 @@ describe("collection views", () => {
     const duplicates = await listCollectionCards(db, {
       userId,
       language: "en",
-      duplicatesOnly: true,
+      view: "duplicates",
     })
 
     expect(all.map((c) => [c.officialId, c.quantity])).toEqual([

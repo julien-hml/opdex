@@ -2,8 +2,12 @@ import type { CardSummary } from "@opdex/api"
 import { useQueryClient } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { type CSSProperties, useState } from "react"
-import { QuickAdd } from "@/components/collection/quick-add"
+import { QuantityStepper } from "@/components/collection/quantity-stepper"
+import { WantedToggle } from "@/components/collection/wanted-toggle"
 import { useMe } from "@/hooks/use-me"
+import { useOwnedQuantities } from "@/hooks/use-owned"
+import { useWantedIds } from "@/hooks/use-wanted"
+import type { CardLanguage } from "@/lib/cards"
 import { cardQuery } from "@/lib/queries/cards"
 import { CardTile } from "./card-tile"
 
@@ -11,8 +15,8 @@ type CardGridProps = {
   cards: CardSummary[]
   // The print open in the detail dialog (no tile is named while it is open).
   selected?: string
-  // Copies owned per print id (signed-in users).
-  quantities?: Record<string, number>
+  // Spare copies per print id, shown as a "×n" badge (the duplicates view).
+  spares?: Record<string, number>
 }
 
 // Shared element: the tile image and the detail image carry the same
@@ -22,23 +26,55 @@ type CardGridProps = {
 // over the dialog.
 export const cardTransitionName = (printId: string) => `card-${printId}`
 
-const OwnedBadge = ({ quantity }: { quantity: number }) =>
-  quantity > 0 ? (
+const SpareBadge = ({ count }: { count: number }) =>
+  count > 0 ? (
     <span
       className="rounded-full bg-emerald-500 px-2 py-0.5 text-xs font-black text-white shadow"
-      data-testid="owned-badge"
+      data-testid="spare-badge"
     >
-      ×{quantity}
+      ×{count}
     </span>
   ) : null
 
-export const CardGrid = ({
-  cards,
-  selected,
-  quantities = {},
-}: CardGridProps) => {
+// Shown on hover / keyboard focus, always on touch screens.
+const ON_HOVER =
+  "opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+
+// Signed-in controls of a tile: wanted heart (top right) and the copies
+// Stepper (bottom), kept visible once the card is wanted / owned.
+const TileControls = ({
+  card,
+  owned,
+  wanted,
+  spare,
+}: {
+  card: CardSummary
+  owned: boolean
+  wanted: boolean
+  spare: number
+}) => (
+  <>
+    <div className="pointer-events-none absolute top-1.5 right-1.5 z-10 flex items-center gap-1">
+      <SpareBadge count={spare} />
+      <WantedToggle
+        card={card}
+        wanted={wanted}
+        className={wanted ? "" : ON_HOVER}
+      />
+    </div>
+    <div className="pointer-events-none absolute inset-x-0 bottom-2 z-10 flex justify-center">
+      <QuantityStepper card={card} className={owned ? "" : ON_HOVER} />
+    </div>
+  </>
+)
+
+export const CardGrid = ({ cards, selected, spares = {} }: CardGridProps) => {
   const queryClient = useQueryClient()
   const me = useMe()
+  // A grid shows one language (the tab): its owned copies and wanted prints.
+  const lang: CardLanguage = cards[0]?.language ?? "en"
+  const owned = useOwnedQuantities(lang)
+  const wanted = useWantedIds(lang)
   // The tile that morphs: the one about to be opened (pointer / focus), or
   // the one the dialog last showed, so closing morphs back into it. Synced
   // during render so stepping through the dialog moves it along.
@@ -98,16 +134,19 @@ export const CardGrid = ({
             />
           </Link>
           {/* Outside the link: a button inside <a> is invalid and would open
-              the dialog. The "+" shows on hover / focus, always on touch. */}
-          <div className="pointer-events-none absolute right-1.5 bottom-1.5 z-10 flex items-center gap-1">
-            <OwnedBadge quantity={quantities[card.printId] ?? 0} />
-            {me ? (
-              <QuickAdd
-                card={card}
-                className="opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
-              />
-            ) : null}
-          </div>
+              the dialog. */}
+          {me ? (
+            <TileControls
+              card={card}
+              owned={(owned[card.printId] ?? 0) > 0}
+              wanted={wanted.has(card.printId)}
+              spare={spares[card.printId] ?? 0}
+            />
+          ) : (
+            <div className="pointer-events-none absolute top-1.5 right-1.5 z-10">
+              <SpareBadge count={spares[card.printId] ?? 0} />
+            </div>
+          )}
         </li>
       ))}
     </ul>

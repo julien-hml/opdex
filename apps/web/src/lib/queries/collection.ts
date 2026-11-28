@@ -30,16 +30,58 @@ export const collectionSummaryQuery = (lang: CardLanguage) =>
     queryFn: () => unwrap(api.api.collection.summary.$get({ query: { lang } })),
   })
 
-export const collectionCardsQuery = (lang: CardLanguage, duplicates: boolean) =>
+export type CollectionView = "cards" | "duplicates" | "wanted"
+
+export const collectionCardsQuery = (
+  lang: CardLanguage,
+  view: CollectionView,
+) =>
   queryOptions({
-    queryKey: [COLLECTION, "cards", lang, duplicates],
+    queryKey: [COLLECTION, "cards", lang, view],
     queryFn: () =>
+      unwrap(api.api.collection.cards.$get({ query: { lang, view } })),
+  })
+
+export const wantedQuery = (lang: CardLanguage) =>
+  queryOptions({
+    queryKey: [COLLECTION, "wanted", lang],
+    queryFn: () => unwrap(api.api.collection.wanted.$get({ query: { lang } })),
+  })
+
+// Heart on a card: flips the print in the wanted list at once (optimistic),
+// Then refetches the collection views that depend on it.
+export const useToggleWanted = ({
+  printId,
+  lang,
+}: {
+  printId: string
+  lang: CardLanguage
+}) => {
+  const queryClient = useQueryClient()
+  const key = wantedQuery(lang).queryKey
+  const { mutate } = useMutation({
+    mutationKey: ["setWanted", printId, lang],
+    scope: { id: `wanted:${printId}:${lang}` },
+    mutationFn: (wanted: boolean) =>
       unwrap(
-        api.api.collection.cards.$get({
-          query: { lang, duplicates: String(duplicates) },
+        api.api.collection.wanted[":printId"][":lang"].$put({
+          param: { printId, lang },
+          json: { wanted },
         }),
       ),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: [COLLECTION] }),
   })
+
+  return () => {
+    void queryClient.cancelQueries({ queryKey: key })
+    const wanted = !queryClient.getQueryData(key)?.includes(printId)
+
+    queryClient.setQueryData(key, (current = []) =>
+      wanted ? [...current, printId] : current.filter((id) => id !== printId),
+    )
+    mutate(wanted)
+  }
+}
 
 // Returns `change(delta)`: the next quantity is computed synchronously from the
 // Cache and shown at once (fast clicks never read a stale value), PUTs of the

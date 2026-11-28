@@ -135,13 +135,17 @@
     "views": {
       "sets": "Extensions",
       "cards": "Toutes mes cartes",
-      "duplicates": "Doubles"
+      "duplicates": "Doubles",
+      "wanted": "Recherchées"
     },
     "empty": {
-      "cards": "Aucune carte dans cette langue. Ouvre une carte et appuie sur +.",
-      "duplicates": "Aucun double dans cette langue."
+      "cards": "Aucune carte dans cette langue. Appuie sur + sur une carte.",
+      "duplicates": "Aucun double dans cette langue.",
+      "wanted": "Aucune carte recherchée dans cette langue. Appuie sur le cœur d’une carte."
     },
-    "value": "Valeur"
+    "value": "Valeur",
+    "quickRemove": "Retirer un exemplaire de {{name}} ({{language}})",
+    "wantedLabel": "Recherchées"
   },
   "price": {
     "title": "Cote Cardmarket",
@@ -151,5 +155,52 @@
     "avg7": "Moy. 7 jours",
     "avg30": "Moy. 30 jours",
     "missing": "Pas encore de prix Cardmarket pour cette version."
+  },
+  "wanted": {
+    "add": "Ajouter {{name}} à mes cartes recherchées",
+    "remove": "Retirer {{name}} de mes cartes recherchées"
+  },
+  "setPanel": {
+    "title": "Ma progression",
+    "missing": "manquantes",
+    "copies": "exemplaires",
+    "duplicates": "doubles",
+    "wanted": "recherchées",
+    "tradeList": "Ma liste d’échange",
+    "tradeSummary": "{{wanted}} cherchées · {{duplicates}} doubles à donner"
+  },
+  "listImage": {
+    "open": "Générer une image de ma liste",
+    "title": "Image de ma liste",
+    "descriptionSet": "Ta liste {{code}}, prête à partager.",
+    "descriptionAll": "Ta liste sur toutes les extensions, prête à partager.",
+    "content": "Contenu",
+    "toggles": {
+      "wanted": "Recherchées",
+      "duplicates": "Doubles",
+      "collection": "Collection"
+    },
+    "pickSection": "Choisis au moins une section.",
+    "preview": "Aperçu de l’image",
+    "failed": "L’image n’a pas pu être générée, réessaie.",
+    "download": "Télécharger l’image",
+    "kickerTrade": "Liste d’échange",
+    "kickerWanted": "Cartes recherchées",
+    "kickerCollection": "Ma collection",
+    "allSets": "Toutes les extensions",
+    "total_one": "{{count}} carte",
+    "total_other": "{{count}} cartes",
+    "sections": {
+      "wanted": "Je cherche",
+      "duplicates": "J’échange",
+      "collection": "Ma collection"
+    },
+    "counts": {
+      "cards_one": "{{count}} carte",
+      "cards_other": "{{count}} cartes",
+      "duplicates_one": "{{count}} double",
+      "duplicates_other": "{{count}} doubles"
+    },
+    "empty": "Rien pour l’instant."
   }
 }

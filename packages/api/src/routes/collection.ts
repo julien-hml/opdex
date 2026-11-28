@@ -34,13 +34,13 @@ export const collectionRoutes = new Hono<AppEnv>()
     "/cards",
     zValidator("query", collectionCardsQuerySchema),
     async ({ req, var: { db, send, user } }) => {
-      const { lang, duplicates } = req.valid("query")
+      const { lang, view } = req.valid("query")
 
       return send(
         await listCollectionCards(db, {
           userId: user.id,
           language: lang,
-          duplicatesOnly: duplicates,
+          view,
         }),
       )
     },

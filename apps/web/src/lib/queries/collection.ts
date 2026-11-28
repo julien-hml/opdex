@@ -30,15 +30,16 @@ export const collectionSummaryQuery = (lang: CardLanguage) =>
     queryFn: () => unwrap(api.api.collection.summary.$get({ query: { lang } })),
   })
 
-export const collectionCardsQuery = (lang: CardLanguage, duplicates: boolean) =>
+export type CollectionView = "cards" | "duplicates"
+
+export const collectionCardsQuery = (
+  lang: CardLanguage,
+  view: CollectionView,
+) =>
   queryOptions({
-    queryKey: [COLLECTION, "cards", lang, duplicates],
+    queryKey: [COLLECTION, "cards", lang, view],
     queryFn: () =>
-      unwrap(
-        api.api.collection.cards.$get({
-          query: { lang, duplicates: String(duplicates) },
-        }),
-      ),
+      unwrap(api.api.collection.cards.$get({ query: { lang, view } })),
   })
 
 // Returns `change(delta)`: the next quantity is computed synchronously from the

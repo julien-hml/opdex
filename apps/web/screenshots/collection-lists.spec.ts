@@ -44,3 +44,21 @@ test("collection: grouped by set, with filters", async ({ page, signIn }) => {
   await page.evaluate(() => window.scrollTo(0, 0))
   await capture(page, "collection-grouped")
 })
+
+test("collection: wanted cards", async ({ page, signIn }) => {
+  await signIn("Zweird")
+  await gotoHydrated(page, "/sets/OP-09?lang=en")
+  for (const nth of [4, 7, 8, 9, 10]) {
+    const tile = tiles(page).nth(nth)
+
+    // eslint-disable-next-line no-await-in-loop
+    await tile.hover()
+    // eslint-disable-next-line no-await-in-loop
+    await tile.getByTestId("wanted-toggle").click()
+  }
+
+  await page.waitForLoadState("networkidle")
+  await gotoHydrated(page, "/collection?lang=en&view=wanted")
+  await expect(page.getByTestId("card-tile")).toHaveCount(5)
+  await capture(page, "collection-wanted")
+})

@@ -3,8 +3,10 @@ import { useQueryClient } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { type CSSProperties, useState } from "react"
 import { QuantityStepper } from "@/components/collection/quantity-stepper"
+import { WantedToggle } from "@/components/collection/wanted-toggle"
 import { useMe } from "@/hooks/use-me"
 import { useOwnedQuantities } from "@/hooks/use-owned"
+import { useWantedIds } from "@/hooks/use-wanted"
 import type { CardLanguage } from "@/lib/cards"
 import { cardQuery } from "@/lib/queries/cards"
 import { CardTile } from "./card-tile"
@@ -38,20 +40,27 @@ const SpareBadge = ({ count }: { count: number }) =>
 const ON_HOVER =
   "opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
 
-// Signed-in controls of a tile: the copies stepper (bottom), kept visible
-// Once the card is owned, and the spare copies badge (duplicates view).
+// Signed-in controls of a tile: wanted heart (top right) and the copies
+// Stepper (bottom), kept visible once the card is wanted / owned.
 const TileControls = ({
   card,
   owned,
+  wanted,
   spare,
 }: {
   card: CardSummary
   owned: boolean
+  wanted: boolean
   spare: number
 }) => (
   <>
     <div className="pointer-events-none absolute top-1.5 right-1.5 z-10 flex items-center gap-1">
       <SpareBadge count={spare} />
+      <WantedToggle
+        card={card}
+        wanted={wanted}
+        className={wanted ? "" : ON_HOVER}
+      />
     </div>
     <div className="pointer-events-none absolute inset-x-0 bottom-2 z-10 flex justify-center">
       <QuantityStepper card={card} className={owned ? "" : ON_HOVER} />
@@ -62,9 +71,10 @@ const TileControls = ({
 export const CardGrid = ({ cards, selected, spares = {} }: CardGridProps) => {
   const queryClient = useQueryClient()
   const me = useMe()
-  // A grid shows one language (the tab): its owned copies.
+  // A grid shows one language (the tab): its owned copies and wanted prints.
   const lang: CardLanguage = cards[0]?.language ?? "en"
   const owned = useOwnedQuantities(lang)
+  const wanted = useWantedIds(lang)
   // The tile that morphs: the one about to be opened (pointer / focus), or
   // the one the dialog last showed, so closing morphs back into it. Synced
   // during render so stepping through the dialog moves it along.
@@ -129,6 +139,7 @@ export const CardGrid = ({ cards, selected, spares = {} }: CardGridProps) => {
             <TileControls
               card={card}
               owned={(owned[card.printId] ?? 0) > 0}
+              wanted={wanted.has(card.printId)}
               spare={spares[card.printId] ?? 0}
             />
           ) : (

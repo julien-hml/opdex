@@ -19,11 +19,12 @@ test.describe("collection", () => {
     )
   })
 
-  test("visitors get no stepper on the tiles", async ({ page }) => {
+  test("visitors get no stepper or heart on the tiles", async ({ page }) => {
     await gotoHydrated(page, "/sets/OP-09?lang=en")
     await expect(page.getByTestId("card-tile").first()).toBeVisible()
 
     await expect(page.getByTestId("quantity-stepper")).toHaveCount(0)
+    await expect(page.getByTestId("wanted-toggle")).toHaveCount(0)
   })
 
   test("the stepper sets copies in the tab's language from the grid", async ({

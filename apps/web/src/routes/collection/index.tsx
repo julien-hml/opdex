@@ -22,7 +22,7 @@ import { meQuery } from "@/lib/queries/me"
 import { setsQuery } from "@/lib/queries/sets"
 import { cn } from "@/lib/utils"
 
-const VIEWS = ["sets", "cards", "duplicates"] as const
+const VIEWS = ["sets", "cards", "duplicates", "wanted"] as const
 
 type View = (typeof VIEWS)[number]
 

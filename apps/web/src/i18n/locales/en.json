@@ -135,14 +135,17 @@
     "views": {
       "sets": "Sets",
       "cards": "All my cards",
-      "duplicates": "Duplicates"
+      "duplicates": "Duplicates",
+      "wanted": "Wanted"
     },
     "empty": {
       "cards": "No card in this language yet. Press + on a card.",
-      "duplicates": "No duplicates in this language."
+      "duplicates": "No duplicates in this language.",
+      "wanted": "No wanted card in this language. Press the heart on a card."
     },
     "value": "Value",
-    "quickRemove": "Remove a copy of {{name}} ({{language}})"
+    "quickRemove": "Remove a copy of {{name}} ({{language}})",
+    "wantedLabel": "Wanted"
   },
   "price": {
     "title": "Cardmarket price",
@@ -152,5 +155,9 @@
     "avg7": "7-day avg.",
     "avg30": "30-day avg.",
     "missing": "No Cardmarket price for this print yet."
+  },
+  "wanted": {
+    "add": "Add {{name}} to my wanted cards",
+    "remove": "Remove {{name}} from my wanted cards"
   }
 }

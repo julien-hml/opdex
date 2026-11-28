@@ -47,3 +47,24 @@ export const collectionItemsRelations = relations(
     }),
   }),
 )
+
+// Prints a user is looking for, per language (the "wanted" half of a trade
+// List). Independent of the copies owned: a print can be both.
+export const wantedItems = pgTable(
+  "wanted_items",
+  {
+    id: id(),
+    userId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    printId: uuid()
+      .notNull()
+      .references(() => cardPrints.id, { onDelete: "cascade" }),
+    language: cardLanguage().notNull(),
+    ...timestamps,
+  },
+  (table) => [
+    unique().on(table.userId, table.printId, table.language),
+    index().on(table.userId, table.language),
+  ],
+)

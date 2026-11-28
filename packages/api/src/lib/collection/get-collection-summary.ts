@@ -5,6 +5,7 @@ import {
   cardPrintLocalizations,
   collectionItems,
   sets,
+  wantedItems,
 } from "../../db/schema"
 import { type CardLanguage, SET_KINDS } from "../cards/constants"
 import { marketOf } from "../prices/markets"
@@ -75,13 +76,25 @@ const collectionValue = async (db: Database, { userId, language }: Scope) => {
   return row.value
 }
 
+const wantedCount = async (db: Database, { userId, language }: Scope) => {
+  const [row] = await db
+    .select({ wanted: count() })
+    .from(wantedItems)
+    .where(
+      and(eq(wantedItems.userId, userId), eq(wantedItems.language, language)),
+    )
+
+  return row.wanted
+}
+
 // Completion of every set released in the language, plus collection totals.
 export const getCollectionSummary = async (db: Database, scope: Scope) => {
-  const [allSets, totals, owned, value] = await Promise.all([
+  const [allSets, totals, owned, value, wanted] = await Promise.all([
     db.select().from(sets),
     setTotals(db, scope.language),
     ownedPerSet(db, scope),
     collectionValue(db, scope),
+    wantedCount(db, scope),
   ])
 
   const bySet = allSets
@@ -109,6 +122,7 @@ export const getCollectionSummary = async (db: Database, scope: Scope) => {
     copies: owned.reduce((acc, row) => acc + row.copies, 0),
     duplicates: owned.reduce((acc, row) => acc + row.duplicates, 0),
     value,
+    wanted,
     sets: bySet,
   }
 }

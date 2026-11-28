@@ -22,6 +22,42 @@ const addCopies = async (
 }
 
 test.describe("collection lists", () => {
+  test("a heart puts a card in the wanted view, grouped by set", async ({
+    page,
+    signIn,
+  }) => {
+    await signIn()
+    await gotoHydrated(page, "/sets/OP-09?lang=en")
+    const tile = tiles(page).first()
+
+    await tile.hover()
+    await Promise.all([
+      page.waitForResponse(
+        (r) => r.request().method() === "PUT" && r.url().includes("/wanted/"),
+      ),
+      tile.getByTestId("wanted-toggle").click(),
+    ])
+    await expect(tile.getByTestId("wanted-toggle")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    )
+
+    await gotoHydrated(page, "/collection?lang=en&view=wanted")
+    await expect(page.getByTestId("stat-wanted")).toHaveText("1")
+    await expect(page.getByTestId("set-group")).toHaveCount(1)
+    await expect(page.getByTestId("set-group")).toContainText("OP-09")
+    await expect(page.getByTestId("card-tile")).toHaveCount(1)
+
+    await Promise.all([
+      page.waitForResponse(
+        (r) => r.request().method() === "PUT" && r.url().includes("/wanted/"),
+      ),
+      tiles(page).first().getByTestId("wanted-toggle").click(),
+    ])
+    await page.reload()
+    await expect(page.getByTestId("collection-empty")).toBeVisible()
+  })
+
   test("my cards are grouped by set, with the card-list filters", async ({
     page,
     signIn,

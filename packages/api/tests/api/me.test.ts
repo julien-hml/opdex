@@ -36,10 +36,20 @@ describe("GET /api/me", () => {
         name: user.name,
         email: user.email,
         image: user.image,
+        isAdmin: false,
         settings: { cardLanguage: "jp" },
       },
       meta: {},
     })
+  })
+
+  it("flags admins", async () => {
+    signInAs(buildAuthUser({ role: "user,admin" }))
+    vi.mocked(getUserSettings).mockResolvedValue({ cardLanguage: null })
+
+    const response = await app.request("/api/me", {}, testEnv)
+
+    expect(await response.json()).toMatchObject({ result: { isAdmin: true } })
   })
 
   it("returns null for visitors", async () => {

@@ -1,5 +1,6 @@
 import { zValidator } from "@hono/zod-validator"
 import { Hono } from "hono"
+import { isAdmin } from "../lib/admin/is-admin"
 import {
   getUserSettings,
   updateUserSettings,
@@ -17,6 +18,7 @@ export const meRoutes = new Hono<AppEnv>()
             name: user.name,
             email: user.email,
             image: user.image,
+            isAdmin: isAdmin(user),
             settings: await getUserSettings(db, user.id),
           }
         : null,

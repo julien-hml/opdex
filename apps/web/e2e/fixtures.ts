@@ -17,7 +17,11 @@ type Fixtures = {
 
   // Creates a fresh user + session in the dev database (the one the Worker
   // Uses) and adds the signed session cookie, skipping the Discord OAuth dance.
-  signIn: (name?: string) => Promise<{ id: string; name: string }>
+  // `role: "admin"` makes it an admin (Better Auth admin plugin).
+  signIn: (
+    name?: string,
+    options?: { role?: string },
+  ) => Promise<{ id: string; name: string }>
 }
 
 export const test = base.extend<Fixtures>({
@@ -46,11 +50,12 @@ export const test = base.extend<Fixtures>({
       plugins: [testUtils()],
     }).$context
 
-    await use(async (name = "Nami") => {
+    await use(async (name = "Nami", { role } = {}) => {
       const user = await ctx.test.saveUser(
         ctx.test.createUser({
           name,
           email: `${name.toLowerCase()}-${crypto.randomUUID()}@opdex.test`,
+          ...(role ? { role } : {}),
         }),
       )
 

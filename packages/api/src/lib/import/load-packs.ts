@@ -52,21 +52,57 @@ export const loadPacks = async (reader: DatasetReader) =>
 const REPOSITORY = "buhbbl/punk-records"
 const RAW_BASE = `https://raw.githubusercontent.com/${REPOSITORY}/main`
 
-export const githubReader = (fetchFn: typeof fetch = fetch): DatasetReader => ({
-  listPackIds: async (languageDir) => {
-    const response = await fetchFn(
-      `https://api.github.com/repos/${REPOSITORY}/contents/${languageDir}/data`,
-      { headers: { "user-agent": "opdex-importer" } },
-    )
-    const entries = (await response.json()) as { name: string }[]
+// ~170 files are read: opening them all at once times out locally, and a
+// Worker only keeps 6 connections open anyway.
+const MAX_PARALLEL_READS = 6
 
-    return entries
-      .map(({ name }) => name.replace(/\.json$/u, ""))
-      .filter((name) => /^\d+$/u.test(name))
-  },
-  readJson: async <T>(path: string) => {
-    const response = await fetchFn(`${RAW_BASE}/${path}`)
+const limitConcurrency = (max: number) => {
+  let active = 0
+  const queue: (() => void)[] = []
 
-    return response.ok ? ((await response.json()) as T) : null
-  },
-})
+  return async <T>(task: () => Promise<T>): Promise<T> => {
+    if (active >= max) {
+      await new Promise<void>((resolve) => {
+        queue.push(resolve)
+      })
+    }
+
+    active += 1
+
+    try {
+      return await task()
+    } finally {
+      active -= 1
+      queue.shift()?.()
+    }
+  }
+}
+
+// Packs are listed from `<language>/packs.json` (one entry per data file)
+// Rather than the GitHub API, whose unauthenticated rate limit is shared by
+// Every Worker on the same egress IP.
+export const githubReader = (fetchFn: typeof fetch = fetch): DatasetReader => {
+  const limit = limitConcurrency(MAX_PARALLEL_READS)
+  const getJson = (path: string) =>
+    limit(async () => {
+      const response = await fetchFn(`${RAW_BASE}/${path}`)
+
+      return {
+        status: response.status,
+        body: response.ok ? await response.json() : null,
+      }
+    })
+
+  return {
+    listPackIds: async (languageDir) => {
+      const { status, body } = await getJson(`${languageDir}/packs.json`)
+
+      if (!body) {
+        throw new Error(`Listing ${languageDir} packs failed: ${status}`)
+      }
+
+      return Object.keys(body).filter((id) => /^\d+$/u.test(id))
+    },
+    readJson: async <T>(path: string) => (await getJson(path)).body as T | null,
+  }
+}

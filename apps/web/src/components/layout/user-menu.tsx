@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useMe, useSignOut } from "@/hooks/use-me"
+import { RefreshCatalogItem } from "./refresh-catalog-item"
 
 export const UserMenu = () => {
   const { t } = useTranslation()
@@ -55,6 +56,17 @@ export const UserMenu = () => {
           <DropdownMenuLabel className="truncate">{me.name}</DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        {me.isAdmin ? (
+          <>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="text-xs text-muted-foreground">
+                {t("admin.title")}
+              </DropdownMenuLabel>
+              <RefreshCatalogItem />
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+          </>
+        ) : null}
         <DropdownMenuItem onClick={() => void signOut()}>
           <LogOutIcon className="size-4" />
           {t("auth.signOut")}

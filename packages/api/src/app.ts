@@ -5,6 +5,7 @@ import { parseEnv } from "./env"
 import { fail, send } from "./lib/http/context"
 import { factory } from "./lib/http/factory"
 import { logger } from "./lib/logger/logger"
+import { adminRoutes } from "./routes/admin"
 import { cardsRoutes } from "./routes/cards"
 import { collectionRoutes } from "./routes/collection"
 import { healthRoutes } from "./routes/health"
@@ -67,6 +68,7 @@ export const createApp = (options: CreateAppOptions = {}) => {
     .route("/cards", cardsRoutes)
     .route("/collection", collectionRoutes)
     .route("/images", imagesRoutes)
+    .route("/admin", adminRoutes)
 
   app.onError((err, ctx) => {
     logger.error(

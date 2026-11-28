@@ -18,6 +18,8 @@ export const buildAuthUser = (overrides: Partial<AuthUser> = {}): AuthUser => ({
   email: faker.internet.email(),
   emailVerified: true,
   image: faker.image.avatar(),
+  role: null,
+  banned: false,
   createdAt: new Date(),
   updatedAt: new Date(),
   ...overrides,

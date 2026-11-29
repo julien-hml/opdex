@@ -2,14 +2,13 @@ import type { CardSummary } from "@opdex/api"
 import { useQueryClient } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { type CSSProperties, useState } from "react"
-import { QuantityStepper } from "@/components/collection/quantity-stepper"
-import { WantedToggle } from "@/components/collection/wanted-toggle"
 import { useMe } from "@/hooks/use-me"
 import { useOwnedQuantities } from "@/hooks/use-owned"
 import { useWantedIds } from "@/hooks/use-wanted"
 import type { CardLanguage } from "@/lib/cards"
 import { cardQuery } from "@/lib/queries/cards"
-import { CardTile } from "./card-tile"
+import { CardFace, CardTile } from "./card-tile"
+import { TileBadge, TileControls } from "./tile-controls"
 
 type CardGridProps = {
   cards: CardSummary[]
@@ -25,48 +24,6 @@ type CardGridProps = {
 // the page during a transition, so naming them all paints the whole grid
 // over the dialog.
 export const cardTransitionName = (printId: string) => `card-${printId}`
-
-const SpareBadge = ({ count }: { count: number }) =>
-  count > 0 ? (
-    <span
-      className="rounded-full bg-emerald-500 px-2 py-0.5 text-xs font-black text-white shadow"
-      data-testid="spare-badge"
-    >
-      ×{count}
-    </span>
-  ) : null
-
-// Shown on hover / keyboard focus, always on touch screens.
-const ON_HOVER =
-  "opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
-
-// Signed-in controls of a tile: wanted heart (top right) and the copies
-// Stepper (bottom), kept visible once the card is wanted / owned.
-const TileControls = ({
-  card,
-  owned,
-  wanted,
-  spare,
-}: {
-  card: CardSummary
-  owned: boolean
-  wanted: boolean
-  spare: number
-}) => (
-  <>
-    <div className="pointer-events-none absolute top-1.5 right-1.5 z-10 flex items-center gap-1">
-      <SpareBadge count={spare} />
-      <WantedToggle
-        card={card}
-        wanted={wanted}
-        className={wanted ? "" : ON_HOVER}
-      />
-    </div>
-    <div className="pointer-events-none absolute inset-x-0 bottom-2 z-10 flex justify-center">
-      <QuantityStepper card={card} className={owned ? "" : ON_HOVER} />
-    </div>
-  </>
-)
 
 export const CardGrid = ({ cards, selected, spares = {} }: CardGridProps) => {
   const queryClient = useQueryClient()
@@ -102,51 +59,52 @@ export const CardGrid = ({ cards, selected, spares = {} }: CardGridProps) => {
           className="card-in group relative"
           style={{ "--i": index % 60 } as CSSProperties}
         >
-          <Link
-            to="."
-            // Generic over the hosting route: every card list route declares a
-            // `card` search param (the open detail dialog).
-            search={
-              ((prev: Record<string, unknown>) => ({
-                ...prev,
-                card: card.printId,
-              })) as never
-            }
-            resetScroll={false}
-            viewTransition
-            onPointerEnter={prefetch(card)}
-            onPointerDown={prefetch(card)}
-            onFocus={prefetch(card)}
-            aria-label={`${card.officialId} ${card.name}`}
-            className="focus-visible:ring-ring block rounded-[4.5%/3.3%] outline-none focus-visible:ring-2"
-          >
-            <CardTile
-              card={card}
-              index={index}
-              // No tile is named while the dialog is open: the detail image
-              // holds the name, and stepping to another card must not morph
-              // it into a tile behind the dialog.
-              transitionName={
-                !selected && card.printId === armed
-                  ? cardTransitionName(card.printId)
-                  : null
+          <CardTile card={card}>
+            <Link
+              to="."
+              // Generic over the hosting route: every card list route declares
+              // A `card` search param (the open detail dialog).
+              search={
+                ((prev: Record<string, unknown>) => ({
+                  ...prev,
+                  card: card.printId,
+                })) as never
               }
-            />
-          </Link>
-          {/* Outside the link: a button inside <a> is invalid and would open
-              the dialog. */}
-          {me ? (
-            <TileControls
-              card={card}
-              owned={(owned[card.printId] ?? 0) > 0}
-              wanted={wanted.has(card.printId)}
-              spare={spares[card.printId] ?? 0}
-            />
-          ) : (
-            <div className="pointer-events-none absolute top-1.5 right-1.5 z-10">
-              <SpareBadge count={spares[card.printId] ?? 0} />
-            </div>
-          )}
+              resetScroll={false}
+              viewTransition
+              onPointerEnter={prefetch(card)}
+              onPointerDown={prefetch(card)}
+              onFocus={prefetch(card)}
+              aria-label={`${card.officialId} ${card.name}`}
+              className="focus-visible:ring-ring block size-full rounded-[inherit] outline-none focus-visible:ring-2"
+              data-testid="card-tile"
+            >
+              <CardFace
+                card={card}
+                index={index}
+                // No tile is named while the dialog is open: the detail image
+                // Holds the name, and stepping to another card must not morph
+                // It into a tile behind the dialog.
+                transitionName={
+                  !selected && card.printId === armed
+                    ? cardTransitionName(card.printId)
+                    : null
+                }
+              />
+            </Link>
+            {/* Outside the link: a button inside <a> is invalid and would
+                Open the dialog. Inside the card: they tilt with it. */}
+            {me ? (
+              <TileControls
+                card={card}
+                owned={(owned[card.printId] ?? 0) > 0}
+                wanted={wanted.has(card.printId)}
+                spare={spares[card.printId] ?? 0}
+              />
+            ) : (
+              <TileBadge spare={spares[card.printId] ?? 0} />
+            )}
+          </CardTile>
         </li>
       ))}
     </ul>

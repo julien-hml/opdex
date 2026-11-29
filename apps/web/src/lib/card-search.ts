@@ -3,6 +3,8 @@ import {
   COLORS,
   type Category,
   type Color,
+  PRICE_RANGE_KEYS,
+  type PriceRange,
   RARITIES,
   type Rarity,
 } from "@opdex/api/constants"
@@ -15,6 +17,8 @@ export type CardListSearch = {
   color?: Color
   category?: Category
   rarity?: Rarity
+  // Cardmarket trend range.
+  price?: PriceRange
   // Print id of the card open in the detail dialog.
   card?: string
 }
@@ -36,6 +40,7 @@ export const parseCardListSearch = (
     color: oneOf(COLORS, search.color),
     category: oneOf(CATEGORIES, search.category),
     rarity: oneOf(RARITIES, search.rarity),
+    price: oneOf(PRICE_RANGE_KEYS, search.price),
     card: text(search.card),
   }
 

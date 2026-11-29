@@ -82,7 +82,15 @@
     "color": "Color",
     "category": "Type",
     "rarity": "Rarity",
+    "price": "Price",
     "clear": "Clear"
+  },
+  "priceRanges": {
+    "under-1": "Under €1",
+    "1-5": "€1 – €5",
+    "5-20": "€5 – €20",
+    "20-100": "€20 – €100",
+    "100-plus": "€100 and up"
   },
   "ownership": {
     "label": "My collection",

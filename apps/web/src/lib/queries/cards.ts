@@ -1,4 +1,4 @@
-import type { Category, Color, Rarity } from "@opdex/api/constants"
+import type { Category, Color, PriceRange, Rarity } from "@opdex/api/constants"
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query"
 import { api, unwrap, unwrapWithMeta } from "@/lib/api"
 import type { CardLanguage } from "@/lib/cards"
@@ -10,6 +10,7 @@ export type CardFilters = {
   color?: Color
   category?: Category
   rarity?: Rarity
+  price?: PriceRange
 }
 
 const PAGE_SIZE = 60

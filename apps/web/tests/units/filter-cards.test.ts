@@ -10,6 +10,7 @@ const card = (
   category: "Leader",
   colors: ["Red"],
   setCode: "OP-09",
+  price: 250 as number | null,
   ...overrides,
 })
 
@@ -21,13 +22,21 @@ const cards = [
     rarity: "SuperRare",
     category: "Character",
     colors: ["Purple", "Black"],
+    price: 12_000,
   }),
-  card({ name: "Énel", officialId: "ST01-004", setCode: "ST-01" }),
+  card({ name: "Énel", officialId: "ST01-004", setCode: "ST-01", price: null }),
 ]
 
 const ids = (list: typeof cards) => list.map((c) => c.officialId)
 
 describe("filterCards", () => {
+  it("filters by price range, leaving unpriced cards out", () => {
+    expect(ids(filterCards(cards, { price: "1-5" }))).toEqual(["OP09-001"])
+    expect(ids(filterCards(cards, { price: "100-plus" }))).toEqual(["OP09-062"])
+    expect(ids(filterCards(cards, { price: "under-1" }))).toEqual([])
+    expect(hasActiveFilters({ price: "under-1" })).toBe(true)
+  })
+
   it("keeps everything without filters", () => {
     expect(filterCards(cards, {})).toEqual(cards)
   })

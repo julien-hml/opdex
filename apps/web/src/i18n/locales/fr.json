@@ -82,7 +82,15 @@
     "color": "Couleur",
     "category": "Type",
     "rarity": "Rareté",
+    "price": "Prix",
     "clear": "Effacer"
+  },
+  "priceRanges": {
+    "under-1": "Moins de 1 €",
+    "1-5": "1 € – 5 €",
+    "5-20": "5 € – 20 €",
+    "20-100": "20 € – 100 €",
+    "100-plus": "100 € et plus"
   },
   "ownership": {
     "label": "Ma collection",

@@ -5,6 +5,7 @@ import { getCard } from "../../src/lib/cards/get-card"
 import { type CardSearch, searchCards } from "../../src/lib/cards/search-cards"
 import { seedFixtureCatalog } from "../helpers/catalog"
 import { db, useTestDb } from "../helpers/db"
+import { syncFixturePrices } from "../helpers/prices"
 
 const search = (overrides: Partial<CardSearch> = {}) =>
   searchCards(db, { language: "en", page: 1, pageSize: 500, ...overrides })
@@ -55,6 +56,26 @@ describe("searchCards", () => {
     expect(
       items.every((c) => c.colors.includes("Red") && c.category === "Leader"),
     ).toBe(true)
+  })
+
+  it("lists the Cardmarket trend and filters by price range", async () => {
+    await syncFixturePrices(db)
+    const all = await search({ set: "OP-01" })
+    const cheap = await search({ set: "OP-01", price: "under-1" })
+    const dear = await search({ set: "OP-01", price: "100-plus" })
+    // OP01-001_p1 trends at €563.21 in the fixture price guide.
+    const parallel = all.items.find((card) => card.officialId === "OP01-001_p1")
+
+    expect(parallel?.price).toBe(56321)
+    expect(dear.items.map((card) => card.officialId)).toContain("OP01-001_p1")
+    expect(cheap.items.length).toBeGreaterThan(0)
+    expect(
+      [...cheap.items, ...dear.items].every(
+        (card) =>
+          card.price !== null && (card.price < 100 || card.price >= 10_000),
+      ),
+    ).toBe(true)
+    expect(cheap.total + dear.total).toBeLessThan(all.total)
   })
 
   it("paginates", async () => {

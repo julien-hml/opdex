@@ -6,8 +6,9 @@ import {
   cards,
   sets,
 } from "../../db/schema"
+import { trendIn } from "../prices/card-price"
 import { cardSummaryColumns } from "../sets/list-set-cards"
-import type { CardLanguage } from "./constants"
+import type { CardLanguage, PriceRange } from "./constants"
 
 export type CardSearch = {
   language: CardLanguage
@@ -16,6 +17,7 @@ export type CardSearch = {
   color?: string
   category?: string
   rarity?: string
+  price?: PriceRange
   page: number
   pageSize: number
 }
@@ -53,6 +55,10 @@ const buildFilters = (search: CardSearch) => {
 
   if (search.rarity) {
     filters.push(eq(cardPrints.rarity, search.rarity))
+  }
+
+  if (search.price) {
+    filters.push(trendIn(search.price))
   }
 
   return and(...filters)

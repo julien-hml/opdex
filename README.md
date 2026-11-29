@@ -206,6 +206,7 @@ Discord only accepts redirect URLs registered in advance, so previews sign in
 
 #### Card scanner
 
+Run `bash scripts/setup-scanner.sh` (Git Bash on Windows) to set it up.
 `/scan` reads a photo of a card with Claude (`claude-opus-5-5`): the number
 and language, then, when several prints share the number, which one it is
 (compared with their images from R2). Without a key the scanner answers 503.

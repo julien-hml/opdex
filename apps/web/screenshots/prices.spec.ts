@@ -30,3 +30,11 @@ test("collection value", async ({ page, signIn }) => {
   await expect(page.getByTestId("stat-value")).toContainText("€")
   await capture(page, "prices-collection-value")
 })
+
+// Needs the full catalog: a reprint priced from its own set's expansion.
+test("reprint priced from the set reprinting it", async ({ page }) => {
+  await gotoHydrated(page, "/sets/EB-05?lang=en")
+  await page.getByRole("link", { name: /^OP01-016_p10 /u }).click()
+  await expect(page.getByTestId("price-trend")).toContainText("€")
+  await capture(page, "prices-reprint")
+})

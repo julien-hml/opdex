@@ -1,10 +1,12 @@
-import { sql } from "drizzle-orm"
+import { eq, sql } from "drizzle-orm"
 import type { Database } from "../../db"
-import { cardPrices, cardPrints } from "../../db/schema"
-import { japaneseExpansions } from "./markets"
+import { cardPrices, cardPrintLocalizations, cardPrints } from "../../db/schema"
+import { CARD_LANGUAGES } from "../cards/constants"
+import type { CardmarketProduct } from "./code-products"
+import { asiaExpansions, japaneseExpansions, marketOf } from "./markets"
 import {
   type CardmarketPriceGuide,
-  type CardmarketProduct,
+  type PrintRef,
   matchProducts,
   toPriceRow,
 } from "./match-products"
@@ -51,20 +53,53 @@ export const cardmarketSource =
 
 const BATCH_SIZE = 500
 
+// Every print once per market, in the set that market's first language
+// Released it in (English before French).
+const printsByMarket = async (db: Database): Promise<PrintRef[]> => {
+  const rows = await db
+    .select({
+      printId: cardPrints.id,
+      officialId: cardPrints.officialId,
+      language: cardPrintLocalizations.language,
+      setId: cardPrintLocalizations.setId,
+    })
+    .from(cardPrintLocalizations)
+    .innerJoin(cardPrints, eq(cardPrints.id, cardPrintLocalizations.printId))
+  const refs = new Map<string, PrintRef>()
+
+  for (const row of rows.sort(
+    (a, b) =>
+      CARD_LANGUAGES.indexOf(a.language) - CARD_LANGUAGES.indexOf(b.language),
+  )) {
+    const market = marketOf(row.language)
+    const key = `${row.printId}:${market}`
+
+    if (!refs.has(key)) {
+      refs.set(key, { ...row, market })
+    }
+  }
+
+  return [...refs.values()]
+}
+
 // Matches every print to its Cardmarket product in each market (English,
 // Japanese) and upserts the prices.
 export const syncPrices = async (db: Database, source: CatalogSource) => {
   const catalog = await source()
-  const prints = await db
-    .select({ printId: cardPrints.id, officialId: cardPrints.officialId })
-    .from(cardPrints)
+  const prints = await printsByMarket(db)
   const guides = new Map(catalog.priceGuides.map((g) => [g.idProduct, g]))
   const pricedAt = new Date(catalog.createdAt)
   const japanese = japaneseExpansions(catalog.sealed)
+  const asia = asiaExpansions(catalog.sealed)
   const matches = matchProducts(catalog.products, prints, {
     trendOf: (idProduct) => guides.get(idProduct)?.trend ?? null,
-    marketOfExpansion: (idExpansion) =>
-      japanese.has(idExpansion) ? "jp" : "en",
+    marketOfExpansion: (idExpansion) => {
+      if (asia.has(idExpansion)) {
+        return null
+      }
+
+      return japanese.has(idExpansion) ? "jp" : "en"
+    },
   })
   const rows = matches.flatMap(({ printId, market, idProduct }) => {
     const guide = guides.get(idProduct)
@@ -102,5 +137,9 @@ export const syncPrices = async (db: Database, source: CatalogSource) => {
       })
   }
 
-  return { prints: prints.length, priced: rows.length, pricedAt }
+  return {
+    prints: new Set(prints.map((print) => print.printId)).size,
+    priced: rows.length,
+    pricedAt,
+  }
 }

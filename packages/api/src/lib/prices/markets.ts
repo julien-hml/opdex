@@ -12,10 +12,18 @@ export const marketOf = (language: CardLanguage): PriceMarket =>
 
 type SealedProduct = { name: string; idExpansion: number }
 
-// Expansions whose sealed products are labelled "(Non-English)".
-export const japaneseExpansions = (sealed: SealedProduct[]) =>
+const expansionsLabelled = (sealed: SealedProduct[], label: string) =>
   new Set(
     sealed
-      .filter((product) => product.name.includes("(Non-English)"))
+      .filter((product) => product.name.includes(label))
       .map((product) => product.idExpansion),
   )
+
+// Expansions whose sealed products are labelled "(Non-English)".
+export const japaneseExpansions = (sealed: SealedProduct[]) =>
+  expansionsLabelled(sealed, "(Non-English)")
+
+// "(Asia Region Legal)" expansions: English-language prints sold for Asia,
+// A market of their own that Opdex does not price.
+export const asiaExpansions = (sealed: SealedProduct[]) =>
+  expansionsLabelled(sealed, "(Asia Region Legal)")

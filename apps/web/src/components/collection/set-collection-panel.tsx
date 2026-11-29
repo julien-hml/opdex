@@ -1,106 +1,32 @@
 import type { CardSummary } from "@opdex/api"
-import { Link } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { useOwnedQuantities } from "@/hooks/use-owned"
-import { useWantedIds } from "@/hooks/use-wanted"
 import type { CardLanguage } from "@/lib/cards"
 import { setCollectionStats } from "@/lib/set-collection-stats"
 import { cn } from "@/lib/utils"
-import { TradeListBanner } from "./trade-list-banner"
-
-const Figure = ({
-  value,
-  label,
-  testId,
-  accent,
-}: {
-  value: number
-  label: string
-  testId: string
-  accent?: boolean
-}) => (
-  <span className="flex items-baseline gap-1.5">
-    <span
-      className={cn(
-        "text-xl font-black italic tabular-nums",
-        accent && "text-primary",
-      )}
-      data-testid={testId}
-    >
-      {value}
-    </span>
-    <span className="text-muted-foreground text-sm font-semibold">{label}</span>
-  </span>
-)
-
-// Missing (a link to them), copies, duplicates, wanted.
-const PanelFigures = ({
-  stats,
-}: {
-  stats: ReturnType<typeof setCollectionStats>
-}) => {
-  const { t } = useTranslation()
-
-  return (
-    <div className="flex flex-wrap gap-x-5 gap-y-2">
-      {/* Lists them: the missing filter of the grid below. */}
-      <Link
-        to="."
-        search={
-          ((prev: Record<string, unknown>) => ({
-            ...prev,
-            owned: "missing",
-            card: null,
-          })) as never
-        }
-        replace
-        resetScroll={false}
-        className="hover:underline"
-        data-testid="set-panel-show-missing"
-      >
-        <Figure
-          value={stats.missing}
-          label={t("setPanel.missing")}
-          testId="set-panel-missing"
-          accent
-        />
-      </Link>
-      <Figure
-        value={stats.copies}
-        label={t("setPanel.copies")}
-        testId="set-panel-copies"
-      />
-      <Figure
-        value={stats.duplicates}
-        label={t("setPanel.duplicates")}
-        testId="set-panel-duplicates"
-      />
-      <Figure
-        value={stats.wanted}
-        label={t("setPanel.wanted")}
-        testId="set-panel-wanted"
-      />
-    </div>
-  )
-}
+import { ListImageButton } from "./list-image/list-image-button"
+import { SetPanelStats } from "./set-panel-stats"
 
 // "My progress" on a set page (signed-in users): owned / total, the bar, the
-// Breakdown, and the trade list with its image.
+// Breakdown, and (in one language) the button sharing the list as an image.
+// Over every language (`lang` null) copies are summed and there is no image.
 export const SetCollectionPanel = ({
   cards,
+  owned,
+  wanted,
   lang,
   setCode,
+  value,
 }: {
   cards: CardSummary[]
-  lang: CardLanguage
+  owned: Record<string, number>
+  wanted: Set<string>
+  lang: CardLanguage | null
   setCode: string
+  // Euro cents, null while loading.
+  value: number | null
 }) => {
   const { t } = useTranslation()
-  const stats = setCollectionStats(
-    cards,
-    useOwnedQuantities(lang),
-    useWantedIds(lang),
-  )
+  const stats = setCollectionStats(cards, owned, wanted)
 
   return (
     <section
@@ -125,6 +51,15 @@ export const SetCollectionPanel = ({
           >
             {stats.percent} %
           </span>
+          {lang ? (
+            <div className="ml-auto self-center">
+              <ListImageButton
+                lang={lang}
+                setCode={setCode}
+                variant="default"
+              />
+            </div>
+          ) : null}
         </div>
         <div
           className="bg-muted h-2.5 overflow-hidden rounded-full"
@@ -144,14 +79,8 @@ export const SetCollectionPanel = ({
             style={{ width: `${stats.percent}%` }}
           />
         </div>
-        <PanelFigures stats={stats} />
+        <SetPanelStats stats={stats} value={value} />
       </div>
-      <TradeListBanner
-        lang={lang}
-        setCode={setCode}
-        wanted={stats.wanted}
-        duplicates={stats.duplicates}
-      />
     </section>
   )
 }

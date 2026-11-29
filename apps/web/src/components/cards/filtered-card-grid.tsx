@@ -6,9 +6,11 @@ import { CardGrid } from "./card-grid"
 export const FilteredCardGrid = ({
   cards,
   selected,
+  controls,
 }: {
   cards: CardSummary[]
   selected?: string
+  controls?: boolean
 }) => {
   const { t } = useTranslation()
 
@@ -21,7 +23,7 @@ export const FilteredCardGrid = ({
     </p>
   ) : (
     <div className="pt-6">
-      <CardGrid cards={cards} selected={selected} />
+      <CardGrid cards={cards} selected={selected} controls={controls} />
     </div>
   )
 }

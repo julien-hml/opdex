@@ -64,7 +64,8 @@
     "title": "Card list",
     "kicker": "Every print, every language",
     "empty": "No card matches these filters.",
-    "loadMore": "Load more"
+    "loadMore": "Load more",
+    "allLanguages": "All"
   },
   "cardLanguages": {
     "en": "English",
@@ -171,9 +172,7 @@
     "missing": "missing",
     "copies": "copies",
     "duplicates": "duplicates",
-    "wanted": "wanted",
-    "tradeList": "My trade list",
-    "tradeSummary": "{{wanted}} wanted · {{duplicates}} duplicates to give"
+    "wanted": "wanted"
   },
   "listImage": {
     "open": "Generate an image of my list",

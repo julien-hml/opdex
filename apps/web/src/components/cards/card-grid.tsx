@@ -16,6 +16,9 @@ type CardGridProps = {
   selected?: string
   // Spare copies per print id, shown as a "×n" badge (the duplicates view).
   spares?: Record<string, number>
+  // Heart and stepper on the tiles (signed in). Off for tiles of several
+  // Languages: they act on one.
+  controls?: boolean
 }
 
 // Shared element: the tile image and the detail image carry the same
@@ -25,7 +28,12 @@ type CardGridProps = {
 // over the dialog.
 export const cardTransitionName = (printId: string) => `card-${printId}`
 
-export const CardGrid = ({ cards, selected, spares = {} }: CardGridProps) => {
+export const CardGrid = ({
+  cards,
+  selected,
+  spares = {},
+  controls = true,
+}: CardGridProps) => {
   const queryClient = useQueryClient()
   const me = useMe()
   // A grid shows one language (the tab): its owned copies and wanted prints.
@@ -94,7 +102,7 @@ export const CardGrid = ({ cards, selected, spares = {} }: CardGridProps) => {
             </Link>
             {/* Outside the link: a button inside <a> is invalid and would
                 Open the dialog. Inside the card: they tilt with it. */}
-            {me ? (
+            {me && controls ? (
               <TileControls
                 card={card}
                 owned={(owned[card.printId] ?? 0) > 0}

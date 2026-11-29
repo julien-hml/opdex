@@ -111,9 +111,7 @@ test.describe("collection lists", () => {
     )
     await expect(panel.getByTestId("set-panel-copies")).toHaveText("3")
     await expect(panel.getByTestId("set-panel-duplicates")).toHaveText("2")
-    await expect(panel.getByTestId("trade-summary")).toHaveText(
-      "0 wanted · 2 duplicates to give",
-    )
+    await expect(panel.getByTestId("set-panel-wanted")).toHaveText("0")
   })
 
   test("a set page filters its cards, without a set filter", async ({

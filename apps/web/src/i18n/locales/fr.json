@@ -64,7 +64,8 @@
     "title": "La cardlist",
     "kicker": "Toutes les cartes, toutes les langues",
     "empty": "Aucune carte ne correspond à ces filtres.",
-    "loadMore": "Voir plus"
+    "loadMore": "Voir plus",
+    "allLanguages": "Toutes"
   },
   "cardLanguages": {
     "en": "anglais",
@@ -171,9 +172,7 @@
     "missing": "manquantes",
     "copies": "exemplaires",
     "duplicates": "doubles",
-    "wanted": "recherchées",
-    "tradeList": "Ma liste d’échange",
-    "tradeSummary": "{{wanted}} cherchées · {{duplicates}} doubles à donner"
+    "wanted": "recherchées"
   },
   "listImage": {
     "open": "Générer une image de ma liste",

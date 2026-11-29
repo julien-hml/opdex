@@ -25,6 +25,7 @@ test.describe("collection", () => {
 
     await expect(page.getByTestId("quantity-stepper")).toHaveCount(0)
     await expect(page.getByTestId("wanted-toggle")).toHaveCount(0)
+    await expect(page.getByTestId("set-collection-panel")).toHaveCount(0)
   })
 
   test("the stepper sets copies in the tab's language from the grid", async ({

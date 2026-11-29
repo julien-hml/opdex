@@ -159,5 +159,14 @@
   "wanted": {
     "add": "Ajouter {{name}} à mes cartes recherchées",
     "remove": "Retirer {{name}} de mes cartes recherchées"
+  },
+  "setPanel": {
+    "title": "Ma progression",
+    "missing": "manquantes",
+    "copies": "exemplaires",
+    "duplicates": "doubles",
+    "wanted": "recherchées",
+    "tradeList": "Ma liste d’échange",
+    "tradeSummary": "{{wanted}} cherchées · {{duplicates}} doubles à donner"
   }
 }

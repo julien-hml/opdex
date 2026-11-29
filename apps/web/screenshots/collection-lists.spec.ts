@@ -62,3 +62,37 @@ test("collection: wanted cards", async ({ page, signIn }) => {
   await expect(page.getByTestId("card-tile")).toHaveCount(5)
   await capture(page, "collection-wanted")
 })
+
+test("set page: my progress", async ({ page, signIn }) => {
+  await signIn("Zweird")
+  await gotoHydrated(page, "/sets/OP-09?lang=en")
+  for (const [nth, copies] of [
+    [0, 1],
+    [1, 3],
+    [2, 1],
+    [3, 2],
+    [5, 1],
+    [6, 1],
+  ] as const) {
+    // eslint-disable-next-line no-await-in-loop
+    await setCopies(page, { nth, copies })
+  }
+
+  for (const nth of [4, 7, 8, 9, 10]) {
+    const tile = tiles(page).nth(nth)
+
+    // eslint-disable-next-line no-await-in-loop
+    await tile.hover()
+    // eslint-disable-next-line no-await-in-loop
+    await tile.getByTestId("wanted-toggle").click()
+  }
+
+  await page.waitForLoadState("networkidle")
+  await page.mouse.move(0, 0)
+  await gotoHydrated(page, "/sets/OP-09?lang=en")
+  await expect(page.getByTestId("set-panel-owned")).toHaveText("6")
+  await tiles(page).nth(4).hover()
+  // The router restores the scroll of the earlier visit.
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await capture(page, "set-progress-panel")
+})

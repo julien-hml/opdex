@@ -78,3 +78,34 @@ test("card language preference in the language menu", async ({ page }) => {
   await expect(page.getByRole("menu")).toBeVisible()
   await capture(page, "card-language-preference")
 })
+
+test("collection: heart and stepper tilt with the card", async ({
+  page,
+  signIn,
+}) => {
+  await signIn("Robin")
+  await gotoHydrated(page, "/sets/OP-09")
+  const tile = page
+    .getByRole("listitem")
+    .filter({ has: page.getByTestId("card-tile") })
+    .nth(1)
+
+  await tile.hover()
+  await tile.getByTestId("quantity-increment").click()
+  await expect(tile.getByTestId("quantity-value")).toHaveText("1")
+  await tile.getByTestId("wanted-toggle").click()
+  // The pointer on the heart: the card stays tilted towards it.
+  await tile.getByTestId("wanted-toggle").hover()
+  await page.waitForTimeout(600)
+  const box = (await tile.boundingBox())!
+
+  await page.screenshot({
+    path: "../../docs/screenshots/collection-tile-tilt.png",
+    clip: {
+      x: box.x - 40,
+      y: box.y - 40,
+      width: box.width + 80,
+      height: box.height + 80,
+    },
+  })
+})

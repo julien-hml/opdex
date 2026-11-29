@@ -20,3 +20,9 @@ describe("parseSetSearch", () => {
     expect(parseSetSearch({ lang: "de" })).toEqual({})
   })
 })
+
+describe("parseSetSearch: exclusives", () => {
+  it("accepts the exclusive tab", () => {
+    expect(parseSetSearch({ lang: "exclusive" })).toEqual({ lang: "exclusive" })
+  })
+})

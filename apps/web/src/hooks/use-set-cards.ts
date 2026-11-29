@@ -27,14 +27,18 @@ const unionOfPrints = (lists: CardSummary[][]) => {
   })
 }
 
-// Each print of the set once, over the given languages (none: empty).
-export const useAllLanguagesCards = (
-  code: string,
-  languages: CardLanguage[],
-) => {
+// The set's prints in each of the given languages (none: empty).
+export const useSetCardLists = (code: string, languages: CardLanguage[]) => {
   const sets = useSuspenseQueries({
     queries: languages.map((lang) => setQuery(code, lang)),
   })
 
-  return unionOfPrints(sets.map((set) => set.data.cards))
+  return languages.map((language, index) => ({
+    language,
+    cards: sets[index]?.data.cards ?? [],
+  }))
 }
+
+// Each print of the set once, over the given lists.
+export const unionOfLists = (lists: { cards: CardSummary[] }[]) =>
+  unionOfPrints(lists.map((list) => list.cards))

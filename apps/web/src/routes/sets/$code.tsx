@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next"
 import { CardFilters } from "@/components/cards/card-filters"
 import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
 import { CardDetailDialog } from "@/components/cards/detail/card-detail-dialog"
-import { FilteredCardGrid } from "@/components/cards/filtered-card-grid"
+import { SetCards } from "@/components/cards/set-cards"
 import { OwnershipFilter } from "@/components/collection/ownership-filter"
 import { SetCollectionPanel } from "@/components/collection/set-collection-panel"
 import { PageTitle } from "@/components/layout/page-title"
@@ -31,7 +31,7 @@ const SetPage = () => {
   const me = useMe()
   const search = Route.useSearch()
   const page = useSetPage(code, search)
-  const { set, lang, cards } = page
+  const { set, lang } = page
 
   const onFiltersChange = useCallback(
     (patch: Record<string, string | null>) =>
@@ -62,7 +62,7 @@ const SetPage = () => {
       >
         {pickSetName(set.names, locale) ?? set.code}
       </PageTitle>
-      {me && page.setCards.length > 0 ? (
+      {me && page.setCards.length > 0 && page.tab !== "exclusive" ? (
         <SetCollectionPanel
           cards={page.setCards}
           owned={page.collection.owned ?? {}}
@@ -80,34 +80,23 @@ const SetPage = () => {
               onChange={onFiltersChange}
               setCodes={null}
             />
-            <OwnershipFilter value={search.owned} counts={page.ownership} />
+            {page.exclusive ? null : (
+              <OwnershipFilter value={search.owned} counts={page.ownership} />
+            )}
           </>
         ) : null}
         <CardLanguageTabs
           value={page.tab}
           counts={page.counts}
           withAll={me !== null}
+          withExclusive={page.multilingual}
         />
       </div>
-      {page.setCards.length === 0 ? (
-        <p
-          className="text-muted-foreground py-16 text-center"
-          data-testid="set-empty"
-        >
-          {t("sets.notReleased", { language: t(`cardLanguages.${lang}`) })}
-        </p>
-      ) : (
-        <FilteredCardGrid
-          cards={cards}
-          selected={search.card}
-          // Tiles of several languages: the copies are set in the detail.
-          controls={!page.all}
-        />
-      )}
+      <SetCards page={page} selected={search.card} />
       <CardDetailDialog
         printId={search.card}
         language={page.openLanguage}
-        ids={cards.map((card) => card.printId)}
+        ids={page.shown.map((card) => card.printId)}
       />
     </main>
   )
@@ -118,7 +107,7 @@ export const Route = createFileRoute("/sets/$code")({
   loaderDeps: ({ search }) => ({ lang: search.lang }),
   loader: async ({ context, params, deps }) => {
     const lang =
-      deps.lang && deps.lang !== "all"
+      deps.lang && deps.lang !== "all" && deps.lang !== "exclusive"
         ? deps.lang
         : defaultCardLanguage({
             locale: context.preferences.locale,

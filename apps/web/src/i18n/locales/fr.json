@@ -65,7 +65,10 @@
     "kicker": "Toutes les cartes, toutes les langues",
     "empty": "Aucune carte ne correspond à ces filtres.",
     "loadMore": "Voir plus",
-    "allLanguages": "Toutes"
+    "allLanguages": "Toutes",
+    "exclusives": "Exclusives",
+    "onlyIn": "Seulement en {{languages}}",
+    "noExclusives": "Toutes les langues ont les mêmes cartes dans ce set."
   },
   "cardLanguages": {
     "en": "anglais",

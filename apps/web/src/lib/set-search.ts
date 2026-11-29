@@ -2,9 +2,13 @@ import { type CardListSearch, parseCardListSearch } from "./card-search"
 import type { CardLanguage } from "./cards"
 import { type Ownership, parseOwnership } from "./ownership"
 
-// A set page's language tab: one language, or every language at once
-// (signed-in users: their collection across languages).
-export type SetLanguage = CardLanguage | "all"
+// A set page's language tab: one language, every language at once
+// (signed-in users: their collection across languages), or the prints only
+// Some languages have.
+export type SetLanguage = CardLanguage | "all" | "exclusive"
+
+const isSetTab = (value: unknown): value is "all" | "exclusive" =>
+  value === "all" || value === "exclusive"
 
 // The /cards search params minus the set (it is the page), plus the owned /
 // Missing filter of signed-in users and the "all languages" tab.
@@ -19,7 +23,7 @@ export const parseSetSearch = (search: Record<string, unknown>): SetSearch => {
 
   return {
     ...parsed,
-    ...(search.lang === "all" ? { lang: "all" as const } : {}),
+    ...(isSetTab(search.lang) ? { lang: search.lang } : {}),
     ...(owned ? { owned } : {}),
   }
 }

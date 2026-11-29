@@ -8,11 +8,14 @@ import {
 import { cn } from "@/lib/utils"
 
 type CardLanguageTabsProps = {
-  value: CardLanguage | "all"
+  value: CardLanguage | "all" | "exclusive"
   counts?: Partial<Record<CardLanguage, number>>
   // An "All" tab first (a set page, signed in: the collection over every
   // Language).
   withAll?: boolean
+  // An "Exclusives" tab last (a set released in several languages: the
+  // Prints only some of them have).
+  withExclusive?: boolean
 }
 
 const tabClass = (active: boolean) =>
@@ -28,6 +31,7 @@ export const CardLanguageTabs = ({
   value,
   counts,
   withAll,
+  withExclusive,
 }: CardLanguageTabsProps) => {
   const { t } = useTranslation()
 
@@ -65,6 +69,17 @@ export const CardLanguageTabs = ({
           ) : null}
         </Link>
       ))}
+      {withExclusive ? (
+        <Link
+          to="."
+          search={(prev) => ({ ...prev, lang: "exclusive" }) as never}
+          replace
+          data-testid="card-language-exclusive"
+          className={tabClass(value === "exclusive")}
+        >
+          {t("cards.exclusives")}
+        </Link>
+      ) : null}
     </nav>
   )
 }

@@ -1,7 +1,6 @@
 import { useQueries } from "@tanstack/react-query"
 import { CARD_LANGUAGES, type CardLanguage } from "@/lib/cards"
 import { quantitiesQuery, wantedQuery } from "@/lib/queries/collection"
-import type { SetLanguage } from "@/lib/set-search"
 import { useMe } from "./use-me"
 
 const sumCopies = (maps: Record<string, number>[]) => {
@@ -18,7 +17,7 @@ const sumCopies = (maps: Record<string, number>[]) => {
 
 // Copies owned per print and wanted prints, in one language or summed over
 // Every language ("all"). `owned` is null until loaded (or signed out).
-export const useCollectionIn = (lang: SetLanguage) => {
+export const useCollectionIn = (lang: CardLanguage | "all") => {
   const me = useMe()
   const languages: readonly CardLanguage[] =
     lang === "all" ? CARD_LANGUAGES : [lang]

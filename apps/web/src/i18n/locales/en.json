@@ -65,7 +65,10 @@
     "kicker": "Every print, every language",
     "empty": "No card matches these filters.",
     "loadMore": "Load more",
-    "allLanguages": "All"
+    "allLanguages": "All",
+    "exclusives": "Exclusives",
+    "onlyIn": "Only in {{languages}}",
+    "noExclusives": "Every language has the same cards in this set."
   },
   "cardLanguages": {
     "en": "English",

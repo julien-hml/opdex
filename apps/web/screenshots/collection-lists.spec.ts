@@ -120,3 +120,13 @@ test("set page: only the missing cards", async ({ page, signIn }) => {
   await page.evaluate(() => window.scrollTo(0, 0))
   await capture(page, "set-missing-cards")
 })
+
+test("set page: every language at once", async ({ page, signIn }) => {
+  await signIn("Zweird")
+  await fillBinder(page)
+  await page.mouse.move(0, 0)
+  await gotoHydrated(page, "/sets/OP-09?lang=all")
+  await expect(page.getByTestId("set-panel-value")).toHaveText(/€/u)
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await capture(page, "set-all-languages")
+})

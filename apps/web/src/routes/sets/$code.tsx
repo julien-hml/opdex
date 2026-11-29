@@ -1,4 +1,3 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
 import {
   Link,
   createFileRoute,
@@ -15,16 +14,12 @@ import { FilteredCardGrid } from "@/components/cards/filtered-card-grid"
 import { OwnershipFilter } from "@/components/collection/ownership-filter"
 import { SetCollectionPanel } from "@/components/collection/set-collection-panel"
 import { PageTitle } from "@/components/layout/page-title"
-import {
-  preferredCardLanguage,
-  useCardLanguage,
-} from "@/hooks/use-card-language"
+import { preferredCardLanguage } from "@/hooks/use-card-language"
 import { useMe } from "@/hooks/use-me"
-import { useOwnershipFilter } from "@/hooks/use-ownership-filter"
 import { usePreferences } from "@/hooks/use-preferences"
+import { useSetPage } from "@/hooks/use-set-page"
 import { ApiError } from "@/lib/api"
 import { defaultCardLanguage, pickSetName } from "@/lib/cards"
-import { filterCards } from "@/lib/filter-cards"
 import { setQuery, setsQuery } from "@/lib/queries/sets"
 import { parseSetSearch } from "@/lib/set-search"
 
@@ -32,19 +27,11 @@ const SetPage = () => {
   const { t } = useTranslation()
   const { code } = Route.useParams()
   const { locale } = usePreferences()
-  const { defaultLanguage } = useCardLanguage()
   const navigate = useNavigate({ from: "/sets/$code" })
   const me = useMe()
   const search = Route.useSearch()
-  const lang = search.lang ?? defaultLanguage
-  const { data: set } = useSuspenseQuery(setQuery(code, lang))
-  const { data: sets } = useSuspenseQuery(setsQuery)
-  const counts = sets.find((s) => s.code === code)?.cardCounts ?? {}
-  const { cards, counts: ownership } = useOwnershipFilter(
-    filterCards(set.cards, search),
-    lang,
-    search.owned,
-  )
+  const page = useSetPage(code, search)
+  const { set, lang, cards } = page
 
   const onFiltersChange = useCallback(
     (patch: Record<string, string | null>) =>
@@ -75,23 +62,34 @@ const SetPage = () => {
       >
         {pickSetName(set.names, locale) ?? set.code}
       </PageTitle>
-      {me && set.cards.length > 0 ? (
-        <SetCollectionPanel cards={set.cards} lang={lang} setCode={set.code} />
+      {me && page.setCards.length > 0 ? (
+        <SetCollectionPanel
+          cards={page.setCards}
+          owned={page.collection.owned ?? {}}
+          wanted={page.collection.wanted}
+          lang={page.all ? null : lang}
+          setCode={set.code}
+          value={page.value}
+        />
       ) : null}
       <div className="flex flex-col gap-4">
-        {set.cards.length > 0 ? (
+        {page.setCards.length > 0 ? (
           <>
             <CardFilters
               search={search}
               onChange={onFiltersChange}
               setCodes={null}
             />
-            <OwnershipFilter value={search.owned} counts={ownership} />
+            <OwnershipFilter value={search.owned} counts={page.ownership} />
           </>
         ) : null}
-        <CardLanguageTabs value={lang} counts={counts} />
+        <CardLanguageTabs
+          value={page.tab}
+          counts={page.counts}
+          withAll={me !== null}
+        />
       </div>
-      {set.cards.length === 0 ? (
+      {page.setCards.length === 0 ? (
         <p
           className="text-muted-foreground py-16 text-center"
           data-testid="set-empty"
@@ -99,11 +97,16 @@ const SetPage = () => {
           {t("sets.notReleased", { language: t(`cardLanguages.${lang}`) })}
         </p>
       ) : (
-        <FilteredCardGrid cards={cards} selected={search.card} />
+        <FilteredCardGrid
+          cards={cards}
+          selected={search.card}
+          // Tiles of several languages: the copies are set in the detail.
+          controls={!page.all}
+        />
       )}
       <CardDetailDialog
         printId={search.card}
-        language={lang}
+        language={page.openLanguage}
         ids={cards.map((card) => card.printId)}
       />
     </main>
@@ -115,11 +118,12 @@ export const Route = createFileRoute("/sets/$code")({
   loaderDeps: ({ search }) => ({ lang: search.lang }),
   loader: async ({ context, params, deps }) => {
     const lang =
-      deps.lang ??
-      defaultCardLanguage({
-        locale: context.preferences.locale,
-        cardLanguage: preferredCardLanguage(context.queryClient),
-      })
+      deps.lang && deps.lang !== "all"
+        ? deps.lang
+        : defaultCardLanguage({
+            locale: context.preferences.locale,
+            cardLanguage: preferredCardLanguage(context.queryClient),
+          })
 
     try {
       await Promise.all([

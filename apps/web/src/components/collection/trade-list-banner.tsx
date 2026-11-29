@@ -4,14 +4,15 @@ import type { CardLanguage } from "@/lib/cards"
 import { ListImageButton } from "./list-image/list-image-button"
 
 // Dark strip under a set's progress: what the user looks for and can give,
-// And the button that turns it into an image.
+// And the button that turns it into an image (one language only: the image
+// Lists the prints of one language).
 export const TradeListBanner = ({
   lang,
   setCode,
   wanted,
   duplicates,
 }: {
-  lang: CardLanguage
+  lang: CardLanguage | null
   setCode: string
   wanted: number
   duplicates: number
@@ -31,7 +32,9 @@ export const TradeListBanner = ({
           </p>
         </div>
       </div>
-      <ListImageButton lang={lang} setCode={setCode} variant="default" />
+      {lang ? (
+        <ListImageButton lang={lang} setCode={setCode} variant="default" />
+      ) : null}
     </div>
   )
 }

@@ -64,7 +64,8 @@
     "title": "Card list",
     "kicker": "Every print, every language",
     "empty": "No card matches these filters.",
-    "loadMore": "Load more"
+    "loadMore": "Load more",
+    "allLanguages": "All"
   },
   "cardLanguages": {
     "en": "English",

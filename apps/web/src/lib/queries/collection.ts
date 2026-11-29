@@ -30,6 +30,14 @@ export const collectionSummaryQuery = (lang: CardLanguage) =>
     queryFn: () => unwrap(api.api.collection.summary.$get({ query: { lang } })),
   })
 
+// Value of the copies owned in one set and language (euro cents).
+export const setValueQuery = (lang: CardLanguage, setCode: string) =>
+  queryOptions({
+    queryKey: [COLLECTION, "value", lang, setCode],
+    queryFn: () =>
+      unwrap(api.api.collection.value.$get({ query: { lang, set: setCode } })),
+  })
+
 export type CollectionView = "cards" | "duplicates" | "wanted"
 
 export const collectionCardsQuery = (

@@ -32,6 +32,10 @@ export const printIdParamSchema = z.object({
   printId: z.uuid(),
 })
 
+export const setValueQuerySchema = languageQuerySchema.extend({
+  set: z.string().trim().min(1).max(20),
+})
+
 export const collectionCardsQuerySchema = languageQuerySchema.extend({
   view: z.enum(["cards", "duplicates", "wanted"]).default("cards"),
 })

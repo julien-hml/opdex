@@ -5,6 +5,7 @@ import {
   getPrintQuantities,
   getQuantities,
 } from "../lib/collection/get-quantities"
+import { getSetValue } from "../lib/collection/get-set-value"
 import { listCollectionCards } from "../lib/collection/list-collection-cards"
 import { isPrintReleasedIn, setQuantity } from "../lib/collection/set-quantity"
 import { getWantedPrintIds, setWanted } from "../lib/collection/wanted"
@@ -15,6 +16,7 @@ import {
   languageQuerySchema,
   printIdParamSchema,
   quantityBodySchema,
+  setValueQuerySchema,
   wantedBodySchema,
 } from "../schemas/cards"
 import type { AppEnv } from "../types/http"
@@ -31,6 +33,21 @@ export const collectionRoutes = new Hono<AppEnv>()
           language: req.valid("query").lang,
         }),
       ),
+  )
+  .get(
+    "/value",
+    zValidator("query", setValueQuerySchema),
+    async ({ req, var: { db, send, user } }) => {
+      const { lang, set } = req.valid("query")
+
+      return send(
+        await getSetValue(db, {
+          userId: user.id,
+          language: lang,
+          setCode: set,
+        }),
+      )
+    },
   )
   .get(
     "/cards",

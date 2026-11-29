@@ -64,7 +64,8 @@
     "title": "La cardlist",
     "kicker": "Toutes les cartes, toutes les langues",
     "empty": "Aucune carte ne correspond à ces filtres.",
-    "loadMore": "Voir plus"
+    "loadMore": "Voir plus",
+    "allLanguages": "Toutes"
   },
   "cardLanguages": {
     "en": "anglais",

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest"
 import { cardPrices, cardPrints } from "../../src/db/schema"
 import { getCard } from "../../src/lib/cards/get-card"
 import { getCollectionSummary } from "../../src/lib/collection/get-collection-summary"
+import { getSetValue } from "../../src/lib/collection/get-set-value"
 import { setQuantity } from "../../src/lib/collection/set-quantity"
 import { signIn } from "../helpers/auth"
 import { seedFixtureCatalog } from "../helpers/catalog"
@@ -101,5 +102,12 @@ describe("collection value", () => {
     const summary = await getCollectionSummary(db, { userId, language: "en" })
 
     expect(summary.value).toBe(2 * 211 + 56321)
+    // The same copies, valued per set: all in OP-01.
+    expect(
+      await getSetValue(db, { userId, language: "en", setCode: "OP-01" }),
+    ).toBe(2 * 211 + 56321)
+    expect(
+      await getSetValue(db, { userId, language: "en", setCode: "OP-09" }),
+    ).toBe(0)
   })
 })

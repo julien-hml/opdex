@@ -1,24 +1,14 @@
-import { useQuery } from "@tanstack/react-query"
-import type { CardLanguage } from "@/lib/cards"
-import { type Ownership, filterOwnership } from "@/lib/ownership"
-import { quantitiesQuery } from "@/lib/queries/collection"
-import { useMe } from "./use-me"
+import { type Ownership, filterOwnership } from "./ownership"
 
 // The owned / missing filter of a card list (signed-in users): the cards
 // Kept, and the owned / missing counts for the pills. It waits for the owned
 // Copies (`counts` is null until then): no flash of every card as missing.
-export const useOwnershipFilter = <T extends { printId: string }>(
+export const ownershipFilter = <T extends { printId: string }>(
   cards: T[],
-  lang: CardLanguage,
+  owned: Record<string, number> | null,
   ownership?: Ownership,
 ) => {
-  const me = useMe()
-  const { data: owned } = useQuery({
-    ...quantitiesQuery(lang),
-    enabled: Boolean(me),
-  })
-
-  if (!me || !owned) {
+  if (!owned) {
     return { cards, counts: null }
   }
 

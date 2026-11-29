@@ -28,9 +28,21 @@ export const test = base.extend<Fixtures>({
   stubImages: [true, { option: true }],
   stubCardImages: [
     async ({ page, stubImages }, use) => {
+      // Local R2 is empty: screenshots can read the images from a deployed
+      // Opdex instead (CARD_IMAGES_ORIGIN=https://…).
+      const origin = process.env.CARD_IMAGES_ORIGIN
+
       if (stubImages) {
         await page.route("**/api/images/**", (route) =>
           route.fulfill({ contentType: "image/png", body: BLANK_PNG }),
+        )
+      } else if (origin) {
+        await page.route("**/api/images/**", async (route) =>
+          route.fulfill({
+            response: await route.fetch({
+              url: `${origin}${new URL(route.request().url()).pathname}`,
+            }),
+          }),
         )
       }
 

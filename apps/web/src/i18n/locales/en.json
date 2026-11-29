@@ -138,10 +138,11 @@
       "duplicates": "Duplicates"
     },
     "empty": {
-      "cards": "No card in this language yet. Open a card and press +.",
+      "cards": "No card in this language yet. Press + on a card.",
       "duplicates": "No duplicates in this language."
     },
-    "value": "Value"
+    "value": "Value",
+    "quickRemove": "Remove a copy of {{name}} ({{language}})"
   },
   "price": {
     "title": "Cardmarket price",

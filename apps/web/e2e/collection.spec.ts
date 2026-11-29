@@ -19,14 +19,14 @@ test.describe("collection", () => {
     )
   })
 
-  test("visitors get no quick add on the tiles", async ({ page }) => {
+  test("visitors get no stepper on the tiles", async ({ page }) => {
     await gotoHydrated(page, "/sets/OP-09?lang=en")
     await expect(page.getByTestId("card-tile").first()).toBeVisible()
 
-    await expect(page.getByTestId("quick-add")).toHaveCount(0)
+    await expect(page.getByTestId("quantity-stepper")).toHaveCount(0)
   })
 
-  test("quick add puts a copy in the tab's language from the grid", async ({
+  test("the stepper sets copies in the tab's language from the grid", async ({
     page,
     signIn,
   }) => {
@@ -37,21 +37,40 @@ test.describe("collection", () => {
       .filter({ has: page.getByTestId("card-tile") })
       .first()
 
-    await tile.hover()
-    await tile.getByTestId("quick-add").click()
-    await tile.getByTestId("quick-add").click()
+    let saved = 0
 
-    await expect(tile.getByTestId("owned-badge")).toHaveText("×2")
+    page.on("response", (response) => {
+      if (response.request().method() === "PUT") {
+        saved += 1
+      }
+    })
+    await tile.hover()
+    await expect(tile.getByTestId("quantity-decrement")).toBeDisabled()
+    await tile.getByTestId("quantity-increment").click()
+    await tile.getByTestId("quantity-increment").click()
+    await tile.getByTestId("quantity-increment").click()
+    await tile.getByTestId("quantity-decrement").click()
+
+    await expect(tile.getByTestId("quantity-value")).toHaveText("2")
     // The click stays on the grid: no detail dialog.
     await expect(page).not.toHaveURL(/card=/u)
 
+    // The PUTs are sent in order: reload once the last one is saved.
+    await expect.poll(() => saved).toBe(4)
     await page.reload()
-    await expect(tile.getByTestId("owned-badge")).toHaveText("×2")
+    await expect(tile.getByTestId("quantity-value")).toHaveText("2")
+    // Owned: the stepper stays visible without hovering.
+    await expect(tile.getByTestId("quantity-stepper")).toHaveAttribute(
+      "data-owned",
+      "true",
+    )
     await tile.getByTestId("card-tile").click()
     await expect(page.getByTestId("quantity-jp")).toHaveText("2")
     await expect(page.getByTestId("quantity-en")).toHaveText("0")
   })
+})
 
+test.describe("collection copies", () => {
   test("adds copies per language and tracks duplicates", async ({
     page,
     signIn,
@@ -74,14 +93,14 @@ test.describe("collection", () => {
     await expect(page.getByTestId("quantity-jp")).toHaveText("1")
 
     await page.keyboard.press("Escape")
-    // The badge sits next to the tile (with the quick add), in its <li>.
+    // The stepper sits next to the tile, in its <li>.
     await expect(
       page
         .getByRole("listitem")
         .filter({ has: page.getByTestId("card-tile") })
         .first()
-        .getByTestId("owned-badge"),
-    ).toHaveText("×2")
+        .getByTestId("quantity-value"),
+    ).toHaveText("2")
 
     await gotoHydrated(page, "/collection?lang=fr")
     await expect(page.getByTestId("stat-unique")).toHaveText("1")
@@ -96,7 +115,7 @@ test.describe("collection", () => {
 
     await page.getByTestId("view-duplicates").click()
     await expect(page.getByTestId("card-tile")).toHaveCount(1)
-    await expect(page.getByTestId("owned-badge")).toHaveText("×1")
+    await expect(page.getByTestId("spare-badge")).toHaveText("×1")
   })
 
   test("removing the last copy removes the card", async ({ page, signIn }) => {

@@ -1,21 +1,35 @@
 import type { CardSummary } from "@opdex/api"
+import type { ReactNode } from "react"
 import { RARITY_SHORT, cardImageSrc } from "@/lib/cards"
 import { isFoil } from "@/lib/tilt"
 import { HoloCard } from "./holo-card"
 
-type CardTileProps = {
+// The tilting frame of a grid tile, in the official 63x88 ratio. Everything
+// Inside moves with the card: its face and the controls laid over it.
+export const CardTile = ({
+  card,
+  children,
+}: {
+  card: CardSummary
+  children: ReactNode
+}) => (
+  <HoloCard
+    foil={isFoil(card)}
+    className="bg-muted aspect-[63/88] shadow-lg shadow-black/30 transition-shadow hover:shadow-2xl"
+  >
+    {children}
+  </HoloCard>
+)
+
+type CardFaceProps = {
   card: CardSummary
   index: number
   transitionName?: string | null
 }
 
-// Number + rarity tags over the image, in the official 63x88 ratio.
-export const CardTile = ({ card, index, transitionName }: CardTileProps) => (
-  <HoloCard
-    foil={isFoil(card)}
-    className="bg-muted aspect-[63/88] shadow-lg shadow-black/30 transition-shadow hover:shadow-2xl"
-    data-testid="card-tile"
-  >
+// Image + number and rarity tags.
+export const CardFace = ({ card, index, transitionName }: CardFaceProps) => (
+  <>
     <img
       src={cardImageSrc(card)}
       alt={card.name}
@@ -32,5 +46,5 @@ export const CardTile = ({ card, index, transitionName }: CardTileProps) => (
         {RARITY_SHORT[card.rarity] ?? card.rarity}
       </span>
     </span>
-  </HoloCard>
+  </>
 )

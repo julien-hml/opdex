@@ -135,14 +135,17 @@
     "views": {
       "sets": "Extensions",
       "cards": "Toutes mes cartes",
-      "duplicates": "Doubles"
+      "duplicates": "Doubles",
+      "wanted": "Recherchées"
     },
     "empty": {
       "cards": "Aucune carte dans cette langue. Appuie sur + sur une carte.",
-      "duplicates": "Aucun double dans cette langue."
+      "duplicates": "Aucun double dans cette langue.",
+      "wanted": "Aucune carte recherchée dans cette langue. Appuie sur le cœur d’une carte."
     },
     "value": "Valeur",
-    "quickRemove": "Retirer un exemplaire de {{name}} ({{language}})"
+    "quickRemove": "Retirer un exemplaire de {{name}} ({{language}})",
+    "wantedLabel": "Recherchées"
   },
   "price": {
     "title": "Cote Cardmarket",
@@ -152,5 +155,9 @@
     "avg7": "Moy. 7 jours",
     "avg30": "Moy. 30 jours",
     "missing": "Pas encore de prix Cardmarket pour cette version."
+  },
+  "wanted": {
+    "add": "Ajouter {{name}} à mes cartes recherchées",
+    "remove": "Retirer {{name}} de mes cartes recherchées"
   }
 }

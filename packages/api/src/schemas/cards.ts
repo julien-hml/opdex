@@ -33,7 +33,7 @@ export const printIdParamSchema = z.object({
 })
 
 export const collectionCardsQuerySchema = languageQuerySchema.extend({
-  view: z.enum(["cards", "duplicates"]).default("cards"),
+  view: z.enum(["cards", "duplicates", "wanted"]).default("cards"),
 })
 
 export const collectionItemParamSchema = printIdParamSchema.extend({
@@ -42,4 +42,8 @@ export const collectionItemParamSchema = printIdParamSchema.extend({
 
 export const quantityBodySchema = z.object({
   quantity: z.number().int().min(0).max(999),
+})
+
+export const wantedBodySchema = z.object({
+  wanted: z.boolean(),
 })

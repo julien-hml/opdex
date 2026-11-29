@@ -13,7 +13,7 @@ export const CollectionStats = ({ lang }: { lang: CardLanguage }) => {
   const { data: summary } = useSuspenseQuery(collectionSummaryQuery(lang))
 
   return (
-    <div className="mb-6 grid grid-cols-2 gap-3 sm:max-w-3xl sm:grid-cols-4">
+    <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:max-w-5xl lg:grid-cols-5">
       <Stat
         label={t("collection.unique")}
         value={summary.unique}
@@ -28,6 +28,11 @@ export const CollectionStats = ({ lang }: { lang: CardLanguage }) => {
         label={t("collection.duplicatesLabel")}
         value={summary.duplicates}
         testId="stat-duplicates"
+      />
+      <Stat
+        label={t("collection.wantedLabel")}
+        value={summary.wanted}
+        testId="stat-wanted"
       />
       <Stat
         label={t("collection.value")}

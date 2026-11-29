@@ -1,4 +1,4 @@
-import { and, eq, gt } from "drizzle-orm"
+import { and, eq, gt, sql } from "drizzle-orm"
 import type { Database } from "../../db"
 import {
   cardPrintLocalizations,
@@ -6,12 +6,13 @@ import {
   cards,
   collectionItems,
   sets,
+  wantedItems,
 } from "../../db/schema"
 import { type CardLanguage, SET_KINDS } from "../cards/constants"
 import { cardSummaryColumns } from "../sets/list-set-cards"
 import { sortForSet } from "../sets/sort-for-set"
 
-export const COLLECTION_VIEWS = ["cards", "duplicates"] as const
+export const COLLECTION_VIEWS = ["cards", "duplicates", "wanted"] as const
 
 export type CollectionView = (typeof COLLECTION_VIEWS)[number]
 
@@ -19,7 +20,7 @@ type ListCollectionCards = {
   userId: string
   language: CardLanguage
   // Cards: every print owned. Duplicates: owned more than once (the trade
-  // List).
+  // List). Wanted: the prints the user is looking for, owned or not.
   view?: CollectionView
 }
 
@@ -60,6 +61,37 @@ const owned = (
       ),
     )
 
+const wanted = (db: Database, { userId, language }: ListCollectionCards) =>
+  db
+    .select({
+      ...columns,
+      quantity: sql<number>`coalesce(${collectionItems.quantity}, 0)`.mapWith(
+        Number,
+      ),
+    })
+    .from(wantedItems)
+    .innerJoin(
+      cardPrintLocalizations,
+      and(
+        eq(cardPrintLocalizations.printId, wantedItems.printId),
+        eq(cardPrintLocalizations.language, wantedItems.language),
+      ),
+    )
+    .innerJoin(cardPrints, eq(cardPrints.id, wantedItems.printId))
+    .innerJoin(cards, eq(cards.id, cardPrints.cardId))
+    .innerJoin(sets, eq(sets.id, cardPrintLocalizations.setId))
+    .leftJoin(
+      collectionItems,
+      and(
+        eq(collectionItems.userId, wantedItems.userId),
+        eq(collectionItems.printId, wantedItems.printId),
+        eq(collectionItems.language, wantedItems.language),
+      ),
+    )
+    .where(
+      and(eq(wantedItems.userId, userId), eq(wantedItems.language, language)),
+    )
+
 type Row = Awaited<ReturnType<typeof owned>>[number]
 
 // Sets in the /sets order (kind, then code), each in collector-number order.
@@ -86,7 +118,9 @@ export const listCollectionCards = async (
   { view = "cards", ...scope }: ListCollectionCards,
 ) =>
   groupBySet(
-    await owned(db, { ...scope, duplicatesOnly: view === "duplicates" }),
+    view === "wanted"
+      ? await wanted(db, scope)
+      : await owned(db, { ...scope, duplicatesOnly: view === "duplicates" }),
   )
 
 export type CollectionCard = Awaited<

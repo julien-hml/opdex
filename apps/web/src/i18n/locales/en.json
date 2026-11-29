@@ -168,5 +168,39 @@
     "wanted": "wanted",
     "tradeList": "My trade list",
     "tradeSummary": "{{wanted}} wanted · {{duplicates}} duplicates to give"
+  },
+  "listImage": {
+    "open": "Generate an image of my list",
+    "title": "Image of my list",
+    "descriptionSet": "Your {{code}} list, ready to share.",
+    "descriptionAll": "Your list across every set, ready to share.",
+    "content": "Content",
+    "toggles": {
+      "wanted": "Wanted",
+      "duplicates": "Duplicates",
+      "collection": "Collection"
+    },
+    "pickSection": "Pick at least one section.",
+    "preview": "Preview of the image",
+    "failed": "The image could not be generated, try again.",
+    "download": "Download the image",
+    "kickerTrade": "Trade list",
+    "kickerWanted": "Wanted list",
+    "kickerCollection": "My collection",
+    "allSets": "All sets",
+    "total_one": "{{count}} card",
+    "total_other": "{{count}} cards",
+    "sections": {
+      "wanted": "I’m looking for",
+      "duplicates": "I trade",
+      "collection": "My collection"
+    },
+    "counts": {
+      "cards_one": "{{count}} card",
+      "cards_other": "{{count}} cards",
+      "duplicates_one": "{{count}} duplicate",
+      "duplicates_other": "{{count}} duplicates"
+    },
+    "empty": "Nothing here yet."
   }
 }

@@ -129,3 +129,31 @@ test.describe("collection lists", () => {
     expect(await page.getByTestId("card-tile").count()).toBeLessThan(total)
   })
 })
+
+test.describe("list image", () => {
+  test("generates an image of my list, dark or light", async ({
+    page,
+    signIn,
+  }) => {
+    await signIn("Nami")
+    await gotoHydrated(page, "/sets/OP-09?lang=en")
+    await addCopies(page, { nth: 0, copies: 2 })
+    await page.getByTestId("list-image-open").click()
+
+    const preview = page.getByTestId("list-image-preview")
+
+    await expect(preview).toHaveAttribute("src", /^data:image\/png/u)
+    const dark = await preview.getAttribute("src")
+
+    await page.getByTestId("list-image-light").click()
+    await expect(preview).not.toHaveAttribute("src", dark ?? "")
+    await expect(page.getByTestId("list-image-download")).toHaveAttribute(
+      "download",
+      /^opdex-nami-op-09-en-light\.png$/u,
+    )
+
+    // Wanted only: the other sections can be turned off.
+    await page.getByTestId("list-image-section-duplicates").click()
+    await expect(preview).toHaveAttribute("src", /^data:image\/png/u)
+  })
+})

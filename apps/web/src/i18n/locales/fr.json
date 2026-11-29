@@ -168,5 +168,39 @@
     "wanted": "recherchées",
     "tradeList": "Ma liste d’échange",
     "tradeSummary": "{{wanted}} cherchées · {{duplicates}} doubles à donner"
+  },
+  "listImage": {
+    "open": "Générer une image de ma liste",
+    "title": "Image de ma liste",
+    "descriptionSet": "Ta liste {{code}}, prête à partager.",
+    "descriptionAll": "Ta liste sur toutes les extensions, prête à partager.",
+    "content": "Contenu",
+    "toggles": {
+      "wanted": "Recherchées",
+      "duplicates": "Doubles",
+      "collection": "Collection"
+    },
+    "pickSection": "Choisis au moins une section.",
+    "preview": "Aperçu de l’image",
+    "failed": "L’image n’a pas pu être générée, réessaie.",
+    "download": "Télécharger l’image",
+    "kickerTrade": "Liste d’échange",
+    "kickerWanted": "Cartes recherchées",
+    "kickerCollection": "Ma collection",
+    "allSets": "Toutes les extensions",
+    "total_one": "{{count}} carte",
+    "total_other": "{{count}} cartes",
+    "sections": {
+      "wanted": "Je cherche",
+      "duplicates": "J’échange",
+      "collection": "Ma collection"
+    },
+    "counts": {
+      "cards_one": "{{count}} carte",
+      "cards_other": "{{count}} cartes",
+      "duplicates_one": "{{count}} double",
+      "duplicates_other": "{{count}} doubles"
+    },
+    "empty": "Rien pour l’instant."
   }
 }

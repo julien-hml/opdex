@@ -80,6 +80,12 @@
     "rarity": "Rareté",
     "clear": "Effacer"
   },
+  "ownership": {
+    "label": "Ma collection",
+    "all": "Toutes",
+    "owned": "Possédées",
+    "missing": "Manquantes"
+  },
   "categories": {
     "Leader": "Leader",
     "Character": "Personnage",

@@ -12,6 +12,7 @@ import { CardFilters } from "@/components/cards/card-filters"
 import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
 import { CardDetailDialog } from "@/components/cards/detail/card-detail-dialog"
 import { FilteredCardGrid } from "@/components/cards/filtered-card-grid"
+import { OwnershipFilter } from "@/components/collection/ownership-filter"
 import { SetCollectionPanel } from "@/components/collection/set-collection-panel"
 import { PageTitle } from "@/components/layout/page-title"
 import {
@@ -19,15 +20,13 @@ import {
   useCardLanguage,
 } from "@/hooks/use-card-language"
 import { useMe } from "@/hooks/use-me"
+import { useOwnershipFilter } from "@/hooks/use-ownership-filter"
 import { usePreferences } from "@/hooks/use-preferences"
 import { ApiError } from "@/lib/api"
-import { type CardListSearch, parseCardListSearch } from "@/lib/card-search"
 import { defaultCardLanguage, pickSetName } from "@/lib/cards"
 import { filterCards } from "@/lib/filter-cards"
 import { setQuery, setsQuery } from "@/lib/queries/sets"
-
-// The /cards search params, minus the set (it is the page).
-type SetSearch = Omit<CardListSearch, "set">
+import { parseSetSearch } from "@/lib/set-search"
 
 const SetPage = () => {
   const { t } = useTranslation()
@@ -41,20 +40,16 @@ const SetPage = () => {
   const { data: set } = useSuspenseQuery(setQuery(code, lang))
   const { data: sets } = useSuspenseQuery(setsQuery)
   const counts = sets.find((s) => s.code === code)?.cardCounts ?? {}
-  const cards = filterCards(set.cards, search)
+  const { cards, counts: ownership } = useOwnershipFilter(
+    filterCards(set.cards, search),
+    lang,
+    search.owned,
+  )
 
   const onFiltersChange = useCallback(
     (patch: Record<string, string | null>) =>
       navigate({
-        search: (prev) => {
-          const { set: _set, ...next } = parseCardListSearch({
-            ...prev,
-            ...patch,
-            card: null,
-          })
-
-          return next
-        },
+        search: (prev) => parseSetSearch({ ...prev, ...patch, card: null }),
         replace: true,
         resetScroll: false,
       }),
@@ -85,11 +80,14 @@ const SetPage = () => {
       ) : null}
       <div className="flex flex-col gap-4">
         {set.cards.length > 0 ? (
-          <CardFilters
-            search={search}
-            onChange={onFiltersChange}
-            setCodes={null}
-          />
+          <>
+            <CardFilters
+              search={search}
+              onChange={onFiltersChange}
+              setCodes={null}
+            />
+            <OwnershipFilter value={search.owned} counts={ownership} />
+          </>
         ) : null}
         <CardLanguageTabs value={lang} counts={counts} />
       </div>
@@ -113,11 +111,7 @@ const SetPage = () => {
 }
 
 export const Route = createFileRoute("/sets/$code")({
-  validateSearch: (search: Record<string, unknown>): SetSearch => {
-    const { set: _set, ...parsed } = parseCardListSearch(search)
-
-    return parsed
-  },
+  validateSearch: parseSetSearch,
   loaderDeps: ({ search }) => ({ lang: search.lang }),
   loader: async ({ context, params, deps }) => {
     const lang =

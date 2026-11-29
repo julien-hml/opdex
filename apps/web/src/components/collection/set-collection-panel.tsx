@@ -1,4 +1,5 @@
 import type { CardSummary } from "@opdex/api"
+import { Link } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 import { useOwnedQuantities } from "@/hooks/use-owned"
 import { useWantedIds } from "@/hooks/use-wanted"
@@ -31,6 +32,57 @@ const Figure = ({
     <span className="text-muted-foreground text-sm font-semibold">{label}</span>
   </span>
 )
+
+// Missing (a link to them), copies, duplicates, wanted.
+const PanelFigures = ({
+  stats,
+}: {
+  stats: ReturnType<typeof setCollectionStats>
+}) => {
+  const { t } = useTranslation()
+
+  return (
+    <div className="flex flex-wrap gap-x-5 gap-y-2">
+      {/* Lists them: the missing filter of the grid below. */}
+      <Link
+        to="."
+        search={
+          ((prev: Record<string, unknown>) => ({
+            ...prev,
+            owned: "missing",
+            card: null,
+          })) as never
+        }
+        replace
+        resetScroll={false}
+        className="hover:underline"
+        data-testid="set-panel-show-missing"
+      >
+        <Figure
+          value={stats.missing}
+          label={t("setPanel.missing")}
+          testId="set-panel-missing"
+          accent
+        />
+      </Link>
+      <Figure
+        value={stats.copies}
+        label={t("setPanel.copies")}
+        testId="set-panel-copies"
+      />
+      <Figure
+        value={stats.duplicates}
+        label={t("setPanel.duplicates")}
+        testId="set-panel-duplicates"
+      />
+      <Figure
+        value={stats.wanted}
+        label={t("setPanel.wanted")}
+        testId="set-panel-wanted"
+      />
+    </div>
+  )
+}
 
 // "My progress" on a set page (signed-in users): owned / total, the bar, the
 // Breakdown, and the trade list with its image.
@@ -92,29 +144,7 @@ export const SetCollectionPanel = ({
             style={{ width: `${stats.percent}%` }}
           />
         </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-2">
-          <Figure
-            value={stats.missing}
-            label={t("setPanel.missing")}
-            testId="set-panel-missing"
-            accent
-          />
-          <Figure
-            value={stats.copies}
-            label={t("setPanel.copies")}
-            testId="set-panel-copies"
-          />
-          <Figure
-            value={stats.duplicates}
-            label={t("setPanel.duplicates")}
-            testId="set-panel-duplicates"
-          />
-          <Figure
-            value={stats.wanted}
-            label={t("setPanel.wanted")}
-            testId="set-panel-wanted"
-          />
-        </div>
+        <PanelFigures stats={stats} />
       </div>
       <TradeListBanner
         lang={lang}

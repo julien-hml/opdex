@@ -80,6 +80,12 @@
     "rarity": "Rarity",
     "clear": "Clear"
   },
+  "ownership": {
+    "label": "My collection",
+    "all": "All",
+    "owned": "Owned",
+    "missing": "Missing"
+  },
   "categories": {
     "Leader": "Leader",
     "Character": "Character",

@@ -107,3 +107,16 @@ test("collection: grouped by set with filters, sets by type", async ({
   await gotoHydrated(page, "/collection?lang=en")
   await capture(page, "collection-sets-by-type")
 })
+
+test("set page: only the missing cards", async ({ page, signIn }) => {
+  await signIn("Zweird")
+  await fillBinder(page)
+  await page.mouse.move(0, 0)
+  await gotoHydrated(page, "/sets/OP-09?lang=en&owned=missing")
+  await expect(page.getByTestId("ownership-missing")).toHaveAttribute(
+    "aria-current",
+    "true",
+  )
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await capture(page, "set-missing-cards")
+})

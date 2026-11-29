@@ -172,9 +172,7 @@
     "missing": "manquantes",
     "copies": "exemplaires",
     "duplicates": "doubles",
-    "wanted": "recherchées",
-    "tradeList": "Ma liste d’échange",
-    "tradeSummary": "{{wanted}} cherchées · {{duplicates}} doubles à donner"
+    "wanted": "recherchées"
   },
   "listImage": {
     "open": "Générer une image de ma liste",

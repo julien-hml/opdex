@@ -172,9 +172,7 @@
     "missing": "missing",
     "copies": "copies",
     "duplicates": "duplicates",
-    "wanted": "wanted",
-    "tradeList": "My trade list",
-    "tradeSummary": "{{wanted}} wanted · {{duplicates}} duplicates to give"
+    "wanted": "wanted"
   },
   "listImage": {
     "open": "Generate an image of my list",

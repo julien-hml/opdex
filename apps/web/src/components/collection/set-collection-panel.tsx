@@ -3,12 +3,12 @@ import { useTranslation } from "react-i18next"
 import type { CardLanguage } from "@/lib/cards"
 import { setCollectionStats } from "@/lib/set-collection-stats"
 import { cn } from "@/lib/utils"
+import { ListImageButton } from "./list-image/list-image-button"
 import { SetPanelStats } from "./set-panel-stats"
-import { TradeListBanner } from "./trade-list-banner"
 
 // "My progress" on a set page (signed-in users): owned / total, the bar, the
-// Breakdown, and the trade list with its image. In one language, or over
-// Every language (`lang` null: copies summed, no image).
+// Breakdown, and (in one language) the button sharing the list as an image.
+// Over every language (`lang` null) copies are summed and there is no image.
 export const SetCollectionPanel = ({
   cards,
   owned,
@@ -51,6 +51,15 @@ export const SetCollectionPanel = ({
           >
             {stats.percent} %
           </span>
+          {lang ? (
+            <div className="ml-auto self-center">
+              <ListImageButton
+                lang={lang}
+                setCode={setCode}
+                variant="default"
+              />
+            </div>
+          ) : null}
         </div>
         <div
           className="bg-muted h-2.5 overflow-hidden rounded-full"
@@ -72,12 +81,6 @@ export const SetCollectionPanel = ({
         </div>
         <SetPanelStats stats={stats} value={value} />
       </div>
-      <TradeListBanner
-        lang={lang}
-        setCode={setCode}
-        wanted={stats.wanted}
-        duplicates={stats.duplicates}
-      />
     </section>
   )
 }

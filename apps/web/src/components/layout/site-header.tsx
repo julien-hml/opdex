@@ -9,6 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { useMe } from "@/hooks/use-me"
 import { LanguageSwitcher } from "./language-switcher"
 import { ThemeToggle } from "./theme-toggle"
 import { UserMenu } from "./user-menu"
@@ -18,6 +19,7 @@ const NAV_LINKS = [
   { to: "/cards", key: "nav.cards", exact: false },
   { to: "/sets", key: "nav.sets", exact: false },
   { to: "/collection", key: "nav.collection", exact: false },
+  { to: "/scan", key: "nav.scan", exact: false, signedIn: true },
 ] as const
 
 const Logo = ({ onClick }: { onClick?: () => void }) => (
@@ -38,10 +40,13 @@ const NavLinks = ({
   onNavigate?: () => void
 }) => {
   const { t } = useTranslation()
+  const me = useMe()
+  // The scanner adds to a collection: signed-in users only.
+  const links = NAV_LINKS.filter((link) => !("signedIn" in link) || me !== null)
 
   return (
     <nav className={className}>
-      {NAV_LINKS.map(({ to, key, exact }) => (
+      {links.map(({ to, key, exact }) => (
         <Link
           key={to}
           to={to}

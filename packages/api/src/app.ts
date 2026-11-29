@@ -5,12 +5,14 @@ import { parseEnv } from "./env"
 import { fail, send } from "./lib/http/context"
 import { factory } from "./lib/http/factory"
 import { logger } from "./lib/logger/logger"
+import { type ClaudeClient, createClaude } from "./lib/scan/claude"
 import { adminRoutes } from "./routes/admin"
 import { cardsRoutes } from "./routes/cards"
 import { collectionRoutes } from "./routes/collection"
 import { healthRoutes } from "./routes/health"
 import { imagesRoutes } from "./routes/images"
 import { meRoutes } from "./routes/me"
+import { scanRoutes } from "./routes/scan"
 import { setsRoutes } from "./routes/sets"
 import type { AppEnv } from "./types/http"
 
@@ -18,6 +20,8 @@ type CreateAppOptions = {
   // Inject a long-lived database (tests, Node scripts). Without it a client is
   // Created per request from the bindings and closed once the response is sent.
   database?: Database
+  // A fake Claude client for the scanner (tests).
+  claude?: ClaudeClient | null
 }
 
 const closeAfterResponse = async (
@@ -32,9 +36,10 @@ const closeAfterResponse = async (
   }
 }
 
-const contextMiddleware = ({ database }: CreateAppOptions) =>
+const contextMiddleware = (options: CreateAppOptions) =>
   createMiddleware<AppEnv>(async (ctx, next) => {
     const env = parseEnv(ctx.env)
+    const { database } = options
     const perRequest = database ? null : createDatabase(env.DATABASE_URL)
 
     const db = database ?? perRequest!.db
@@ -42,6 +47,12 @@ const contextMiddleware = ({ database }: CreateAppOptions) =>
     ctx.set("env", env)
     ctx.set("db", db)
     ctx.set("auth", createAuth({ db, env }))
+    ctx.set(
+      "claude",
+      "claude" in options
+        ? (options.claude ?? null)
+        : createClaude(env.ANTHROPIC_API_KEY),
+    )
     ctx.set("send", send(ctx))
     ctx.set("fail", fail(ctx))
 
@@ -69,6 +80,7 @@ export const createApp = (options: CreateAppOptions = {}) => {
     .route("/collection", collectionRoutes)
     .route("/images", imagesRoutes)
     .route("/admin", adminRoutes)
+    .route("/scan", scanRoutes)
 
   app.onError((err, ctx) => {
     logger.error(

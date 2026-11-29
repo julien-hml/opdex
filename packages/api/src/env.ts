@@ -22,6 +22,8 @@ const envSchema = z.object({
   OAUTH_PROXY_URL: z.url().optional(),
   // Shared by production and previews to encrypt the proxied OAuth data.
   OAUTH_PROXY_SECRET: z.string().min(32).optional(),
+  // Card scanner (Claude vision); without it the scanner is unavailable.
+  ANTHROPIC_API_KEY: z.string().default(""),
 })
 
 export type Env = z.infer<typeof envSchema>

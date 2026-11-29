@@ -1,6 +1,7 @@
 import type { Auth } from "../auth"
 import type { Env } from "../env"
 import type { Context } from "../lib/http/context"
+import type { ClaudeClient } from "../lib/scan/claude"
 
 // The subset of an R2 bucket binding the image route uses.
 export type CardImageStore = {
@@ -23,9 +24,11 @@ export type ApiBindings = {
   DISCORD_CLIENT_SECRET?: string
   OAUTH_PROXY_URL?: string
   OAUTH_PROXY_SECRET?: string
+  ANTHROPIC_API_KEY?: string
 }
 
 export type AppEnv = {
   Bindings: ApiBindings
-  Variables: Context & { env: Env; auth: Auth }
+  // Claude client of the scanner, null without an API key.
+  Variables: Context & { env: Env; auth: Auth; claude: ClaudeClient | null }
 }

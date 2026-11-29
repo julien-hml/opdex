@@ -33,7 +33,7 @@ export const printIdParamSchema = z.object({
 })
 
 export const collectionCardsQuerySchema = languageQuerySchema.extend({
-  duplicates: z.stringbool().default(false),
+  view: z.enum(["cards", "duplicates"]).default("cards"),
 })
 
 export const collectionItemParamSchema = printIdParamSchema.extend({

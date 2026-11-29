@@ -1,4 +1,10 @@
-import { Link, createFileRoute, redirect } from "@tanstack/react-router"
+import {
+  Link,
+  createFileRoute,
+  redirect,
+  useNavigate,
+} from "@tanstack/react-router"
+import { useCallback } from "react"
 import { useTranslation } from "react-i18next"
 import { CardLanguageTabs } from "@/components/cards/card-language-tabs"
 import { CollectionCards } from "@/components/collection/collection-cards"
@@ -9,11 +15,8 @@ import {
   preferredCardLanguage,
   useCardLanguage,
 } from "@/hooks/use-card-language"
-import {
-  type CardLanguage,
-  defaultCardLanguage,
-  isCardLanguage,
-} from "@/lib/cards"
+import { type CardListSearch, parseCardListSearch } from "@/lib/card-search"
+import { defaultCardLanguage } from "@/lib/cards"
 import { collectionSummaryQuery } from "@/lib/queries/collection"
 import { meQuery } from "@/lib/queries/me"
 import { setsQuery } from "@/lib/queries/sets"
@@ -23,14 +26,27 @@ const VIEWS = ["sets", "cards", "duplicates"] as const
 
 type View = (typeof VIEWS)[number]
 
-type CollectionSearch = { lang?: CardLanguage; view?: View; card?: string }
+type CollectionSearch = CardListSearch & { view?: View }
 
 const CollectionPage = () => {
   const { t } = useTranslation()
   const { defaultLanguage } = useCardLanguage()
-  const search = Route.useSearch()
+  const navigate = useNavigate({ from: "/collection/" })
+  const { card, view = "sets", ...search } = Route.useSearch()
   const lang = search.lang ?? defaultLanguage
-  const view = search.view ?? "sets"
+
+  const onFiltersChange = useCallback(
+    (patch: Record<string, string | null>) =>
+      navigate({
+        search: (prev) => ({
+          ...parseCardListSearch({ ...prev, ...patch, card: null }),
+          ...(prev.view ? { view: prev.view } : {}),
+        }),
+        replace: true,
+        resetScroll: false,
+      }),
+    [navigate],
+  )
 
   return (
     <main className="container mx-auto px-4 pb-16">
@@ -39,12 +55,13 @@ const CollectionPage = () => {
       </PageTitle>
       <CollectionStats lang={lang} />
       <CardLanguageTabs value={lang} />
-      <nav className="flex gap-2 py-4">
+      <nav className="flex flex-wrap gap-2 py-4">
         {VIEWS.map((option) => (
           <Link
             key={option}
             to="."
-            search={(prev) => ({ ...prev, view: option })}
+            // Filters belong to the card views: switching view keeps them.
+            search={({ card: _card, ...prev }) => ({ ...prev, view: option })}
             data-testid={`view-${option}`}
             className={cn(
               "rounded-full px-4 py-1.5 text-sm font-bold transition",
@@ -60,7 +77,13 @@ const CollectionPage = () => {
       {view === "sets" ? (
         <CollectionSets lang={lang} />
       ) : (
-        <CollectionCards lang={lang} view={view} card={search.card} />
+        <CollectionCards
+          lang={lang}
+          view={view}
+          filters={search}
+          onFiltersChange={onFiltersChange}
+          card={card}
+        />
       )}
     </main>
   )
@@ -68,11 +91,10 @@ const CollectionPage = () => {
 
 export const Route = createFileRoute("/collection/")({
   validateSearch: (search: Record<string, unknown>): CollectionSearch => ({
-    ...(isCardLanguage(search.lang) ? { lang: search.lang } : {}),
+    ...parseCardListSearch(search),
     ...(VIEWS.includes(search.view as View)
       ? { view: search.view as View }
       : {}),
-    ...(typeof search.card === "string" ? { card: search.card } : {}),
   }),
   beforeLoad: async ({ context }) => {
     if (!(await context.queryClient.ensureQueryData(meQuery))) {

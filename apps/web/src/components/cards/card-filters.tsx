@@ -12,14 +12,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import type { CardListSearch } from "@/lib/card-search"
+import { type CardFilterValues, hasActiveFilters } from "@/lib/filter-cards"
 import { setsQuery } from "@/lib/queries/sets"
 
 type FilterKey = "set" | "color" | "category" | "rarity"
 
 type CardFiltersProps = {
-  search: CardListSearch
+  search: CardFilterValues
   onChange: (patch: Partial<Record<FilterKey | "q", string | null>>) => void
+  // Sets offered by the set select: every set by default, the given codes
+  // (e.g. the sets of a collection), or no select at all with `null` (a set
+  // Page).
+  setCodes?: string[] | null
 }
 
 const ALL = "__all__"
@@ -62,7 +66,11 @@ const FilterSelect = ({
   )
 }
 
-export const CardFilters = ({ search, onChange }: CardFiltersProps) => {
+export const CardFilters = ({
+  search,
+  onChange,
+  setCodes,
+}: CardFiltersProps) => {
   const { t } = useTranslation()
   const { data: sets } = useSuspenseQuery(setsQuery)
   const [query, setQuery] = useState(search.q ?? "")
@@ -85,9 +93,7 @@ export const CardFilters = ({ search, onChange }: CardFiltersProps) => {
     return () => clearTimeout(timeout)
   }, [query, search.q, onChange])
 
-  const active = Boolean(
-    search.q ?? search.set ?? search.color ?? search.category ?? search.rarity,
-  )
+  const active = hasActiveFilters(search)
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -101,13 +107,18 @@ export const CardFilters = ({ search, onChange }: CardFiltersProps) => {
           data-testid="card-search"
         />
       </div>
-      <FilterSelect
-        testId="filter-set"
-        label={t("filters.set")}
-        value={search.set}
-        options={sets.map((set) => ({ value: set.code, label: set.code }))}
-        onValueChange={(set) => onChange({ set })}
-      />
+      {setCodes === null ? null : (
+        <FilterSelect
+          testId="filter-set"
+          label={t("filters.set")}
+          value={search.set}
+          options={(setCodes ?? sets.map((set) => set.code)).map((code) => ({
+            value: code,
+            label: code,
+          }))}
+          onValueChange={(set) => onChange({ set })}
+        />
+      )}
       <FilterSelect
         testId="filter-color"
         label={t("filters.color")}

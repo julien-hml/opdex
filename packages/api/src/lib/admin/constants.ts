@@ -24,5 +24,11 @@ export type CatalogRefreshResult = {
     prints: number
     localizations: number
   } | null
-  prices: { prints: number; priced: number; pricedAt: string } | null
+  prices: {
+    // Price history rows written (changed trends).
+    history: number
+    prints: number
+    priced: number
+    pricedAt: string
+  } | null
 }

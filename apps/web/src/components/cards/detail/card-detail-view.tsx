@@ -16,6 +16,7 @@ import { CardPrice } from "./card-price"
 import { CardPrints } from "./card-prints"
 import { CardStats } from "./card-stats"
 import { CardText } from "./card-text"
+import { PriceHistoryChart } from "./price-history-chart"
 
 type LanguageSwitchProps = {
   card: CardDetail
@@ -86,6 +87,7 @@ export const CardDetailView = ({
           <CardPrice card={card} />
           <CollectionControls card={card} />
         </div>
+        <PriceHistoryChart printId={card.printId} language={card.language} />
         <CardText localization={text} />
         <CardPrints card={card} />
       </div>

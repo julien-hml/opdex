@@ -54,3 +54,18 @@ export const cardQuery = (printId: string, lang: CardLanguage) =>
       ),
     staleTime: 60 * 60_000,
   })
+
+// A print's Cardmarket trend over the last year, in the language's market
+// (price chart). Loaded after the card: it does not hold up the detail.
+export const priceHistoryQuery = (printId: string, lang: CardLanguage) =>
+  queryOptions({
+    queryKey: ["card", printId, lang, "prices"],
+    queryFn: () =>
+      unwrap(
+        api.api.cards[":printId"].prices.$get({
+          param: { printId },
+          query: { lang },
+        }),
+      ),
+    staleTime: 60 * 60_000,
+  })

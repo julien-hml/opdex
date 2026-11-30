@@ -13,6 +13,7 @@ vi.mock("../../src/lib/prices/sync-prices", async (importOriginal) => ({
 const db = {} as Database
 const cards = { sets: 1, cards: 2, prints: 3, localizations: 4 }
 const prices = {
+  history: 1,
   prints: 3,
   priced: 2,
   pricedAt: "2026-11-30T00:00:00.000Z",

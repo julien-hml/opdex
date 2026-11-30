@@ -1,5 +1,6 @@
 import { relations } from "drizzle-orm"
 import {
+  date,
   integer,
   pgTable,
   primaryKey,
@@ -36,6 +37,27 @@ export const cardPrices = pgTable(
       .notNull(),
   },
   (table) => [primaryKey({ columns: [table.printId, table.market] })],
+)
+
+// The trend history of a print per market, for the price chart: one row per
+// Cardmarket price guide day whose trend changed (an unchanged day adds no
+// Row; the chart carries the last price forward).
+export const cardPriceHistory = pgTable(
+  "card_price_history",
+  {
+    printId: uuid()
+      .notNull()
+      .references(() => cardPrints.id, { onDelete: "cascade" }),
+    market: text().$type<PriceMarket>().notNull(),
+    // The day of the Cardmarket price guide ("2026-11-29").
+    pricedOn: date({ mode: "string" }).notNull(),
+    // Euro cents.
+    trend: integer().notNull(),
+    low: integer(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.printId, table.market, table.pricedOn] }),
+  ],
 )
 
 export const cardPricesRelations = relations(cardPrices, ({ one }) => ({

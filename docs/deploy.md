@@ -110,7 +110,7 @@ the entry right away.
 own environment, refreshed on each push and deleted when the PR is closed:
 
 ```text
-Neon branch  preview/pr-<n>   <- branched from the `preview` branch, then db:migrate + db:seed
+Neon branch  preview/pr-<n>   <- branched from the `preview` branch, then db:migrate + cards:import + prices:sync
 Worker       opdex-pr-<n>     <- CLOUDFLARE_ENV=preview build (no Hyperdrive, no cron), DATABASE_URL secret
 PR comment   preview URL      <- sticky, updated on every deploy
 ```

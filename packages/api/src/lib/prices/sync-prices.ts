@@ -83,8 +83,14 @@ const printsByMarket = async (db: Database): Promise<PrintRef[]> => {
 }
 
 // Matches every print to its Cardmarket product in each market (English,
-// Japanese) and upserts the prices.
-export const syncPrices = async (db: Database, source: CatalogSource) => {
+// Japanese) and upserts the prices. With `printIds`, only those prints' prices
+// Are written (an admin refreshing one card): the matching still sees every
+// Print, since a set's Cardmarket expansion is chosen from all its cards.
+export const syncPrices = async (
+  db: Database,
+  source: CatalogSource,
+  { printIds }: { printIds?: string[] } = {},
+) => {
   const catalog = await source()
   const prints = await printsByMarket(db)
   const guides = new Map(catalog.priceGuides.map((g) => [g.idProduct, g]))
@@ -95,8 +101,13 @@ export const syncPrices = async (db: Database, source: CatalogSource) => {
     marketOfExpansion: (idExpansion) =>
       japanese.has(idExpansion) ? "jp" : "en",
   })
+  const wanted = printIds && new Set(printIds)
   const rows = matches.flatMap(({ printId, market, idProduct }) => {
     const guide = guides.get(idProduct)
+
+    if (wanted && !wanted.has(printId)) {
+      return []
+    }
 
     return guide
       ? [
@@ -132,7 +143,7 @@ export const syncPrices = async (db: Database, source: CatalogSource) => {
   }
 
   return {
-    prints: new Set(prints.map((print) => print.printId)).size,
+    prints: wanted?.size ?? new Set(prints.map((print) => print.printId)).size,
     priced: rows.length,
     pricedAt,
   }

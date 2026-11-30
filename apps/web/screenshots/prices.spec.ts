@@ -38,3 +38,12 @@ test("reprint priced from the set reprinting it", async ({ page }) => {
   await expect(page.getByTestId("price-trend")).toContainText("€")
   await capture(page, "prices-reprint")
 })
+
+test("admin refresh of one card price", async ({ page, signIn }) => {
+  await signIn("Robin", { role: "admin" })
+  await gotoHydrated(page, "/cards?q=OP01-001&lang=en")
+  await page.getByTestId("card-tile").first().click()
+  await expect(page.getByTestId("price-trend")).toContainText("€")
+  await page.getByTestId("refresh-price").hover()
+  await capture(page, "prices-admin-refresh")
+})

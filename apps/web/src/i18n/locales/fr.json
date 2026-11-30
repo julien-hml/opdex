@@ -172,7 +172,10 @@
     "low": "À partir de",
     "avg7": "Moy. 7 jours",
     "avg30": "Moy. 30 jours",
-    "missing": "Pas encore de prix Cardmarket pour cette version."
+    "missing": "Pas encore de prix Cardmarket pour cette version.",
+    "refresh": "Actualiser le prix",
+    "refreshing": "Actualisation du prix…",
+    "refreshFailed": "Échec de l’actualisation du prix, réessaie"
   },
   "wanted": {
     "add": "Ajouter {{name}} à mes cartes recherchées",

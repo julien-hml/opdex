@@ -1,9 +1,11 @@
 import type { CardDetail } from "@opdex/api"
 import { ExternalLinkIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { useMe } from "@/hooks/use-me"
 import { usePreferences } from "@/hooks/use-preferences"
 import { cardmarketUrl } from "@/lib/cardmarket-url"
 import { formatEuros } from "@/lib/money"
+import { RefreshPriceButton } from "./refresh-price-button"
 
 const Average = ({ label, value }: { label: string; value: string }) => (
   <div>
@@ -19,6 +21,7 @@ const Average = ({ label, value }: { label: string; value: string }) => (
 export const CardPrice = ({ card }: { card: CardDetail }) => {
   const { t } = useTranslation()
   const { locale } = usePreferences()
+  const me = useMe()
   const { price } = card
   const euros = (cents: number | null) => formatEuros(cents, locale)
 
@@ -31,20 +34,23 @@ export const CardPrice = ({ card }: { card: CardDetail }) => {
         <h3 className="text-[10px] font-black tracking-[0.18em] text-white/60 uppercase">
           {t("price.title")}
         </h3>
-        <a
-          href={cardmarketUrl({
-            code: card.code,
-            language: card.language,
-            productId: price?.cardmarketProductId ?? null,
-            locale,
-          })}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-1 text-xs font-bold text-white/70 hover:text-white"
-        >
-          Cardmarket
-          <ExternalLinkIcon className="size-3" />
-        </a>
+        <div className="flex items-center gap-1">
+          {me?.isAdmin ? <RefreshPriceButton printId={card.printId} /> : null}
+          <a
+            href={cardmarketUrl({
+              code: card.code,
+              language: card.language,
+              productId: price?.cardmarketProductId ?? null,
+              locale,
+            })}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1 text-xs font-bold text-white/70 hover:text-white"
+          >
+            Cardmarket
+            <ExternalLinkIcon className="size-3" />
+          </a>
+        </div>
       </div>
       {price ? (
         <>

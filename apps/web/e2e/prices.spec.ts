@@ -16,7 +16,7 @@ test.describe("prices", () => {
       price.getByRole("link", { name: "Cardmarket" }),
     ).toHaveAttribute(
       "href",
-      /cardmarket\.com\/en\/OnePiece\/Products\?idProduct=\d+&language=1$/u,
+      "https://www.cardmarket.com/en/OnePiece/Products/Singles/Romance-Dawn/Roronoa-Zoro-OP01-001-V1?language=1",
     )
   })
 

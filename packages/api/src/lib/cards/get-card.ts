@@ -87,6 +87,7 @@ export const getCard = async (
     language,
     price: row.price && {
       cardmarketProductId: row.price.cardmarketProductId,
+      cardmarketPath: row.price.cardmarketPath,
       low: row.price.low,
       trend: row.price.trend,
       avg1: row.price.avg1,

@@ -38,6 +38,7 @@ describe("syncPrices", () => {
 
     expect(card?.price).toMatchObject({
       cardmarketProductId: 690369,
+      cardmarketPath: "Products/Singles/Romance-Dawn/Roronoa-Zoro-OP01-001-V2",
       trend: 56321,
     })
   })
@@ -49,8 +50,11 @@ describe("syncPrices", () => {
       (await getCard(db, { printId, language }))?.price
 
     // Expansion 5887 sells "(Non-English)" boosters, 5755 the English ones.
+    // Japanese "(Non-English)" expansion: its address from the fixed list.
     expect(await priceIn("jp")).toMatchObject({
       cardmarketProductId: 786302,
+      cardmarketPath:
+        "Products/Singles/Emperors-in-the-New-World-Non-English/Shanks-OP09-001-V2",
       trend: 1501,
     })
     expect(await priceIn("en")).toMatchObject({

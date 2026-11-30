@@ -21,6 +21,8 @@ export const cardPrices = pgTable(
       .references(() => cardPrints.id, { onDelete: "cascade" }),
     market: text().$type<PriceMarket>().notNull(),
     cardmarketProductId: integer().notNull(),
+    // The product's page after "/{locale}/OnePiece/" (see cardmarketPaths).
+    cardmarketPath: text(),
     low: integer(),
     trend: integer(),
     avg1: integer(),

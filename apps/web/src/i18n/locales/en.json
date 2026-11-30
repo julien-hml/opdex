@@ -177,7 +177,7 @@
     "avg7": "7-day avg.",
     "avg30": "30-day avg.",
     "missing": "No Cardmarket price for this print yet.",
-    "history": "Trend over the year",
+    "history": "Latest prices",
     "historyStarts": "Price history from {{date}}",
     "refresh": "Refresh price",
     "refreshing": "Refreshing price…",

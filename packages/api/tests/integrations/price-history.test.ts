@@ -82,24 +82,41 @@ describe("price history", () => {
     ).toEqual([70_000])
   })
 
-  it("reads the year in the language's market, up to the latest guide day", async () => {
+  it("reads the latest prices in the language's market, up to the latest guide day", async () => {
     const printId = await printIdOf("OP01-001_p1")
 
     await syncPrices(db, catalogOn("2026-11-20"))
     await syncPrices(db, catalogOn("2026-11-22", 600))
-    // Unchanged since: no row, but the chart still ends on this day.
+    // Unchanged since: no row, but the series still ends on this day.
     await syncPrices(db, catalogOn("2026-11-25", 600))
 
-    expect(
-      await getPriceHistory(db, {
-        printId,
-        language: "fr",
-        today: new Date("2026-11-30T12:00:00Z"),
-      }),
-    ).toEqual([
+    expect(await getPriceHistory(db, { printId, language: "fr" })).toEqual([
       expect.objectContaining({ date: "2026-11-20", trend: 56_321 }),
       expect.objectContaining({ date: "2026-11-22", trend: 60_000 }),
       expect.objectContaining({ date: "2026-11-25", trend: 60_000 }),
     ])
+  })
+
+  it("keeps the 10 latest prices, however far apart", async () => {
+    const printId = await printIdOf("OP01-001_p1")
+    // 12 changes: two in January, then ten in November.
+    const days = [
+      "2026-01-05",
+      "2026-01-20",
+      ...Array.from(
+        { length: 10 },
+        (_, index) => `2026-11-${String(index + 10).padStart(2, "0")}`,
+      ),
+    ]
+
+    for (const [index, day] of days.entries()) {
+      // eslint-disable-next-line no-await-in-loop
+      await syncPrices(db, catalogOn(day, 500 + index))
+    }
+
+    const points = await getPriceHistory(db, { printId, language: "en" })
+
+    expect(points.map((point) => point.date)).toEqual(days.slice(-10))
+    expect(points.at(-1)?.trend).toBe(51_100)
   })
 })

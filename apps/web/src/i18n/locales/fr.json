@@ -177,7 +177,7 @@
     "avg7": "Moy. 7 jours",
     "avg30": "Moy. 30 jours",
     "missing": "Pas encore de prix Cardmarket pour cette version.",
-    "history": "Tendance sur l’année",
+    "history": "Derniers prix",
     "historyStarts": "Historique des prix depuis le {{date}}",
     "refresh": "Actualiser le prix",
     "refreshing": "Actualisation du prix…",

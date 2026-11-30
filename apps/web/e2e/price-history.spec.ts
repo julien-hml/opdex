@@ -13,7 +13,7 @@ test.describe("price history", () => {
     )
   })
 
-  test("the card detail charts the trend over the year", async ({ page }) => {
+  test("the card detail charts the latest prices", async ({ page }) => {
     const points = yearOfPrices()
 
     await page.route("**/api/cards/*/prices?*", (route) =>
@@ -24,7 +24,7 @@ test.describe("price history", () => {
 
     const chart = page.getByTestId("price-history")
 
-    await expect(chart).toContainText("Trend over the year")
+    await expect(chart).toContainText("Latest prices")
     await expect(chart.locator(".recharts-line-curve")).toBeVisible()
     // The points are also a table for screen readers.
     await expect(chart.locator("table tr")).toHaveCount(points.length)

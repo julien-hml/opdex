@@ -39,9 +39,10 @@ const Y_DOMAIN: [(min: number) => number, (max: number) => number] = [
 // "2026-11-20" read as that calendar day wherever the browser is.
 const dayOf = (date: string) => new Date(`${date}T12:00:00Z`)
 
-// The trend of the print over the last year: a step line (the price holds
-// Until it changes), crosshair tooltip, and the same points as a table for
-// Screen readers. Nothing until two days are known.
+// The print's latest trend prices (up to 10, as Cardmarket's chart: ten days
+// In a row or a few months apart), one evenly spaced point each, joined by a
+// Curve; crosshair tooltip, and the same points as a table for screen
+// Readers. One day only: where the history starts.
 export const PriceHistoryChart = ({
   printId,
   language,
@@ -124,7 +125,11 @@ const PriceLine = ({
         dataKey="date"
         tickLine={false}
         axisLine={false}
-        minTickGap={32}
+        // A label under every point, whatever the days between them; only
+        // The ones that do not fit are left out (phones).
+        interval="preserveStartEnd"
+        minTickGap={4}
+        padding={{ left: 16, right: 24 }}
         tickFormatter={shortDay}
       />
       <YAxis
@@ -153,11 +158,12 @@ const PriceLine = ({
       />
       <Line
         dataKey="trend"
-        type="stepAfter"
+        // A curve that never overshoots between two prices.
+        type="monotone"
         stroke="var(--color-trend)"
         strokeWidth={2}
-        dot={false}
-        activeDot={{ r: 4 }}
+        dot={{ r: 3, fill: "var(--color-trend)", strokeWidth: 0 }}
+        activeDot={{ r: 5, strokeWidth: 0 }}
         isAnimationActive={false}
       />
     </LineChart>

@@ -22,7 +22,7 @@ describe("GET /api/cards", () => {
 
   it("passes the parsed filters and returns pagination in meta", async () => {
     const response = await app.request(
-      "/api/cards?lang=fr&q=luffy&set=OP-09&color=Red&page=2&pageSize=30",
+      "/api/cards?lang=fr&q=luffy&set=OP-09&color=Red&price=5-20&page=2&pageSize=30",
       {},
       testEnv,
     )
@@ -36,20 +36,24 @@ describe("GET /api/cards", () => {
       q: "luffy",
       set: "OP-09",
       color: "Red",
+      price: "5-20",
       page: 2,
       pageSize: 30,
     })
   })
 
-  it.each(["color=Pink", "rarity=Mythic", "pageSize=1000", "page=0"])(
-    "rejects invalid filters (%s)",
-    async (query) => {
-      const response = await app.request(`/api/cards?${query}`, {}, testEnv)
+  it.each([
+    "color=Pink",
+    "rarity=Mythic",
+    "price=1000-plus",
+    "pageSize=1000",
+    "page=0",
+  ])("rejects invalid filters (%s)", async (query) => {
+    const response = await app.request(`/api/cards?${query}`, {}, testEnv)
 
-      expect(response.status).toBe(400)
-      expect(searchCards).not.toHaveBeenCalled()
-    },
-  )
+    expect(response.status).toBe(400)
+    expect(searchCards).not.toHaveBeenCalled()
+  })
 })
 
 describe("GET /api/cards/:printId", () => {

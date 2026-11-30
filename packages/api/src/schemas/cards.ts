@@ -3,6 +3,7 @@ import {
   CARD_LANGUAGES,
   CATEGORIES,
   COLORS,
+  PRICE_RANGE_KEYS,
   RARITIES,
 } from "../lib/cards/constants"
 
@@ -24,6 +25,7 @@ export const cardSearchQuerySchema = languageQuerySchema.extend({
   color: z.enum(COLORS).optional(),
   category: z.enum(CATEGORIES).optional(),
   rarity: z.enum(RARITIES).optional(),
+  price: z.enum(PRICE_RANGE_KEYS).optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(60),
 })

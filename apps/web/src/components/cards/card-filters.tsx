@@ -1,21 +1,20 @@
-import { CATEGORIES, COLORS, RARITIES } from "@opdex/api/constants"
+import {
+  CATEGORIES,
+  COLORS,
+  PRICE_RANGE_KEYS,
+  RARITIES,
+} from "@opdex/api/constants"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { SearchIcon, XIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { type CardFilterValues, hasActiveFilters } from "@/lib/filter-cards"
 import { setsQuery } from "@/lib/queries/sets"
+import { FilterSelect } from "./filter-select"
 
-type FilterKey = "set" | "color" | "category" | "rarity"
+type FilterKey = "set" | "color" | "category" | "rarity" | "price"
 
 type CardFiltersProps = {
   search: CardFilterValues
@@ -26,45 +25,7 @@ type CardFiltersProps = {
   setCodes?: string[] | null
 }
 
-const ALL = "__all__"
 const SEARCH_DEBOUNCE_MS = 250
-
-const FilterSelect = ({
-  label,
-  value,
-  options,
-  onValueChange,
-  testId,
-}: {
-  label: string
-  value: string | undefined
-  options: { value: string; label: string }[]
-  onValueChange: (value: string | null) => void
-  testId: string
-}) => {
-  const { t } = useTranslation()
-
-  return (
-    <Select
-      value={value ?? ALL}
-      onValueChange={(next) => onValueChange(next === ALL ? null : next!)}
-      items={[{ value: ALL, label: t("filters.all") }, ...options]}
-    >
-      <SelectTrigger className="min-w-36" data-testid={testId}>
-        <span className="text-muted-foreground">{label}:</span>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value={ALL}>{t("filters.all")}</SelectItem>
-        {options.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  )
-}
 
 export const CardFilters = ({
   search,
@@ -140,6 +101,13 @@ export const CardFilters = ({
         options={translated("rarities", RARITIES)}
         onValueChange={(rarity) => onChange({ rarity })}
       />
+      <FilterSelect
+        testId="filter-price"
+        label={t("filters.price")}
+        value={search.price}
+        options={translated("priceRanges", PRICE_RANGE_KEYS)}
+        onValueChange={(price) => onChange({ price })}
+      />
       {active ? (
         <Button
           variant="ghost"
@@ -151,6 +119,7 @@ export const CardFilters = ({
               color: null,
               category: null,
               rarity: null,
+              price: null,
             })
           }}
         >

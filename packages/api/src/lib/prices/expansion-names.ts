@@ -56,7 +56,8 @@ const expansionName = (products: string[]) => {
 // (Asia Region Legal)". Only the names that are sure to match the expansion's
 // Page address; left out:
 // - Japanese "(Non-English)" expansions: their addresses keep older names
-//   ("Bonds-of-Master-and-Disciple-Non-English", "Romance-Dawn-Japanese").
+//   ("Bonds-of-Master-and-Disciple-Non-English", "Romance-Dawn-Japanese"), see
+//   JAPANESE_EXPANSION_SLUGS.
 // - Expansions whose sealed products do not mostly share one set name (promos)
 //   Or reuse an older expansion's name ("Romance Dawn (Pre-Errata)" boxes).
 export const expansionNames = (sealed: SealedProduct[]) => {

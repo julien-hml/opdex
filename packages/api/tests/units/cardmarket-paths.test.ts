@@ -80,11 +80,15 @@ describe("cardmarketPaths", () => {
         { idProduct: 2, name: "Yamato (OP01-121)", idExpansion: 5229 },
         { idProduct: 1, name: "Yamato (OP01-121)", idExpansion: 5229 },
         { idProduct: 3, name: "Nami (OP01-016)", idExpansion: 5229 },
+        // Japanese: from the list of Japanese expansions.
         { idProduct: 4, name: "Yamato (OP01-121)", idExpansion: 5484 },
+        // Promos: no known address.
+        { idProduct: 5, name: "Yamato (OP01-121)", idExpansion: 5262 },
       ],
       [
         ...sealed(5229, "Romance Dawn Booster"),
         ...sealed(5484, "Romance Dawn Booster (Non-English)"),
+        ...sealed(5262, "DON!! Card Pack Vol.1", "Judge Pack Vol.1"),
       ],
     )
 
@@ -92,7 +96,7 @@ describe("cardmarketPaths", () => {
       1: "Products/Singles/Romance-Dawn/Yamato-OP01-121-V1",
       2: "Products/Singles/Romance-Dawn/Yamato-OP01-121-V2",
       3: "Products/Singles/Romance-Dawn/Nami-OP01-016",
-      4: "Cards/Yamato-OP01-121/Versions",
+      4: "Products/Singles/Romance-Dawn-Japanese/Yamato-OP01-121",
     })
   })
 })

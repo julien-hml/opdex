@@ -15,13 +15,13 @@ describe("cardmarketUrl", () => {
     )
     expect(
       cardmarketUrl({
-        code: "OP01-121",
-        language: "fr",
-        path: "Cards/Yamato-OP01-121/Versions",
+        code: "OP01-001",
+        language: "jp",
+        path: "Products/Singles/Romance-Dawn-Japanese/Roronoa-Zoro-OP01-001-V1",
         locale: "en",
       }),
     ).toBe(
-      "https://www.cardmarket.com/en/OnePiece/Cards/Yamato-OP01-121/Versions?language=2",
+      "https://www.cardmarket.com/en/OnePiece/Products/Singles/Romance-Dawn-Japanese/Roronoa-Zoro-OP01-001-V1?language=7",
     )
   })
 

@@ -9,9 +9,8 @@ const CARDMARKET_LANGUAGES: Record<CardLanguage, number> = {
 }
 
 // The Cardmarket page of the product the price comes from (`path`, after
-// "/OnePiece/": the product itself, or the versions of its card number when
-// Its expansion's address is unknown), its offers filtered to copies in the
-// Card's language. A card without a price has no product: search its code.
+// "/OnePiece/"), its offers filtered to copies in the card's language. Without
+// A path (no price, or an expansion whose address is unknown): search the code.
 export const cardmarketUrl = ({
   code,
   language,

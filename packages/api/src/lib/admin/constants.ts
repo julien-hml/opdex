@@ -4,12 +4,19 @@ export const CATALOG_REFRESH_STATUSES = [
   "failed",
 ] as const
 
+// What a refresh does: the card import and the Cardmarket prices, or one of
+// Them.
+export const CATALOG_REFRESH_SCOPES = ["all", "cards", "prices"] as const
+
+export type CatalogRefreshScope = (typeof CATALOG_REFRESH_SCOPES)[number]
+
 // A refresh takes seconds: one still running after this was cut short (the
 // Worker stopped) and no longer blocks the next one.
 export const CATALOG_REFRESH_TIMEOUT_MS = 5 * 60 * 1000
 
-// What a finished refresh did (stored as JSON: dates are ISO strings). `cards`
-// Is null when the card import failed but prices were still synced.
+// What a finished refresh did (stored as JSON: dates are ISO strings). A part
+// Is null when its scope left it out, or when the card import failed but
+// Prices were still synced.
 export type CatalogRefreshResult = {
   cards: {
     sets: number
@@ -17,5 +24,5 @@ export type CatalogRefreshResult = {
     prints: number
     localizations: number
   } | null
-  prices: { prints: number; priced: number; pricedAt: string }
+  prices: { prints: number; priced: number; pricedAt: string } | null
 }

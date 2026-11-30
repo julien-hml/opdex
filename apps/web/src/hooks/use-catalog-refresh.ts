@@ -2,9 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { api, unwrap } from "@/lib/api"
+import {
+  type CatalogRefreshScope,
+  catalogRefreshView,
+} from "@/lib/catalog-refresh-view"
 import { catalogRefreshQuery } from "@/lib/queries/admin"
-
-export type CatalogRefreshState = "idle" | "running" | "succeeded" | "failed"
 
 // The admin catalog refresh as the user menu shows it. Mounted with the menu
 // Button (not the dropdown), so polling goes on with the dropdown closed and
@@ -14,19 +16,19 @@ export const useCatalogRefresh = (enabled: boolean) => {
   const queryClient = useQueryClient()
   const router = useRouter()
   const { data } = useQuery({ ...catalogRefreshQuery, enabled })
+  const latest = data ?? null
   const [watchedId, setWatchedId] = useState<string | null>(null)
-  const status = data?.status
-  const runningId = data?.status === "running" ? data.id : null
-  const watched = watchedId !== null && data?.id === watchedId
+  const watched = latest !== null && latest.id === watchedId
 
   // Adjusted during render rather than in an effect (React's "storing
   // Information from previous renders").
-  if (runningId !== null && runningId !== watchedId) {
-    setWatchedId(runningId)
+  if (latest?.status === "running" && latest.id !== watchedId) {
+    setWatchedId(latest.id)
   }
 
   const start = useMutation({
-    mutationFn: () => unwrap(api.api.admin.refresh.$post()),
+    mutationFn: (scope: CatalogRefreshScope) =>
+      unwrap(api.api.admin.refresh.$post({ json: { scope } })),
     onSuccess: (refresh) => {
       queryClient.setQueryData(catalogRefreshQuery.queryKey, refresh)
     },
@@ -37,33 +39,25 @@ export const useCatalogRefresh = (enabled: boolean) => {
       }),
   })
 
+  const succeeded = watched && latest.status === "succeeded"
+
   useEffect(() => {
-    if (watched && status === "succeeded") {
+    if (succeeded) {
       void queryClient.invalidateQueries()
       void router.invalidate()
     }
-  }, [watched, status, queryClient, router])
-
-  const state = ((): CatalogRefreshState => {
-    if (start.isPending || status === "running") {
-      return "running"
-    }
-
-    if (start.isError) {
-      return "failed"
-    }
-
-    if (watched && (status === "succeeded" || status === "failed")) {
-      return status
-    }
-
-    return "idle"
-  })()
+  }, [succeeded, queryClient, router])
 
   return {
-    state,
-    start: () => {
-      start.mutate()
+    ...catalogRefreshView({
+      starting: start.isPending,
+      startFailed: start.isError,
+      startedScope: start.variables ?? null,
+      latest,
+      watched,
+    }),
+    start: (scope: CatalogRefreshScope) => {
+      start.mutate(scope)
     },
   }
 }

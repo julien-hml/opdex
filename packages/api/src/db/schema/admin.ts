@@ -9,11 +9,17 @@ import {
   uuid,
 } from "drizzle-orm/pg-core"
 import {
+  CATALOG_REFRESH_SCOPES,
   CATALOG_REFRESH_STATUSES,
   type CatalogRefreshResult,
 } from "../../lib/admin/constants"
 import { id } from "../utils"
 import { users } from "./auth"
+
+export const catalogRefreshScope = pgEnum(
+  "catalog_refresh_scope",
+  CATALOG_REFRESH_SCOPES,
+)
 
 export const catalogRefreshStatus = pgEnum(
   "catalog_refresh_status",
@@ -28,6 +34,7 @@ export const catalogRefreshes = pgTable(
   {
     id: id(),
     status: catalogRefreshStatus().notNull().default("running"),
+    scope: catalogRefreshScope().notNull().default("all"),
     // The admin who started it, null for the daily cron.
     startedBy: uuid().references(() => users.id, { onDelete: "set null" }),
     startedAt: timestamp().defaultNow().notNull(),

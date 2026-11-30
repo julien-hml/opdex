@@ -41,6 +41,10 @@
     "refresh": "Actualiser cartes et prix",
     "refreshing": "Actualisation…",
     "refreshed": "Cartes et prix actualisés",
+    "refreshCards": "Actualiser les cartes seules",
+    "refreshedCards": "Cartes actualisées",
+    "refreshPrices": "Actualiser les prix seuls",
+    "refreshedPrices": "Prix actualisés",
     "refreshFailed": "Échec de l’actualisation, réessaie"
   },
   "sets": {

@@ -13,7 +13,7 @@ const result = {
   prices: { prints: 3, priced: 2, pricedAt: "2026-11-30T00:00:00.000Z" },
 }
 
-const start = () => startCatalogRefresh(db, { startedBy: null })
+const start = () => startCatalogRefresh(db, { startedBy: null, scope: "all" })
 
 useTestDb()
 
@@ -36,7 +36,7 @@ describe("catalog refreshes", () => {
       status: "running",
     })
 
-    await recordCatalogRefresh(db, refresh!.id)
+    await recordCatalogRefresh(db, refresh!)
 
     const finished = await getCatalogRefresh(db)
 
@@ -49,7 +49,7 @@ describe("catalog refreshes", () => {
     vi.mocked(runCatalogRefresh).mockRejectedValue(new Error("Cardmarket down"))
     const refresh = await start()
 
-    await expect(recordCatalogRefresh(db, refresh!.id)).rejects.toThrow(
+    await expect(recordCatalogRefresh(db, refresh!)).rejects.toThrow(
       "Cardmarket down",
     )
 

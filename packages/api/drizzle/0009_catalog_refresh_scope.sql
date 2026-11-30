@@ -1,0 +1,2 @@
+CREATE TYPE "public"."catalog_refresh_scope" AS ENUM('all', 'cards', 'prices');--> statement-breakpoint
+ALTER TABLE "catalog_refreshes" ADD COLUMN "scope" "catalog_refresh_scope" DEFAULT 'all' NOT NULL;

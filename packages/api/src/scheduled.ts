@@ -13,7 +13,10 @@ export const runDailyRefresh = async (bindings: ApiBindings) => {
   const database = createDatabase(parseEnv(bindings).DATABASE_URL)
 
   try {
-    const refresh = await startCatalogRefresh(database.db, { startedBy: null })
+    const refresh = await startCatalogRefresh(database.db, {
+      startedBy: null,
+      scope: "all",
+    })
 
     if (!refresh) {
       logger.info({}, "Daily refresh skipped: a refresh is already running")
@@ -21,7 +24,7 @@ export const runDailyRefresh = async (bindings: ApiBindings) => {
       return null
     }
 
-    const result = await recordCatalogRefresh(database.db, refresh.id)
+    const result = await recordCatalogRefresh(database.db, refresh)
 
     logger.info(result, "Catalog refreshed")
 

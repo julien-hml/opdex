@@ -2,11 +2,14 @@ import type { Page } from "@playwright/test"
 import { expect, test } from "./fixtures"
 import { gotoHydrated } from "./helpers"
 
+type Scope = "all" | "cards" | "prices"
+
 // The real refresh imports from GitHub and Cardmarket: stub the API calls.
-const refresh = (status: "running" | "succeeded") => ({
+const refresh = (status: "running" | "succeeded", scope: Scope) => ({
   result: {
     id: "5b0e3c2e-8d3f-4a8e-9a35-6f1c1d1a2b3c",
     status,
+    scope,
     startedBy: null,
     startedAt: new Date().toISOString(),
     finishedAt: status === "running" ? null : new Date().toISOString(),
@@ -16,21 +19,29 @@ const refresh = (status: "running" | "succeeded") => ({
   meta: {},
 })
 
-// GET answers `running` until `finish()` is called, then `succeeded`.
-const stubRefresh = async (page: Page, { running = false } = {}) => {
-  const state = { running, starts: 0 }
+// GET answers `running` (in the scope last started) until `finish()` is
+// Called, then `succeeded`.
+const stubRefresh = async (
+  page: Page,
+  { running }: { running?: Scope } = {},
+) => {
+  const state: { running?: Scope; starts: Scope[] } = { running, starts: [] }
 
   await page.route("**/api/admin/refresh", async (route) => {
     if (route.request().method() === "POST") {
-      state.starts += 1
-      state.running = true
-      await route.fulfill({ status: 202, json: refresh("running") })
+      const { scope } = route.request().postDataJSON() as { scope: Scope }
+
+      state.starts.push(scope)
+      state.running = scope
+      await route.fulfill({ status: 202, json: refresh("running", scope) })
 
       return
     }
 
     await route.fulfill({
-      json: state.running ? refresh("running") : { result: null, meta: {} },
+      json: state.running
+        ? refresh("running", state.running)
+        : { result: null, meta: {} },
     })
   })
 
@@ -38,7 +49,7 @@ const stubRefresh = async (page: Page, { running = false } = {}) => {
     state,
     finish: () =>
       page.route("**/api/admin/refresh", (route) =>
-        route.fulfill({ json: refresh("succeeded") }),
+        route.fulfill({ json: refresh("succeeded", state.running ?? "all") }),
       ),
   }
 }
@@ -76,14 +87,45 @@ test("admins refresh cards and prices from the user menu", async ({
   await finish()
 
   await expect(item).toHaveText("Cards & prices refreshed")
-  expect(state.starts).toBe(1)
+  expect(state.starts).toEqual(["all"])
+})
+
+test("admins refresh only the prices, the other entries wait", async ({
+  page,
+  signIn,
+}) => {
+  const { state, finish } = await stubRefresh(page)
+
+  await signIn("Robin", { role: "admin" })
+  await gotoHydrated(page, "/")
+  await page.getByTestId("user-menu").click()
+
+  const prices = page.getByTestId("admin-refresh-prices")
+  const cards = page.getByTestId("admin-refresh-cards")
+
+  await expect(cards).toHaveText("Refresh cards only")
+  await prices.click()
+
+  await expect(prices).toHaveText("Refreshing…")
+  await expect(cards).toHaveText("Refresh cards only")
+  await expect(cards).toHaveAttribute("aria-disabled", "true")
+  await expect(page.getByTestId("admin-refresh")).toHaveAttribute(
+    "aria-disabled",
+    "true",
+  )
+
+  await finish()
+
+  await expect(prices).toHaveText("Prices refreshed")
+  await expect(cards).not.toHaveAttribute("aria-disabled", "true")
+  expect(state.starts).toEqual(["prices"])
 })
 
 test("a running refresh stays shown after a reload", async ({
   page,
   signIn,
 }) => {
-  await stubRefresh(page, { running: true })
+  await stubRefresh(page, { running: "all" })
   await signIn("Robin", { role: "admin" })
   await gotoHydrated(page, "/")
   // Reload: a new page that never started the refresh itself.

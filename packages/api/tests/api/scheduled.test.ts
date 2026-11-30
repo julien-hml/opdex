@@ -1,22 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { createDatabase } from "../../src/db"
-import { loadPacks } from "../../src/lib/import/load-packs"
-import { persistCatalog } from "../../src/lib/import/persist-catalog"
-import { syncPrices } from "../../src/lib/prices/sync-prices"
+import { recordCatalogRefresh } from "../../src/lib/admin/record-catalog-refresh"
+import { startCatalogRefresh } from "../../src/lib/admin/start-catalog-refresh"
 import { runDailyRefresh } from "../../src/scheduled"
 import { testEnv } from "./helpers/app"
 
-vi.mock("../../src/lib/prices/sync-prices", async (importOriginal) => ({
-  ...(await importOriginal<object>()),
-  syncPrices: vi.fn(),
-}))
-vi.mock("../../src/lib/import/load-packs", async (importOriginal) => ({
-  ...(await importOriginal<object>()),
-  loadPacks: vi.fn(),
-}))
-vi.mock("../../src/lib/import/persist-catalog", () => ({
-  persistCatalog: vi.fn(),
-}))
+vi.mock("../../src/lib/admin/record-catalog-refresh")
+vi.mock("../../src/lib/admin/start-catalog-refresh")
 vi.mock("../../src/db", () => ({
   createDatabase: vi.fn(() => ({ db: {}, close: vi.fn() })),
 }))
@@ -27,44 +17,50 @@ const client = () =>
     close: () => void
   }
 
+const result = {
+  cards: null,
+  prices: { prints: 10, priced: 7, pricedAt: "2026-11-30T00:00:00.000Z" },
+}
+
 describe("runDailyRefresh (cron)", () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(loadPacks).mockResolvedValue([])
-    vi.mocked(syncPrices).mockResolvedValue({
-      prints: 10,
-      priced: 7,
-      pricedAt: new Date(),
+    vi.mocked(startCatalogRefresh).mockResolvedValue({
+      id: "refresh-1",
+      status: "running",
+      startedBy: null,
+      startedAt: new Date(),
+      finishedAt: null,
+      result: null,
+      error: null,
     })
+    vi.mocked(recordCatalogRefresh).mockResolvedValue(result)
   })
 
-  it("imports the card catalog, then syncs prices, with one client", async () => {
-    await expect(runDailyRefresh(testEnv)).resolves.toMatchObject({
-      priced: 7,
-    })
+  it("records a refresh started by no one, with one client", async () => {
+    await expect(runDailyRefresh(testEnv)).resolves.toEqual(result)
 
-    expect(createDatabase).toHaveBeenCalledOnce()
-    expect(createDatabase).toHaveBeenCalledWith(testEnv.DATABASE_URL)
-    expect(persistCatalog).toHaveBeenCalledWith(client().db, expect.anything())
-    expect(vi.mocked(persistCatalog).mock.invocationCallOrder[0]).toBeLessThan(
-      vi.mocked(syncPrices).mock.invocationCallOrder[0] ?? 0,
+    expect(createDatabase).toHaveBeenCalledExactlyOnceWith(testEnv.DATABASE_URL)
+    expect(startCatalogRefresh).toHaveBeenCalledWith(client().db, {
+      startedBy: null,
+    })
+    expect(recordCatalogRefresh).toHaveBeenCalledWith(client().db, "refresh-1")
+    expect(client().close).toHaveBeenCalledOnce()
+  })
+
+  it("skips while an admin refresh runs", async () => {
+    vi.mocked(startCatalogRefresh).mockResolvedValue(null)
+
+    await expect(runDailyRefresh(testEnv)).resolves.toBeNull()
+
+    expect(recordCatalogRefresh).not.toHaveBeenCalled()
+    expect(client().close).toHaveBeenCalledOnce()
+  })
+
+  it("closes the client even when the refresh fails", async () => {
+    vi.mocked(recordCatalogRefresh).mockRejectedValue(
+      new Error("Cardmarket down"),
     )
-    expect(client().close).toHaveBeenCalledOnce()
-  })
-
-  it("still syncs prices when the card import fails", async () => {
-    vi.mocked(loadPacks).mockRejectedValue(new Error("GitHub down"))
-
-    await expect(runDailyRefresh(testEnv)).resolves.toMatchObject({
-      priced: 7,
-    })
-
-    expect(persistCatalog).not.toHaveBeenCalled()
-    expect(client().close).toHaveBeenCalledOnce()
-  })
-
-  it("closes the client even when Cardmarket fails", async () => {
-    vi.mocked(syncPrices).mockRejectedValue(new Error("Cardmarket down"))
 
     await expect(runDailyRefresh(testEnv)).rejects.toThrow("Cardmarket down")
 

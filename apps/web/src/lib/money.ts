@@ -8,7 +8,3 @@ export const formatEuros = (cents: number | null, locale: Locale) =>
         style: "currency",
         currency: "EUR",
       }).format(cents / 100)
-
-// Cardmarket has no public product URL by id: search the card number instead.
-export const cardmarketSearchUrl = (code: string, locale: Locale) =>
-  `https://www.cardmarket.com/${locale}/OnePiece/Products/Search?searchString=${encodeURIComponent(code)}`

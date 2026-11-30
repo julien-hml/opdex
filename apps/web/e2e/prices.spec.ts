@@ -3,7 +3,7 @@ import { gotoHydrated } from "./helpers"
 
 // Prices come from the Cardmarket fixture in CI (`pnpm db:seed`) or a real sync.
 test.describe("prices", () => {
-  test("the card detail shows the Cardmarket price and a link", async ({
+  test("the card detail links to its Cardmarket product in English", async ({
     page,
   }) => {
     await gotoHydrated(page, "/cards?q=OP01-001&lang=en")
@@ -16,7 +16,7 @@ test.describe("prices", () => {
       price.getByRole("link", { name: "Cardmarket" }),
     ).toHaveAttribute(
       "href",
-      /cardmarket\.com\/en\/OnePiece\/Products\/Search\?searchString=OP01-001/u,
+      /cardmarket\.com\/en\/OnePiece\/Products\?idProduct=\d+&language=1$/u,
     )
   })
 

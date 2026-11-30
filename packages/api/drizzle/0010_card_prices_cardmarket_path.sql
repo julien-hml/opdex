@@ -1,0 +1,1 @@
+ALTER TABLE "card_prices" ADD COLUMN "cardmarket_path" text;

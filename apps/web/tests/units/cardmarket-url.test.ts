@@ -5,23 +5,23 @@ describe("cardmarketUrl", () => {
   it("opens the priced product with offers in the card's language", () => {
     expect(
       cardmarketUrl({
-        code: "OP01-016",
-        language: "fr",
-        productId: 742_001,
+        code: "OP18-009",
+        language: "jp",
+        path: "Products/Singles/The-Dominance-of-God-Asia-Region-Legal/Super-Spot-Billed-Duck-Troops-OP18-009",
         locale: "fr",
       }),
     ).toBe(
-      "https://www.cardmarket.com/fr/OnePiece/Products?idProduct=742001&language=2",
+      "https://www.cardmarket.com/fr/OnePiece/Products/Singles/The-Dominance-of-God-Asia-Region-Legal/Super-Spot-Billed-Duck-Troops-OP18-009?language=7",
     )
     expect(
       cardmarketUrl({
-        code: "OP01-016",
-        language: "jp",
-        productId: 1,
+        code: "OP01-121",
+        language: "fr",
+        path: "Cards/Yamato-OP01-121/Versions",
         locale: "en",
       }),
     ).toBe(
-      "https://www.cardmarket.com/en/OnePiece/Products?idProduct=1&language=7",
+      "https://www.cardmarket.com/en/OnePiece/Cards/Yamato-OP01-121/Versions?language=2",
     )
   })
 
@@ -30,7 +30,7 @@ describe("cardmarketUrl", () => {
       cardmarketUrl({
         code: "OP01-016",
         language: "en",
-        productId: null,
+        path: null,
         locale: "en",
       }),
     ).toBe(

@@ -2,6 +2,7 @@ import { eq, sql } from "drizzle-orm"
 import type { Database } from "../../db"
 import { cardPrices, cardPrintLocalizations, cardPrints } from "../../db/schema"
 import { CARD_LANGUAGES } from "../cards/constants"
+import { cardmarketPaths } from "./cardmarket-paths"
 import type { CardmarketProduct } from "./code-products"
 import { japaneseExpansions, marketOf } from "./markets"
 import {
@@ -96,6 +97,7 @@ export const syncPrices = async (
   const guides = new Map(catalog.priceGuides.map((g) => [g.idProduct, g]))
   const pricedAt = new Date(catalog.createdAt)
   const japanese = japaneseExpansions(catalog.sealed)
+  const paths = cardmarketPaths(catalog.products, catalog.sealed)
   const matches = matchProducts(catalog.products, prints, {
     trendOf: (idProduct) => guides.get(idProduct)?.trend ?? null,
     marketOfExpansion: (idExpansion) =>
@@ -115,6 +117,7 @@ export const syncPrices = async (
             printId,
             market,
             cardmarketProductId: idProduct,
+            cardmarketPath: paths.get(idProduct) ?? null,
             pricedAt,
             ...toPriceRow(guide),
           },
@@ -131,6 +134,7 @@ export const syncPrices = async (
         target: [cardPrices.printId, cardPrices.market],
         set: {
           cardmarketProductId: sql`excluded.cardmarket_product_id`,
+          cardmarketPath: sql`excluded.cardmarket_path`,
           low: sql`excluded.low`,
           trend: sql`excluded.trend`,
           avg1: sql`excluded.avg1`,

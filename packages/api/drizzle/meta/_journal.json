@@ -71,6 +71,13 @@
       "when": 1796052682327,
       "tag": "0009_catalog_refresh_scope",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796060388348,
+      "tag": "0010_card_prices_cardmarket_path",
+      "breakpoints": true
     }
   ]
 }

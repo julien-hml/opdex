@@ -8,23 +8,24 @@ const CARDMARKET_LANGUAGES: Record<CardLanguage, number> = {
   jp: 7,
 }
 
-// The Cardmarket page of the product the price comes from, its offers
-// Filtered to copies in the card's language (Cardmarket redirects a product id
-// To its page). A card without a price has no product: search its code.
+// The Cardmarket page of the product the price comes from (`path`, after
+// "/OnePiece/": the product itself, or the versions of its card number when
+// Its expansion's address is unknown), its offers filtered to copies in the
+// Card's language. A card without a price has no product: search its code.
 export const cardmarketUrl = ({
   code,
   language,
-  productId,
+  path,
   locale,
 }: {
   code: string
   language: CardLanguage
-  productId: number | null
+  path: string | null
   locale: Locale
 }) => {
-  const base = `https://www.cardmarket.com/${locale}/OnePiece/Products`
+  const base = `https://www.cardmarket.com/${locale}/OnePiece`
 
-  return productId === null
-    ? `${base}/Search?searchString=${encodeURIComponent(code)}`
-    : `${base}?idProduct=${productId}&language=${CARDMARKET_LANGUAGES[language]}`
+  return path === null
+    ? `${base}/Products/Search?searchString=${encodeURIComponent(code)}`
+    : `${base}/${path}?language=${CARDMARKET_LANGUAGES[language]}`
 }

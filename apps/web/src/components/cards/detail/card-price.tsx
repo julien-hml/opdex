@@ -40,7 +40,7 @@ export const CardPrice = ({ card }: { card: CardDetail }) => {
             href={cardmarketUrl({
               code: card.code,
               language: card.language,
-              productId: price?.cardmarketProductId ?? null,
+              path: price?.cardmarketPath ?? null,
               locale,
             })}
             target="_blank"

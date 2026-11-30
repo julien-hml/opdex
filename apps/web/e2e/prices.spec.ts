@@ -35,4 +35,52 @@ test.describe("prices", () => {
 
     await expect(page.getByTestId("stat-value")).toHaveText(trend ?? "")
   })
+
+  test("users who are not admins cannot refresh a price", async ({
+    page,
+    signIn,
+  }) => {
+    await signIn()
+    await gotoHydrated(page, "/cards?q=OP01-001&lang=en")
+    await page.getByTestId("card-tile").first().click()
+
+    await expect(page.getByTestId("price-trend")).toContainText("€")
+    await expect(page.getByTestId("refresh-price")).toHaveCount(0)
+  })
+
+  // The real refresh downloads the Cardmarket catalog: stub the API call.
+  test("admins refresh the price of one card", async ({ page, signIn }) => {
+    const release: { answer?: () => void } = {}
+    const answered = new Promise<void>((resolve) => {
+      release.answer = resolve
+    })
+    const calls: string[] = []
+
+    await page.route("**/api/admin/prints/*/prices", async (route) => {
+      calls.push(route.request().method())
+      await answered
+      await route.fulfill({
+        json: {
+          result: { prints: 1, priced: 2, pricedAt: new Date().toISOString() },
+          meta: {},
+        },
+      })
+    })
+    await signIn("Robin", { role: "admin" })
+    await gotoHydrated(page, "/cards?q=OP01-001&lang=en")
+    await page.getByTestId("card-tile").first().click()
+
+    const button = page.getByTestId("refresh-price")
+
+    await expect(button).toHaveAccessibleName("Refresh price")
+    await button.click()
+    await expect(button).toBeDisabled()
+    await expect(button).toHaveAccessibleName("Refreshing price…")
+
+    release.answer?.()
+
+    await expect(button).toBeEnabled()
+    await expect(button).toHaveAccessibleName("Refresh price")
+    expect(calls).toEqual(["POST"])
+  })
 })

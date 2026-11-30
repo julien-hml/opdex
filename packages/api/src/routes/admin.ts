@@ -1,9 +1,12 @@
+import { zValidator } from "@hono/zod-validator"
 import { Hono } from "hono"
 import { getCatalogRefresh } from "../lib/admin/get-catalog-refresh"
 import { recordCatalogRefresh } from "../lib/admin/record-catalog-refresh"
 import { startCatalogRefresh } from "../lib/admin/start-catalog-refresh"
 import { logger } from "../lib/logger/logger"
+import { cardmarketSource, syncPrices } from "../lib/prices/sync-prices"
 import { requireAdmin } from "../middleware/auth"
+import { printIdParamSchema } from "../schemas/cards"
 import type { AppEnv } from "../types/http"
 
 export const adminRoutes = new Hono<AppEnv>()
@@ -35,5 +38,22 @@ export const adminRoutes = new Hono<AppEnv>()
       })
 
       return send(refresh, {}, 202)
+    },
+  )
+  // The Cardmarket prices of one print, from today's catalog (every market).
+  // Cardmarket only publishes whole-game files, so it still downloads them.
+  .post(
+    "/prints/:printId/prices",
+    requireAdmin,
+    zValidator("param", printIdParamSchema),
+    async ({ req, var: { db, send, user } }) => {
+      const { printId } = req.valid("param")
+      const prices = await syncPrices(db, cardmarketSource(), {
+        printIds: [printId],
+      })
+
+      logger.info({ userId: user.id, printId, prices }, "Print price refreshed")
+
+      return send(prices)
     },
   )

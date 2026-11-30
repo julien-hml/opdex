@@ -60,6 +60,21 @@ describe("syncPrices", () => {
     expect(await priceIn("fr")).toMatchObject({ cardmarketProductId: 802859 })
   })
 
+  it("writes only the given prints, in every market", async () => {
+    const printId = await printIdOf("OP09-001_p1")
+
+    const result = await syncFixturePrices(db, { printIds: [printId] })
+
+    expect(result).toMatchObject({ prints: 1, priced: 2 })
+
+    const rows = await db.select().from(cardPrices)
+
+    expect(rows.map((row) => [row.printId, row.market]).sort()).toEqual([
+      [printId, "en"],
+      [printId, "jp"],
+    ])
+  })
+
   it("is idempotent", async () => {
     await syncFixturePrices(db)
     const before = await db.select().from(cardPrices)

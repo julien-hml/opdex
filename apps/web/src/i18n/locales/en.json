@@ -172,7 +172,10 @@
     "low": "From",
     "avg7": "7-day avg.",
     "avg30": "30-day avg.",
-    "missing": "No Cardmarket price for this print yet."
+    "missing": "No Cardmarket price for this print yet.",
+    "refresh": "Refresh price",
+    "refreshing": "Refreshing price…",
+    "refreshFailed": "Price refresh failed, try again"
   },
   "wanted": {
     "add": "Add {{name}} to my wanted cards",

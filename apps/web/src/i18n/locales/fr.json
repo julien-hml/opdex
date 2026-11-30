@@ -191,7 +191,24 @@
     "historyStarts": "Historique des prix depuis le {{date}}",
     "refresh": "Actualiser le prix",
     "refreshing": "Actualisation du prix…",
-    "refreshFailed": "Échec de l’actualisation du prix, réessaie"
+    "refreshFailed": "Échec de l’actualisation du prix, réessaie",
+    "manual": "produit choisi par un admin",
+    "product": {
+      "choose": "Choisir le produit Cardmarket",
+      "title": "Produit Cardmarket",
+      "description": "Choisissez le produit Cardmarket dont {{id}} tire son prix. Il est gardé pour les prochaines actualisations.",
+      "expansion": "Extension n°{{id}}",
+      "added": "ajouté le {{date}}",
+      "current": "actuel",
+      "open": "Ouvrir sur Cardmarket",
+      "link": "Lien de la page Cardmarket (facultatif, pour le bouton Cardmarket)",
+      "save": "Utiliser ce produit",
+      "saving": "Enregistrement…",
+      "automatic": "Correspondance automatique",
+      "loading": "Chargement des produits Cardmarket…",
+      "loadFailed": "Impossible de charger les produits Cardmarket, réessayez",
+      "failed": "Enregistrement impossible, réessayez"
+    }
   },
   "wanted": {
     "add": "Ajouter {{name}} à mes cartes recherchées",

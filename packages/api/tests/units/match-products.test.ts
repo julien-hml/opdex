@@ -133,7 +133,7 @@ describe("matchProducts", () => {
     expect(matches.map((match) => match.market)).toEqual(["en"])
   })
 
-  it("leaves reprints, extra parallels and unknown codes unpriced", () => {
+  it("leaves reprints in the home expansion, extra parallels and unknown codes unpriced", () => {
     const matches = matchProducts(
       products,
       prints("OP01-001_r1", "OP01-001_p3", "OP99-001"),

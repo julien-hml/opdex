@@ -44,12 +44,14 @@ jobs:
           PARENT: ${{ vars.NEON_PREVIEW_PARENT_BRANCH || 'preview' }}
           BRANCH: ${{ env.DB_BRANCH }}
 
-      # The branch already holds the full catalog (copied from its parent): only
-      # apply the migrations and refresh today's Cardmarket prices (not the
-      # fixture of `db:seed`, which would overwrite them with test values).
-      - name: Migrate the preview database and sync prices
+      # The branch is a copy of its parent, whose catalog goes stale as sets come
+      # out: apply the migrations, import today's full catalog and refresh
+      # today's Cardmarket prices (not the fixture of `db:seed`, which would
+      # overwrite them with test values).
+      - name: Migrate the preview database, import cards and sync prices
         run: |
           pnpm db:migrate
+          pnpm cards:import
           pnpm prices:sync
         env:
           DATABASE_URL: ${{ steps.db.outputs.db_url }}

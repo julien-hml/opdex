@@ -5,7 +5,6 @@ import { useMe } from "@/hooks/use-me"
 import { usePreferences } from "@/hooks/use-preferences"
 import { cardmarketUrl } from "@/lib/cardmarket-url"
 import { formatEuros } from "@/lib/money"
-import { PriceHistoryChart } from "./price-history-chart"
 import { RefreshPriceButton } from "./refresh-price-button"
 
 const Average = ({ label, value }: { label: string; value: string }) => (
@@ -72,7 +71,6 @@ export const CardPrice = ({ card }: { card: CardDetail }) => {
             <Average label={t("price.avg7")} value={euros(price.avg7)} />
             <Average label={t("price.avg30")} value={euros(price.avg30)} />
           </dl>
-          <PriceHistoryChart printId={card.printId} language={card.language} />
         </>
       ) : (
         <p className="text-sm text-white/60" data-testid="price-missing">

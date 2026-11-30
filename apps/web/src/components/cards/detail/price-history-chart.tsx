@@ -18,13 +18,17 @@ const config = {
   trend: { label: "Trend", color: "#cf8f00" },
 } satisfies ChartConfig
 
-// Whole euros on the axis ("€350"), cents in the tooltip.
-const axisEuros = (cents: number, locale: string) =>
+// Axis labels: whole euros ("€350"), or cents when the prices span less
+// Than €5 (else a cheap card's ticks all read "€2").
+const axisEuros = (cents: number, locale: string, withCents: boolean) =>
   new Intl.NumberFormat(locale === "fr" ? "fr-FR" : "en-GB", {
     style: "currency",
     currency: "EUR",
-    maximumFractionDigits: 0,
+    minimumFractionDigits: withCents ? 2 : 0,
+    maximumFractionDigits: withCents ? 2 : 0,
   }).format(cents / 100)
+
+const CENTS_BELOW_SPAN = 500
 
 // The y axis fits the prices (not from zero): the changes stay readable.
 const Y_DOMAIN: [(min: number) => number, (max: number) => number] = [
@@ -56,67 +60,30 @@ export const PriceHistoryChart = ({
     return null
   }
 
-  if (points.length === 1) {
-    return (
-      <p className="mt-3 text-xs text-white/60" data-testid="price-history">
-        {t("price.historyStarts", { date: longDay(points[0].date) })}
-      </p>
-    )
-  }
+  const trends = points.map((point) => point.trend)
+  const withCents = Math.max(...trends) - Math.min(...trends) < CENTS_BELOW_SPAN
 
   return (
-    <figure className="mt-4" data-testid="price-history">
-      <figcaption className="mb-1 text-[10px] font-black tracking-[0.18em] text-white/60 uppercase">
+    <figure
+      className="rounded-xl border border-white/10 bg-white/5 p-4"
+      data-testid="price-history"
+    >
+      <figcaption className="mb-2 text-[10px] font-black tracking-[0.18em] text-white/60 uppercase">
         {t("price.history")}
       </figcaption>
-      <ChartContainer
-        config={config}
-        className="aspect-auto h-32 w-full [&_.recharts-cartesian-axis-tick_text]:fill-white/60 [&_.recharts-cartesian-grid_line]:stroke-white/10"
-      >
-        <LineChart data={points} margin={{ left: 4, right: 4, top: 4 }}>
-          <CartesianGrid vertical={false} />
-          <XAxis
-            dataKey="date"
-            tickLine={false}
-            axisLine={false}
-            minTickGap={32}
-            tickFormatter={shortDay}
-          />
-          <YAxis
-            width={56}
-            tickLine={false}
-            axisLine={false}
-            tickCount={3}
-            domain={Y_DOMAIN}
-            tickFormatter={(cents: number) => axisEuros(cents, locale)}
-          />
-          <ChartTooltip
-            cursor={{ stroke: "rgb(255 255 255 / 0.3)" }}
-            content={
-              <ChartTooltipContent
-                // The panel is dark in both themes.
-                className="border-white/15 bg-neutral-900 text-white"
-                hideIndicator
-                labelFormatter={(label) => longDay(String(label))}
-                formatter={(value) => (
-                  <span className="font-bold tabular-nums">
-                    {formatEuros(Number(value), locale)}
-                  </span>
-                )}
-              />
-            }
-          />
-          <Line
-            dataKey="trend"
-            type="stepAfter"
-            stroke="var(--color-trend)"
-            strokeWidth={2}
-            dot={false}
-            activeDot={{ r: 4 }}
-            isAnimationActive={false}
-          />
-        </LineChart>
-      </ChartContainer>
+      {points.length === 1 ? (
+        <p className="text-sm text-white/60">
+          {t("price.historyStarts", { date: longDay(points[0].date) })}
+        </p>
+      ) : (
+        <PriceLine
+          points={points}
+          shortDay={shortDay}
+          longDay={longDay}
+          axisLabel={(cents) => axisEuros(cents, locale, withCents)}
+          euros={(cents) => formatEuros(cents, locale)}
+        />
+      )}
       <table className="sr-only">
         <caption>{t("price.history")}</caption>
         <tbody>
@@ -131,3 +98,68 @@ export const PriceHistoryChart = ({
     </figure>
   )
 }
+
+type PriceLineProps = {
+  points: { date: string; trend: number }[]
+  shortDay: (date: string) => string
+  longDay: (date: string) => string
+  axisLabel: (cents: number) => string
+  euros: (cents: number) => string
+}
+
+const PriceLine = ({
+  points,
+  shortDay,
+  longDay,
+  axisLabel,
+  euros,
+}: PriceLineProps) => (
+  <ChartContainer
+    config={config}
+    className="aspect-auto h-44 w-full [&_.recharts-cartesian-axis-tick_text]:fill-white/60 [&_.recharts-cartesian-grid_line]:stroke-white/10"
+  >
+    <LineChart data={points} margin={{ left: 4, right: 4, top: 4 }}>
+      <CartesianGrid vertical={false} />
+      <XAxis
+        dataKey="date"
+        tickLine={false}
+        axisLine={false}
+        minTickGap={32}
+        tickFormatter={shortDay}
+      />
+      <YAxis
+        width={56}
+        tickLine={false}
+        axisLine={false}
+        tickCount={3}
+        domain={Y_DOMAIN}
+        tickFormatter={axisLabel}
+      />
+      <ChartTooltip
+        cursor={{ stroke: "rgb(255 255 255 / 0.3)" }}
+        content={
+          <ChartTooltipContent
+            // The panel is dark in both themes.
+            className="border-white/15 bg-neutral-900 text-white"
+            hideIndicator
+            labelFormatter={(label) => longDay(String(label))}
+            formatter={(value) => (
+              <span className="font-bold tabular-nums">
+                {euros(Number(value))}
+              </span>
+            )}
+          />
+        }
+      />
+      <Line
+        dataKey="trend"
+        type="stepAfter"
+        stroke="var(--color-trend)"
+        strokeWidth={2}
+        dot={false}
+        activeDot={{ r: 4 }}
+        isAnimationActive={false}
+      />
+    </LineChart>
+  </ChartContainer>
+)

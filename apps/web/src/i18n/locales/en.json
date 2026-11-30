@@ -191,7 +191,24 @@
     "historyStarts": "Price history from {{date}}",
     "refresh": "Refresh price",
     "refreshing": "Refreshing price…",
-    "refreshFailed": "Price refresh failed, try again"
+    "refreshFailed": "Price refresh failed, try again",
+    "manual": "product chosen by an admin",
+    "product": {
+      "choose": "Choose the Cardmarket product",
+      "title": "Cardmarket product",
+      "description": "Choose the Cardmarket product {{id}} is priced from. It is kept for every later refresh.",
+      "expansion": "Expansion #{{id}}",
+      "added": "added {{date}}",
+      "current": "current",
+      "open": "Open on Cardmarket",
+      "link": "Cardmarket page link (optional, for the Cardmarket button)",
+      "save": "Use this product",
+      "saving": "Saving…",
+      "automatic": "Automatic match",
+      "loading": "Loading Cardmarket products…",
+      "loadFailed": "Could not load Cardmarket products, try again",
+      "failed": "Could not save, try again"
+    }
   },
   "wanted": {
     "add": "Add {{name}} to my wanted cards",

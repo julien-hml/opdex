@@ -66,3 +66,25 @@ export const cardPricesRelations = relations(cardPrices, ({ one }) => ({
     references: [cardPrints.id],
   }),
 }))
+
+// A print's Cardmarket product chosen by an admin, per market: the price sync
+// Uses it instead of the automatic match (promos Cardmarket files in many
+// Expansions, or a wrong match).
+export const cardPriceOverrides = pgTable(
+  "card_price_overrides",
+  {
+    printId: uuid()
+      .notNull()
+      .references(() => cardPrints.id, { onDelete: "cascade" }),
+    market: text().$type<PriceMarket>().notNull(),
+    cardmarketProductId: integer().notNull(),
+    // The product's page the admin gave, after "/{locale}/OnePiece/": the
+    // Link of a product whose expansion's address is unknown (promos).
+    cardmarketPath: text(),
+    updatedAt: timestamp()
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.printId, table.market] })],
+)

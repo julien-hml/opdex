@@ -5,6 +5,7 @@ import { useMe } from "@/hooks/use-me"
 import { usePreferences } from "@/hooks/use-preferences"
 import { cardmarketUrl } from "@/lib/cardmarket-url"
 import { formatEuros } from "@/lib/money"
+import { CardmarketProductButton } from "./cardmarket-product-button"
 import { RefreshPriceButton } from "./refresh-price-button"
 
 const Average = ({ label, value }: { label: string; value: string }) => (
@@ -35,7 +36,12 @@ export const CardPrice = ({ card }: { card: CardDetail }) => {
           {t("price.title")}
         </h3>
         <div className="flex items-center gap-1">
-          {me?.isAdmin ? <RefreshPriceButton printId={card.printId} /> : null}
+          {me?.isAdmin ? (
+            <>
+              <CardmarketProductButton card={card} />
+              <RefreshPriceButton printId={card.printId} />
+            </>
+          ) : null}
           <a
             href={cardmarketUrl({
               code: card.code,
@@ -65,6 +71,7 @@ export const CardPrice = ({ card }: { card: CardDetail }) => {
             {t("price.updated", {
               date: new Date(price.pricedAt).toLocaleDateString(locale),
             })}
+            {price.manual ? ` · ${t("price.manual")}` : null}
           </p>
           <dl className="grid grid-cols-3 gap-2">
             <Average label={t("price.low")} value={euros(price.low)} />

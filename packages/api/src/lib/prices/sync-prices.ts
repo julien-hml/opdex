@@ -1,13 +1,19 @@
 import { eq, sql } from "drizzle-orm"
 import type { Database } from "../../db"
-import { cardPrices, cardPrintLocalizations, cardPrints } from "../../db/schema"
+import {
+  cardPriceOverrides,
+  cardPrices,
+  cardPrintLocalizations,
+  cardPrints,
+} from "../../db/schema"
 import { CARD_LANGUAGES } from "../cards/constants"
+import { applyPriceOverrides } from "./apply-price-overrides"
 import { cardmarketPaths } from "./cardmarket-paths"
 import type { CardmarketProduct } from "./code-products"
+import type { PrintRef } from "./group-prints"
 import { japaneseExpansions, marketOf } from "./markets"
 import {
   type CardmarketPriceGuide,
-  type PrintRef,
   matchProducts,
   toPriceRow,
 } from "./match-products"
@@ -99,13 +105,16 @@ export const syncPrices = async (
   const pricedAt = new Date(catalog.createdAt)
   const japanese = japaneseExpansions(catalog.sealed)
   const paths = cardmarketPaths(catalog.products, catalog.sealed)
-  const matches = matchProducts(catalog.products, prints, {
-    trendOf: (idProduct) => guides.get(idProduct)?.trend ?? null,
-    marketOfExpansion: (idExpansion) =>
-      japanese.has(idExpansion) ? "jp" : "en",
-  })
+  const matches = applyPriceOverrides(
+    matchProducts(catalog.products, prints, {
+      trendOf: (idProduct) => guides.get(idProduct)?.trend ?? null,
+      marketOfExpansion: (idExpansion) =>
+        japanese.has(idExpansion) ? "jp" : "en",
+    }),
+    await db.select().from(cardPriceOverrides),
+  )
   const wanted = printIds && new Set(printIds)
-  const rows = matches.flatMap(({ printId, market, idProduct }) => {
+  const rows = matches.flatMap(({ printId, market, idProduct, path }) => {
     const guide = guides.get(idProduct)
 
     if (wanted && !wanted.has(printId)) {
@@ -118,7 +127,7 @@ export const syncPrices = async (
             printId,
             market,
             cardmarketProductId: idProduct,
-            cardmarketPath: paths.get(idProduct) ?? null,
+            cardmarketPath: path ?? paths.get(idProduct) ?? null,
             pricedAt,
             ...toPriceRow(guide),
           },

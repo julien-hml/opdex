@@ -1,6 +1,7 @@
 import { and, asc, eq, inArray } from "drizzle-orm"
 import type { Database } from "../../db"
 import {
+  cardPriceOverrides,
   cardPrices,
   cardPrintLocalizations,
   cardPrints,
@@ -10,6 +11,18 @@ import {
 import { marketOf } from "../prices/markets"
 import type { CardLanguage } from "./constants"
 
+// The price fields a card shows.
+const PRICE_COLUMNS = {
+  cardmarketProductId: cardPrices.cardmarketProductId,
+  cardmarketPath: cardPrices.cardmarketPath,
+  low: cardPrices.low,
+  trend: cardPrices.trend,
+  avg1: cardPrices.avg1,
+  avg7: cardPrices.avg7,
+  avg30: cardPrices.avg30,
+  pricedAt: cardPrices.pricedAt,
+}
+
 // One print with its card stats, every localization (language switcher) and
 // The other prints of the same card (parallels, reprints).
 export const getCard = async (
@@ -18,7 +31,13 @@ export const getCard = async (
 ) => {
   const row = (
     await db
-      .select({ print: cardPrints, card: cards, set: sets, price: cardPrices })
+      .select({
+        print: cardPrints,
+        card: cards,
+        set: sets,
+        price: PRICE_COLUMNS,
+        chosen: cardPriceOverrides.cardmarketProductId,
+      })
       .from(cardPrints)
       .innerJoin(cards, eq(cards.id, cardPrints.cardId))
       .innerJoin(sets, eq(sets.id, cardPrints.setId))
@@ -28,6 +47,14 @@ export const getCard = async (
         and(
           eq(cardPrices.printId, cardPrints.id),
           eq(cardPrices.market, marketOf(language)),
+        ),
+      )
+      // An admin chose the product.
+      .leftJoin(
+        cardPriceOverrides,
+        and(
+          eq(cardPriceOverrides.printId, cardPrints.id),
+          eq(cardPriceOverrides.market, marketOf(language)),
         ),
       )
       .where(eq(cardPrints.id, printId))
@@ -86,14 +113,9 @@ export const getCard = async (
     counter: row.card.counter,
     language,
     price: row.price && {
-      cardmarketProductId: row.price.cardmarketProductId,
-      cardmarketPath: row.price.cardmarketPath,
-      low: row.price.low,
-      trend: row.price.trend,
-      avg1: row.price.avg1,
-      avg7: row.price.avg7,
-      avg30: row.price.avg30,
+      ...row.price,
       pricedAt: row.price.pricedAt.toISOString(),
+      manual: row.chosen !== null,
     },
     localization: own.find((l) => l.language === language) ?? own.at(0) ?? null,
     languages: own.map((l) => l.language),

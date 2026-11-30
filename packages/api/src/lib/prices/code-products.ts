@@ -2,6 +2,8 @@ export type CardmarketProduct = {
   idProduct: number
   name: string
   idExpansion: number
+  // "2023-02-22 13:07:44"
+  dateAdded?: string
 }
 
 export type TrendOf = (idProduct: number) => number | null

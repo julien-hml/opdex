@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./index.ts",
+    "./client": "./client.ts",
     "./constants": "./src/lib/cards/constants.ts"
   },
   "scripts": {
@@ -24,8 +25,9 @@
     "images:mirror": "tsx scripts/mirror-images.ts"
   },
   "dependencies": {
+    "@better-auth/expo": "^1.7.29",
     "@hono/zod-validator": "^0.9.1",
-    "better-auth": "^1.7.27",
+    "better-auth": "^1.7.29",
     "drizzle-orm": "catalog:",
     "hono": "catalog:",
     "postgres": "^3.4.7",

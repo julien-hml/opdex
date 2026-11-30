@@ -1,3 +1,4 @@
+import { expo } from "@better-auth/expo"
 import { type BetterAuthPlugin, betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { admin, oAuthProxy } from "better-auth/plugins"
@@ -24,6 +25,14 @@ const oAuthProxyPlugins = (env: Env): BetterAuthPlugin[] =>
       ]
     : []
 
+// Deep link of the mobile app (apps/mobile app.json "scheme"): its Discord
+// Sign-in comes back to it. Expo Go (exp://) is trusted in development.
+const MOBILE_APP_ORIGIN = "opdex://"
+
+// Mobile sign-in: trusts the app `expo-origin` header (React Native sends no
+// Origin) and runs the OAuth flow in the system browser.
+const expoPlugin = expo()
+
 // Adds users.role: "admin" unlocks /api/admin (granted by SQL, see
 // Docs/deploy.md).
 const adminPlugin = admin()
@@ -38,7 +47,7 @@ export const createAuth = <TPlugins extends BetterAuthPlugin[] = []>({
     baseURL: env.BETTER_AUTH_URL,
     basePath: "/api/auth",
     secret: env.BETTER_AUTH_SECRET,
-    trustedOrigins: env.TRUSTED_ORIGINS,
+    trustedOrigins: [...env.TRUSTED_ORIGINS, MOBILE_APP_ORIGIN],
     database: drizzleAdapter(db, {
       provider: "pg",
       usePlural: true,
@@ -64,10 +73,12 @@ export const createAuth = <TPlugins extends BetterAuthPlugin[] = []>({
       // For 5 minutes before the session row is checked again.
       cookieCache: { enabled: true, maxAge: 5 * 60 },
     },
-    plugins: [adminPlugin, ...plugins, ...oAuthProxyPlugins(env)] as [
-      typeof adminPlugin,
-      ...TPlugins,
-    ],
+    plugins: [
+      adminPlugin,
+      expoPlugin,
+      ...plugins,
+      ...oAuthProxyPlugins(env),
+    ] as [typeof adminPlugin, typeof expoPlugin, ...TPlugins],
   })
 
 export type Auth = ReturnType<typeof createAuth<[]>>

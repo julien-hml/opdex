@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The web app palette (apps/web/src/styles.css, oklch) in hsl for NativeWind. */
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 74% 45%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 51 72% 88%;
+    --accent-foreground: 38 64% 18%;
+    --destructive: 0 84.2% 60.2%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 74% 45%;
+    --gold: 45 79% 59%;
+    --radius: 0.625rem;
+  }
+
+  .dark:root {
+    --background: 222 22% 8%;
+    --foreground: 0 0% 98%;
+    --card: 222 16% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 222 16% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 3 77% 60%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 223 12% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 223 12% 18%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 42 43% 17%;
+    --accent-foreground: 50 87% 84%;
+    --destructive: 0 70.9% 59.4%;
+    --border: 222 12% 20%;
+    --input: 222 12% 24%;
+    --ring: 3 77% 60%;
+    --gold: 45 79% 59%;
+  }
+}

@@ -13,6 +13,16 @@
         "screenshots/**/*.ts",
         "tests/**/*.{ts,tsx}"
       ]
+    },
+    "apps/mobile": {
+      "entry": [
+        "app/**/*.tsx",
+        "components/ui/**",
+        "tests/**/*.ts",
+        "metro.config.js"
+      ],
+      "metro": false,
+      "ignoreDependencies": ["react-native-css-interop", "expo-updates"]
     }
   }
 }

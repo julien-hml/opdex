@@ -35,9 +35,8 @@ export type ProductMatch = {
 
 type MatchOptions = {
   trendOf: TrendOf
-  // Which market an expansion sells (English unless proven Japanese), null
-  // For the ones not priced (Asia region prints).
-  marketOfExpansion: (idExpansion: number) => PriceMarket | null
+  // Which market an expansion sells (English unless proven Japanese).
+  marketOfExpansion: (idExpansion: number) => PriceMarket
 }
 
 // "" (base) first, then parallels p1, p2… in order. Reprints (_r1…) and other

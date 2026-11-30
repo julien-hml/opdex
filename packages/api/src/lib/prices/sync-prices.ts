@@ -3,7 +3,7 @@ import type { Database } from "../../db"
 import { cardPrices, cardPrintLocalizations, cardPrints } from "../../db/schema"
 import { CARD_LANGUAGES } from "../cards/constants"
 import type { CardmarketProduct } from "./code-products"
-import { asiaExpansions, japaneseExpansions, marketOf } from "./markets"
+import { japaneseExpansions, marketOf } from "./markets"
 import {
   type CardmarketPriceGuide,
   type PrintRef,
@@ -90,16 +90,10 @@ export const syncPrices = async (db: Database, source: CatalogSource) => {
   const guides = new Map(catalog.priceGuides.map((g) => [g.idProduct, g]))
   const pricedAt = new Date(catalog.createdAt)
   const japanese = japaneseExpansions(catalog.sealed)
-  const asia = asiaExpansions(catalog.sealed)
   const matches = matchProducts(catalog.products, prints, {
     trendOf: (idProduct) => guides.get(idProduct)?.trend ?? null,
-    marketOfExpansion: (idExpansion) => {
-      if (asia.has(idExpansion)) {
-        return null
-      }
-
-      return japanese.has(idExpansion) ? "jp" : "en"
-    },
+    marketOfExpansion: (idExpansion) =>
+      japanese.has(idExpansion) ? "jp" : "en",
   })
   const rows = matches.flatMap(({ printId, market, idProduct }) => {
     const guide = guides.get(idProduct)

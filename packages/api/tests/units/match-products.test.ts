@@ -133,19 +133,6 @@ describe("matchProducts", () => {
     expect(matches.map((match) => match.market)).toEqual(["en"])
   })
 
-  it("skips the expansions of no market (Asia region prints)", () => {
-    const matches = matchProducts(
-      [product(5, "Zoro (OP01-001)", 9), ...products],
-      prints("OP01-001"),
-      {
-        ...options,
-        marketOfExpansion: (id: number) => (id === 9 ? null : "en"),
-      },
-    )
-
-    expect(productOf(matches, "OP01-001")).toBe(11)
-  })
-
   it("leaves reprints, extra parallels and unknown codes unpriced", () => {
     const matches = matchProducts(
       products,

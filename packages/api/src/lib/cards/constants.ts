@@ -55,3 +55,29 @@ export const PRICE_RANGES = {
 export type PriceRange = keyof typeof PRICE_RANGES
 
 export const PRICE_RANGE_KEYS = Object.keys(PRICE_RANGES) as PriceRange[]
+
+// Orders of the card lists. "number" is the collector-number order (the
+// Default); ties of the others keep it. Cards without a price come last.
+export const CARD_SORTS = [
+  "number",
+  "price-desc",
+  "price-asc",
+  "name",
+  "color",
+  "rarity",
+] as const
+
+export type CardSort = (typeof CARD_SORTS)[number]
+
+// The rarity sort: rarest first.
+export const RARITY_SORT_ORDER = [
+  "TreasureRare",
+  "SecretRare",
+  "Special",
+  "SuperRare",
+  "Rare",
+  "Leader",
+  "Uncommon",
+  "Common",
+  "Promo",
+] as const satisfies readonly Rarity[]

@@ -37,6 +37,8 @@ describe("GET /api/cards", () => {
       set: "OP-09",
       color: "Red",
       price: "5-20",
+      // Collector-number order unless asked.
+      sort: "number",
       page: 2,
       pageSize: 30,
     })
@@ -46,6 +48,7 @@ describe("GET /api/cards", () => {
     "color=Pink",
     "rarity=Mythic",
     "price=1000-plus",
+    "sort=random",
     "pageSize=1000",
     "page=0",
   ])("rejects invalid filters (%s)", async (query) => {

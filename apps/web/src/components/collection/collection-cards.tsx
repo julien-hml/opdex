@@ -1,3 +1,4 @@
+import { CARD_SORTS } from "@opdex/api/constants"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import type { CardLanguage } from "@/lib/cards"
@@ -6,9 +7,14 @@ import {
   type CollectionView,
   collectionCardsQuery,
 } from "@/lib/queries/collection"
+import { type ListSort, sortCards } from "@/lib/sort-cards"
 import { CardFilters } from "../cards/card-filters"
+import { CardGrid } from "../cards/card-grid"
 import { CardDetailDialog } from "../cards/detail/card-detail-dialog"
 import { GroupedCardGrid } from "../cards/grouped-card-grid"
+
+// The collection adds the copies owned to the list orders.
+const COLLECTION_SORTS: readonly ListSort[] = [...CARD_SORTS, "copies"]
 
 export const Stat = ({
   label,
@@ -46,7 +52,10 @@ export const CollectionCards = ({
 }) => {
   const { t } = useTranslation()
   const { data } = useSuspenseQuery(collectionCardsQuery(lang, view))
-  const cards = filterCards(data, filters)
+  const cards = sortCards(filterCards(data, filters), filters.sort)
+  // Sorted by anything but the number: one grid, not one per set.
+  const Grid =
+    !filters.sort || filters.sort === "number" ? GroupedCardGrid : CardGrid
   // Duplicates show the spare copies (tradeable).
   const spares =
     view === "duplicates"
@@ -71,6 +80,7 @@ export const CollectionCards = ({
           search={filters}
           onChange={onFiltersChange}
           setCodes={[...new Set(data.map((c) => c.setCode))]}
+          sorts={COLLECTION_SORTS}
         />
       </div>
       {cards.length === 0 ? (
@@ -81,7 +91,7 @@ export const CollectionCards = ({
           {t("cards.empty")}
         </p>
       ) : (
-        <GroupedCardGrid cards={cards} selected={card} spares={spares} />
+        <Grid cards={cards} selected={card} spares={spares} />
       )}
       <CardDetailDialog
         printId={card}

@@ -1,6 +1,7 @@
 import { z } from "zod"
 import {
   CARD_LANGUAGES,
+  CARD_SORTS,
   CATEGORIES,
   COLORS,
   PRICE_RANGE_KEYS,
@@ -26,6 +27,7 @@ export const cardSearchQuerySchema = languageQuerySchema.extend({
   category: z.enum(CATEGORIES).optional(),
   rarity: z.enum(RARITIES).optional(),
   price: z.enum(PRICE_RANGE_KEYS).optional(),
+  sort: z.enum(CARD_SORTS).default("number"),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(60),
 })

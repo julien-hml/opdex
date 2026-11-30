@@ -89,6 +89,16 @@
     "price": "Prix",
     "clear": "Effacer"
   },
+  "sort": {
+    "label": "Tri",
+    "number": "Numéro",
+    "price-desc": "Prix décroissant",
+    "price-asc": "Prix croissant",
+    "name": "Nom",
+    "color": "Couleur",
+    "rarity": "Rareté",
+    "copies": "Exemplaires possédés"
+  },
   "priceRanges": {
     "under-1": "Moins de 1 €",
     "1-5": "1 € – 5 €",

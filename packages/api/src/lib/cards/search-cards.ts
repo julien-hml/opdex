@@ -1,4 +1,4 @@
-import { type SQL, and, asc, count, eq, ilike, or, sql } from "drizzle-orm"
+import { type SQL, and, count, eq, ilike, or, sql } from "drizzle-orm"
 import type { Database } from "../../db"
 import {
   cardPrintLocalizations,
@@ -8,7 +8,8 @@ import {
 } from "../../db/schema"
 import { trendIn } from "../prices/card-price"
 import { cardSummaryColumns } from "../sets/list-set-cards"
-import type { CardLanguage, PriceRange } from "./constants"
+import { cardOrder } from "./card-order"
+import type { CardLanguage, CardSort, PriceRange } from "./constants"
 
 export type CardSearch = {
   language: CardLanguage
@@ -18,6 +19,7 @@ export type CardSearch = {
   category?: string
   rarity?: string
   price?: PriceRange
+  sort?: CardSort
   page: number
   pageSize: number
 }
@@ -78,7 +80,7 @@ export const searchCards = async (db: Database, search: CardSearch) => {
   const [items, [{ total }]] = await Promise.all([
     fromLocalizations(db)
       .where(where)
-      .orderBy(asc(cards.code), asc(cardPrints.officialId))
+      .orderBy(...cardOrder(search.sort ?? "number"))
       .limit(search.pageSize)
       .offset((search.page - 1) * search.pageSize),
     db

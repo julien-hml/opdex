@@ -89,6 +89,16 @@
     "price": "Price",
     "clear": "Clear"
   },
+  "sort": {
+    "label": "Sort",
+    "number": "Number",
+    "price-desc": "Price: high to low",
+    "price-asc": "Price: low to high",
+    "name": "Name",
+    "color": "Color",
+    "rarity": "Rarity",
+    "copies": "Copies owned"
+  },
   "priceRanges": {
     "under-1": "Under €1",
     "1-5": "€1 – €5",

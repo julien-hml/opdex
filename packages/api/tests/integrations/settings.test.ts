@@ -16,20 +16,42 @@ beforeEach(async () => {
 
 describe("user settings", () => {
   it("follows the interface language until a card language is picked", async () => {
-    expect(await getUserSettings(db, userId)).toEqual({ cardLanguage: null })
+    expect(await getUserSettings(db, userId)).toEqual({
+      cardLanguage: null,
+      autoAddScans: true,
+    })
   })
 
   it("saves, changes and clears the preferred card language", async () => {
     await updateUserSettings(db, { userId, cardLanguage: "jp" })
-    expect(await getUserSettings(db, userId)).toEqual({ cardLanguage: "jp" })
+    expect(await getUserSettings(db, userId)).toEqual({
+      cardLanguage: "jp",
+      autoAddScans: true,
+    })
 
     expect(
       await updateUserSettings(db, { userId, cardLanguage: "fr" }),
-    ).toEqual({ cardLanguage: "fr" })
-    expect(await getUserSettings(db, userId)).toEqual({ cardLanguage: "fr" })
+    ).toEqual({ cardLanguage: "fr", autoAddScans: true })
+    expect(await getUserSettings(db, userId)).toEqual({
+      cardLanguage: "fr",
+      autoAddScans: true,
+    })
 
     await updateUserSettings(db, { userId, cardLanguage: null })
-    expect(await getUserSettings(db, userId)).toEqual({ cardLanguage: null })
+    expect(await getUserSettings(db, userId)).toEqual({
+      cardLanguage: null,
+      autoAddScans: true,
+    })
+  })
+
+  it("changes one setting without touching the others", async () => {
+    await updateUserSettings(db, { userId, cardLanguage: "jp" })
+    await updateUserSettings(db, { userId, autoAddScans: false })
+
+    expect(await getUserSettings(db, userId)).toEqual({
+      cardLanguage: "jp",
+      autoAddScans: false,
+    })
   })
 
   it("keeps settings per user", async () => {
@@ -37,6 +59,9 @@ describe("user settings", () => {
 
     await updateUserSettings(db, { userId, cardLanguage: "jp" })
 
-    expect(await getUserSettings(db, other)).toEqual({ cardLanguage: null })
+    expect(await getUserSettings(db, other)).toEqual({
+      cardLanguage: null,
+      autoAddScans: true,
+    })
   })
 })

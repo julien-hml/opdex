@@ -25,7 +25,10 @@ describe("GET /api/me", () => {
     const user = buildAuthUser()
 
     signInAs(user)
-    vi.mocked(getUserSettings).mockResolvedValue({ cardLanguage: "jp" })
+    vi.mocked(getUserSettings).mockResolvedValue({
+      cardLanguage: "jp",
+      autoAddScans: true,
+    })
 
     const response = await app.request("/api/me", {}, testEnv)
 
@@ -37,7 +40,7 @@ describe("GET /api/me", () => {
         email: user.email,
         image: user.image,
         isAdmin: false,
-        settings: { cardLanguage: "jp" },
+        settings: { cardLanguage: "jp", autoAddScans: true },
       },
       meta: {},
     })
@@ -45,7 +48,10 @@ describe("GET /api/me", () => {
 
   it("flags admins", async () => {
     signInAs(buildAuthUser({ role: "user,admin" }))
-    vi.mocked(getUserSettings).mockResolvedValue({ cardLanguage: null })
+    vi.mocked(getUserSettings).mockResolvedValue({
+      cardLanguage: null,
+      autoAddScans: true,
+    })
 
     const response = await app.request("/api/me", {}, testEnv)
 
@@ -81,7 +87,10 @@ describe("PUT /api/me/settings", () => {
     const user = buildAuthUser()
 
     signInAs(user)
-    vi.mocked(updateUserSettings).mockResolvedValue({ cardLanguage: "fr" })
+    vi.mocked(updateUserSettings).mockResolvedValue({
+      cardLanguage: "fr",
+      autoAddScans: true,
+    })
 
     const response = await put({ cardLanguage: "fr" })
 
@@ -91,18 +100,45 @@ describe("PUT /api/me/settings", () => {
       cardLanguage: "fr",
     })
     expect(await response.json()).toEqual({
-      result: { cardLanguage: "fr" },
+      result: { cardLanguage: "fr", autoAddScans: true },
       meta: {},
     })
   })
 
   it("accepts null to follow the interface language", async () => {
     signInAs(buildAuthUser())
-    vi.mocked(updateUserSettings).mockResolvedValue({ cardLanguage: null })
+    vi.mocked(updateUserSettings).mockResolvedValue({
+      cardLanguage: null,
+      autoAddScans: true,
+    })
 
     const response = await put({ cardLanguage: null })
 
     expect(response.status).toBe(200)
+  })
+
+  it("turns automatic adds of scanned cards off, alone", async () => {
+    const user = buildAuthUser()
+
+    signInAs(user)
+    vi.mocked(updateUserSettings).mockResolvedValue({
+      cardLanguage: null,
+      autoAddScans: false,
+    })
+
+    const response = await put({ autoAddScans: false })
+
+    expect(response.status).toBe(200)
+    expect(updateUserSettings).toHaveBeenCalledWith(testDatabase, {
+      userId: user.id,
+      autoAddScans: false,
+    })
+  })
+
+  it("rejects a body without settings", async () => {
+    signInAs(buildAuthUser())
+
+    expect((await put({})).status).toBe(400)
   })
 
   it("rejects an unknown language", async () => {

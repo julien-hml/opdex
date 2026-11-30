@@ -24,6 +24,7 @@
     "images:mirror": "tsx scripts/mirror-images.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "@hono/zod-validator": "^0.9.1",
     "better-auth": "^1.7.27",
     "drizzle-orm": "catalog:",

@@ -8,7 +8,8 @@
     "sets": "Extensions",
     "cards": "La cardlist",
     "collection": "Mon classeur",
-    "menu": "Menu"
+    "menu": "Menu",
+    "scan": "Scanner"
   },
   "api": {
     "checking": "API…",
@@ -218,5 +219,25 @@
       "duplicates_other": "{{count}} doubles"
     },
     "empty": "Rien pour l’instant."
+  },
+  "settings": {
+    "title": "Réglages"
+  },
+  "scan": {
+    "kicker": "De la photo au classeur",
+    "title": "Scanner une carte",
+    "take": "Prendre une carte en photo",
+    "reading": "Lecture de la carte…",
+    "tip": "Une carte par photo, à plat et bien éclairée, avec le numéro en bas à droite lisible.",
+    "failed": "Le scan a échoué. Réessaie dans un instant.",
+    "unreadable": "Aucun numéro de carte lisible. Rapproche-toi, avec le numéro en bas à droite net.",
+    "unknownCard": "{{number}} n’est pas (encore) dans le catalogue.",
+    "added_one": "Ajoutée à ta collection · {{count}} exemplaire",
+    "added_other": "Ajoutée à ta collection · {{count}} exemplaires",
+    "autoAddOff": "L’ajout automatique est désactivé (menu du compte).",
+    "pickPrint": "Plusieurs versions partagent le numéro {{number}} : choisis la tienne parmi les versions ci-dessous, puis ajoute-la.",
+    "add": "Ajouter à ma collection",
+    "addedOne": "Ajoutée",
+    "autoAdd": "Ajouter les cartes scannées automatiquement"
   }
 }

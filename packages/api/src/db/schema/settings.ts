@@ -1,4 +1,4 @@
-import { pgTable, uuid } from "drizzle-orm/pg-core"
+import { boolean, pgTable, uuid } from "drizzle-orm/pg-core"
 import { timestamps } from "../utils"
 import { users } from "./auth"
 import { cardLanguage } from "./cards"
@@ -11,5 +11,7 @@ export const userSettings = pgTable("user_settings", {
     .references(() => users.id, { onDelete: "cascade" }),
   // The card language lists open on; null follows the interface language.
   cardLanguage: cardLanguage(),
+  // A scanned card is added to the collection at once (one more copy).
+  autoAddScans: boolean().notNull().default(true),
   ...timestamps,
 })

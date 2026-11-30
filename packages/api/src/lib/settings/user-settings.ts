@@ -3,16 +3,27 @@ import type { Database } from "../../db"
 import { userSettings } from "../../db/schema"
 import type { CardLanguage } from "../cards/constants"
 
-export type UserSettings = { cardLanguage: CardLanguage | null }
+export type UserSettings = {
+  cardLanguage: CardLanguage | null
+  autoAddScans: boolean
+}
 
-const DEFAULT_SETTINGS: UserSettings = { cardLanguage: null }
+const DEFAULT_SETTINGS: UserSettings = {
+  cardLanguage: null,
+  autoAddScans: true,
+}
+
+const COLUMNS = {
+  cardLanguage: userSettings.cardLanguage,
+  autoAddScans: userSettings.autoAddScans,
+}
 
 export const getUserSettings = async (
   db: Database,
   userId: string,
 ): Promise<UserSettings> => {
   const rows = await db
-    .select({ cardLanguage: userSettings.cardLanguage })
+    .select(COLUMNS)
     .from(userSettings)
     .where(eq(userSettings.userId, userId))
 
@@ -22,7 +33,8 @@ export const getUserSettings = async (
 
 export const updateUserSettings = async (
   db: Database,
-  { userId, ...settings }: { userId: string } & UserSettings,
+  // Only the settings given change.
+  { userId, ...settings }: { userId: string } & Partial<UserSettings>,
 ): Promise<UserSettings> => {
   const [row] = await db
     .insert(userSettings)
@@ -31,7 +43,7 @@ export const updateUserSettings = async (
       target: userSettings.userId,
       set: { ...settings, updatedAt: new Date() },
     })
-    .returning({ cardLanguage: userSettings.cardLanguage })
+    .returning(COLUMNS)
 
   return row
 }

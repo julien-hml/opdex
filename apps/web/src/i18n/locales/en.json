@@ -8,7 +8,8 @@
     "sets": "Sets",
     "cards": "Card list",
     "collection": "Collection",
-    "menu": "Menu"
+    "menu": "Menu",
+    "scan": "Scan"
   },
   "api": {
     "checking": "API…",
@@ -218,5 +219,25 @@
       "duplicates_other": "{{count}} duplicates"
     },
     "empty": "Nothing here yet."
+  },
+  "settings": {
+    "title": "Settings"
+  },
+  "scan": {
+    "kicker": "Photo to collection",
+    "title": "Scan a card",
+    "take": "Take a photo of a card",
+    "reading": "Reading the card…",
+    "tip": "One card per photo, flat and well lit, with the number at the bottom right readable.",
+    "failed": "The scan failed. Try again in a moment.",
+    "unreadable": "No card number could be read. Get closer, with the number at the bottom right in focus.",
+    "unknownCard": "{{number}} is not in the catalog (yet).",
+    "added_one": "Added to your collection · {{count}} copy",
+    "added_other": "Added to your collection · {{count}} copies",
+    "autoAddOff": "Automatic adds are off (user menu).",
+    "pickPrint": "Several prints share {{number}}: pick yours in the prints below, then add it.",
+    "add": "Add to my collection",
+    "addedOne": "Added",
+    "autoAdd": "Add scanned cards automatically"
   }
 }

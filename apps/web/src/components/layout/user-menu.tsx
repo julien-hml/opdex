@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useMe, useSignOut } from "@/hooks/use-me"
+import { AutoAddScansItem } from "./auto-add-scans-item"
 import { RefreshCatalogItem } from "./refresh-catalog-item"
 
 export const UserMenu = () => {
@@ -54,6 +55,13 @@ export const UserMenu = () => {
       <DropdownMenuContent align="end" className="w-52">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="truncate">{me.name}</DropdownMenuLabel>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="text-xs text-muted-foreground">
+            {t("settings.title")}
+          </DropdownMenuLabel>
+          <AutoAddScansItem />
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         {me.isAdmin ? (

@@ -204,6 +204,20 @@ Discord only accepts redirect URLs registered in advance, so previews sign in
   pnpm exec wrangler secret put TRUSTED_ORIGINS      # https://opdex-pr-*.<subdomain>.workers.dev
   ```
 
+#### Card scanner
+
+Run `bash scripts/setup-scanner.sh` (Git Bash on Windows) to set it up.
+`/scan` reads a photo of a card with Claude (`claude-opus-5-5`): the number
+and language, then, when several prints share the number, which one it is
+(compared with their images from R2). Without a key the scanner answers 503.
+
+```bash
+pnpm exec wrangler secret put ANTHROPIC_API_KEY    # production Worker (cd apps/web)
+```
+
+Locally, add `ANTHROPIC_API_KEY=…` to `apps/web/.env`. A scan costs one
+request, two when the number has several prints.
+
 Until then previews work for everything except Discord sign-in.
 
 #### Troubleshooting

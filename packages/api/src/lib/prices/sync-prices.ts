@@ -11,6 +11,7 @@ import {
   matchProducts,
   toPriceRow,
 } from "./match-products"
+import { recordPriceHistory } from "./record-price-history"
 
 // Cardmarket's public catalog files for One Piece (game 18), refreshed daily.
 const CATALOG_BASE = "https://downloads.s3.cardmarket.com/productCatalog"
@@ -146,7 +147,14 @@ export const syncPrices = async (
       })
   }
 
+  const history = await recordPriceHistory(db, rows, {
+    // The guide's own day, in UTC.
+    pricedOn: pricedAt.toISOString().slice(0, 10),
+    printIds,
+  })
+
   return {
+    history,
     prints: wanted?.size ?? new Set(prints.map((print) => print.printId)).size,
     priced: rows.length,
     pricedAt,

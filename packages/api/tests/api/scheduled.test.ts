@@ -19,7 +19,12 @@ const client = () =>
 
 const result = {
   cards: null,
-  prices: { prints: 10, priced: 7, pricedAt: "2026-11-30T00:00:00.000Z" },
+  prices: {
+    history: 7,
+    prints: 10,
+    priced: 7,
+    pricedAt: "2026-11-30T00:00:00.000Z",
+  },
 }
 
 describe("runDailyRefresh (cron)", () => {

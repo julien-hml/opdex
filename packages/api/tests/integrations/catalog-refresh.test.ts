@@ -10,7 +10,12 @@ vi.mock("../../src/lib/admin/run-catalog-refresh")
 
 const result = {
   cards: { sets: 1, cards: 2, prints: 3, localizations: 4 },
-  prices: { prints: 3, priced: 2, pricedAt: "2026-11-30T00:00:00.000Z" },
+  prices: {
+    history: 2,
+    prints: 3,
+    priced: 2,
+    pricedAt: "2026-11-30T00:00:00.000Z",
+  },
 }
 
 const start = () => startCatalogRefresh(db, { startedBy: null, scope: "all" })

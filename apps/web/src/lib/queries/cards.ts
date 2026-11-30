@@ -2,6 +2,7 @@ import type { Category, Color, PriceRange, Rarity } from "@opdex/api/constants"
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query"
 import { api, unwrap, unwrapWithMeta } from "@/lib/api"
 import type { CardLanguage } from "@/lib/cards"
+import type { ListSort } from "@/lib/sort-cards"
 
 export type CardFilters = {
   lang: CardLanguage
@@ -11,12 +12,16 @@ export type CardFilters = {
   category?: Category
   rarity?: Rarity
   price?: PriceRange
+  sort?: ListSort
 }
 
 const PAGE_SIZE = 60
 
-export const cardsQuery = (filters: CardFilters) =>
-  infiniteQueryOptions({
+// The copies owned only sort the collection: /cards keeps its number order.
+export const cardsQuery = ({ sort, ...rest }: CardFilters) => {
+  const filters = { ...rest, ...(sort && sort !== "copies" ? { sort } : {}) }
+
+  return infiniteQueryOptions({
     queryKey: ["cards", filters],
     queryFn: async ({ pageParam }) => {
       const { result, meta } = await unwrapWithMeta(
@@ -35,6 +40,7 @@ export const cardsQuery = (filters: CardFilters) =>
     getNextPageParam: (last) => last.nextPage,
     staleTime: 10 * 60_000,
   })
+}
 
 export const cardQuery = (printId: string, lang: CardLanguage) =>
   queryOptions({

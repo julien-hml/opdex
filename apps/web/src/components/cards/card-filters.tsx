@@ -1,4 +1,5 @@
 import {
+  CARD_SORTS,
   CATEGORIES,
   COLORS,
   PRICE_RANGE_KEYS,
@@ -12,9 +13,11 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { type CardFilterValues, hasActiveFilters } from "@/lib/filter-cards"
 import { setsQuery } from "@/lib/queries/sets"
+import type { ListSort } from "@/lib/sort-cards"
 import { FilterSelect } from "./filter-select"
+import { SortSelect } from "./sort-select"
 
-type FilterKey = "set" | "color" | "category" | "rarity" | "price"
+type FilterKey = "set" | "color" | "category" | "rarity" | "price" | "sort"
 
 type CardFiltersProps = {
   search: CardFilterValues
@@ -23,14 +26,38 @@ type CardFiltersProps = {
   // (e.g. the sets of a collection), or no select at all with `null` (a set
   // Page).
   setCodes?: string[] | null
+  // The orders offered (the collection adds the copies owned).
+  sorts?: readonly ListSort[]
 }
 
 const SEARCH_DEBOUNCE_MS = 250
+
+// Every filter cleared; the sort is not a filter and stays.
+const NO_FILTERS = {
+  q: null,
+  set: null,
+  color: null,
+  category: null,
+  rarity: null,
+  price: null,
+}
+
+const ClearFilters = ({ onClear }: { onClear: () => void }) => {
+  const { t } = useTranslation()
+
+  return (
+    <Button variant="ghost" onClick={onClear}>
+      <XIcon className="size-4" />
+      {t("filters.clear")}
+    </Button>
+  )
+}
 
 export const CardFilters = ({
   search,
   onChange,
   setCodes,
+  sorts = CARD_SORTS,
 }: CardFiltersProps) => {
   const { t } = useTranslation()
   const { data: sets } = useSuspenseQuery(setsQuery)
@@ -53,8 +80,6 @@ export const CardFilters = ({
 
     return () => clearTimeout(timeout)
   }, [query, search.q, onChange])
-
-  const active = hasActiveFilters(search)
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -108,24 +133,18 @@ export const CardFilters = ({
         options={translated("priceRanges", PRICE_RANGE_KEYS)}
         onValueChange={(price) => onChange({ price })}
       />
-      {active ? (
-        <Button
-          variant="ghost"
-          onClick={() => {
+      <SortSelect
+        value={search.sort}
+        sorts={sorts}
+        onValueChange={(sort) => onChange({ sort })}
+      />
+      {hasActiveFilters(search) ? (
+        <ClearFilters
+          onClear={() => {
             setQuery("")
-            onChange({
-              q: null,
-              set: null,
-              color: null,
-              category: null,
-              rarity: null,
-              price: null,
-            })
+            onChange(NO_FILTERS)
           }}
-        >
-          <XIcon className="size-4" />
-          {t("filters.clear")}
-        </Button>
+        />
       ) : null}
     </div>
   )

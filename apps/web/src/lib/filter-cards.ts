@@ -14,7 +14,7 @@ type FilterableCard = {
 
 export type CardFilterValues = Pick<
   CardListSearch,
-  "q" | "set" | "color" | "category" | "rarity" | "price"
+  "q" | "set" | "color" | "category" | "rarity" | "price" | "sort"
 >
 
 const normalize = (text: string) =>

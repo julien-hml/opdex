@@ -6,6 +6,7 @@ import { ownershipFilter } from "@/lib/ownership-filter"
 import { setQuery, setsQuery } from "@/lib/queries/sets"
 import { setExclusives } from "@/lib/set-exclusives"
 import type { SetLanguage, SetSearch } from "@/lib/set-search"
+import { sortCards } from "@/lib/sort-cards"
 import { useCardLanguage } from "./use-card-language"
 import { useCollectionIn } from "./use-collection-in"
 import { useMe } from "./use-me"
@@ -60,12 +61,12 @@ export const useSetPage = (code: string, search: SetSearch) => {
   const lists = useSetCardLists(code, all || exclusive ? released : [])
   const exclusives = setExclusives(lists).map((group) => ({
     ...group,
-    cards: filterCards(group.cards, search),
+    cards: sortCards(filterCards(group.cards, search), search.sort),
   }))
   const setCards = all ? unionOfLists(lists) : set.cards
   const collection = useCollectionIn(all ? "all" : lang)
   const { cards, counts: ownership } = ownershipFilter(
-    filterCards(setCards, search),
+    sortCards(filterCards(setCards, search), search.sort),
     collection.owned,
     search.owned,
   )

@@ -16,10 +16,18 @@ export const gotoHydrated = async (page: Page, url: string) => {
 export const capture = async (page: Page, name: string) => {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForLoadState("networkidle")
-  // Let entrance animations and in-viewport images finish.
+  // Let entrance animations and in-viewport images finish (not the endless
+  // Ones, such as a loading spinner).
   await page.evaluate(() =>
     Promise.all(
-      document.getAnimations().map((animation) => animation.finished),
+      document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation.effect?.getComputedTiming().iterations !==
+            Number.POSITIVE_INFINITY,
+        )
+        .map((animation) => animation.finished),
     ),
   )
   await page.waitForFunction(() =>

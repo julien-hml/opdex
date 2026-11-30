@@ -12,6 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useCatalogRefresh } from "@/hooks/use-catalog-refresh"
 import { useMe, useSignOut } from "@/hooks/use-me"
 import { RefreshCatalogItem } from "./refresh-catalog-item"
 
@@ -19,6 +20,7 @@ export const UserMenu = () => {
   const { t } = useTranslation()
   const me = useMe()
   const signOut = useSignOut()
+  const refresh = useCatalogRefresh(Boolean(me?.isAdmin))
 
   if (!me) {
     return (
@@ -62,7 +64,10 @@ export const UserMenu = () => {
               <DropdownMenuLabel className="text-xs text-muted-foreground">
                 {t("admin.title")}
               </DropdownMenuLabel>
-              <RefreshCatalogItem />
+              <RefreshCatalogItem
+                state={refresh.state}
+                onStart={refresh.start}
+              />
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
           </>

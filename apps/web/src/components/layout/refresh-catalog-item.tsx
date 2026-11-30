@@ -1,40 +1,37 @@
 import { CheckIcon, RefreshCwIcon, TriangleAlertIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
-import { useRefreshCatalog } from "@/lib/queries/admin"
+import type { CatalogRefreshState } from "@/hooks/use-catalog-refresh"
 
-// Admin menu entry: stays open while the refresh runs so its outcome is seen.
-export const RefreshCatalogItem = () => {
+const LOOKS = {
+  idle: [RefreshCwIcon, "admin.refresh"],
+  running: [RefreshCwIcon, "admin.refreshing"],
+  succeeded: [CheckIcon, "admin.refreshed"],
+  failed: [TriangleAlertIcon, "admin.refreshFailed"],
+} as const
+
+// Admin menu entry: stays open while the refresh runs so its outcome is seen,
+// And stays disabled while any refresh runs (see useCatalogRefresh).
+export const RefreshCatalogItem = ({
+  state,
+  onStart,
+}: {
+  state: CatalogRefreshState
+  onStart: () => void
+}) => {
   const { t } = useTranslation()
-  const { mutate, isPending, isSuccess, isError } = useRefreshCatalog()
-
-  const [Icon, label] = (() => {
-    if (isPending) {
-      return [RefreshCwIcon, t("admin.refreshing")] as const
-    }
-
-    if (isSuccess) {
-      return [CheckIcon, t("admin.refreshed")] as const
-    }
-
-    if (isError) {
-      return [TriangleAlertIcon, t("admin.refreshFailed")] as const
-    }
-
-    return [RefreshCwIcon, t("admin.refresh")] as const
-  })()
+  const [Icon, label] = LOOKS[state]
+  const running = state === "running"
 
   return (
     <DropdownMenuItem
       closeOnClick={false}
-      disabled={isPending}
-      onClick={() => {
-        mutate()
-      }}
+      disabled={running}
+      onClick={onStart}
       data-testid="admin-refresh"
     >
-      <Icon className={isPending ? "size-4 animate-spin" : "size-4"} />
-      {label}
+      <Icon className={running ? "size-4 animate-spin" : "size-4"} />
+      {t(label)}
     </DropdownMenuItem>
   )
 }

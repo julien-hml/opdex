@@ -26,8 +26,13 @@ export const fail =
       ERROR_RESPONSES[errorName].code,
     )
 
+// Work that outlives the response, with a database client of its own (the
+// Request's one is closed once the response is sent). Failures are logged.
+export type Background = (task: (db: Database) => Promise<unknown>) => void
+
 export type Context = {
   db: Database
+  background: Background
   send: ReturnType<typeof send>
   fail: ReturnType<typeof fail>
 }

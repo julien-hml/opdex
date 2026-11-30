@@ -2,7 +2,7 @@ import { createMiddleware } from "hono/factory"
 import { createAuth } from "./auth"
 import { type Database, createDatabase } from "./db"
 import { parseEnv } from "./env"
-import { fail, send } from "./lib/http/context"
+import { type Background, fail, send } from "./lib/http/context"
 import { factory } from "./lib/http/factory"
 import { logger } from "./lib/logger/logger"
 import { adminRoutes } from "./routes/admin"
@@ -32,6 +32,34 @@ const closeAfterResponse = async (
   }
 }
 
+const logFailure = (err: unknown) => {
+  logger.error({ err: String(err) }, "Background task failed")
+}
+
+// In Workers the task gets its own client and runs past the response
+// (waitUntil). With an injected database (tests, Node) it shares it.
+const background =
+  (
+    { database }: CreateAppOptions,
+    url: string,
+    executionCtx: () => { waitUntil: (promise: Promise<unknown>) => void },
+  ): Background =>
+  (task) => {
+    if (database) {
+      void task(database).catch(logFailure)
+
+      return
+    }
+
+    const own = createDatabase(url)
+
+    executionCtx().waitUntil(
+      task(own.db)
+        .catch(logFailure)
+        .finally(() => own.close()),
+    )
+  }
+
 const contextMiddleware = ({ database }: CreateAppOptions) =>
   createMiddleware<AppEnv>(async (ctx, next) => {
     const env = parseEnv(ctx.env)
@@ -41,6 +69,10 @@ const contextMiddleware = ({ database }: CreateAppOptions) =>
 
     ctx.set("env", env)
     ctx.set("db", db)
+    ctx.set(
+      "background",
+      background({ database }, env.DATABASE_URL, () => ctx.executionCtx),
+    )
     ctx.set("auth", createAuth({ db, env }))
     ctx.set("send", send(ctx))
     ctx.set("fail", fail(ctx))

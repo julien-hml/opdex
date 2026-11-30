@@ -57,6 +57,13 @@
       "when": 1795902115729,
       "tag": "0007_wanted_items",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796051090971,
+      "tag": "0008_catalog_refreshes",
+      "breakpoints": true
     }
   ]
 }

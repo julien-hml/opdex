@@ -28,6 +28,7 @@ describe("runDailyRefresh (cron)", () => {
     vi.mocked(startCatalogRefresh).mockResolvedValue({
       id: "refresh-1",
       status: "running",
+      scope: "all",
       startedBy: null,
       startedAt: new Date(),
       finishedAt: null,
@@ -43,8 +44,12 @@ describe("runDailyRefresh (cron)", () => {
     expect(createDatabase).toHaveBeenCalledExactlyOnceWith(testEnv.DATABASE_URL)
     expect(startCatalogRefresh).toHaveBeenCalledWith(client().db, {
       startedBy: null,
+      scope: "all",
     })
-    expect(recordCatalogRefresh).toHaveBeenCalledWith(client().db, "refresh-1")
+    expect(recordCatalogRefresh).toHaveBeenCalledWith(
+      client().db,
+      expect.objectContaining({ id: "refresh-1", scope: "all" }),
+    )
     expect(client().close).toHaveBeenCalledOnce()
   })
 

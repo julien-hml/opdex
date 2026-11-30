@@ -1,5 +1,6 @@
 import type { Database } from "../../db"
 import { catalogRefreshes } from "../../db/schema"
+import type { CatalogRefreshScope } from "./constants"
 import { expireCatalogRefreshes } from "./expire-catalog-refreshes"
 
 // Records a running refresh, or returns null when one is already running (the
@@ -7,13 +8,16 @@ import { expireCatalogRefreshes } from "./expire-catalog-refreshes"
 // Requests at the same time).
 export const startCatalogRefresh = async (
   db: Database,
-  { startedBy }: { startedBy: string | null },
+  {
+    startedBy,
+    scope,
+  }: { startedBy: string | null; scope: CatalogRefreshScope },
 ) => {
   await expireCatalogRefreshes(db)
 
   const refreshes = await db
     .insert(catalogRefreshes)
-    .values({ startedBy })
+    .values({ startedBy, scope })
     .onConflictDoNothing()
     .returning()
 

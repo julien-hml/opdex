@@ -21,13 +21,22 @@ vi.mock("../../src/lib/prices/sync-prices", async (importOriginal) => ({
 }))
 
 const app = createApp({ database: testDatabase })
-const start = () =>
-  app.request("/api/admin/refresh", { method: "POST" }, testEnv)
+const start = (body: object = {}) =>
+  app.request(
+    "/api/admin/refresh",
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    },
+    testEnv,
+  )
 const status = () => app.request("/api/admin/refresh", {}, testEnv)
 
 const running = {
   id: "5b0e3c2e-8d3f-4a8e-9a35-6f1c1d1a2b3c",
   status: "running" as const,
+  scope: "all" as const,
   startedBy: null,
   startedAt: new Date("2026-11-30T12:00:00Z"),
   finishedAt: null,
@@ -58,13 +67,29 @@ describe("POST /api/admin/refresh", () => {
     expect(await response.json()).toEqual({ result: runningJson, meta: {} })
     expect(startCatalogRefresh).toHaveBeenCalledWith(testDatabase, {
       startedBy: admin.id,
+      scope: "all",
     })
     await vi.waitFor(() => {
-      expect(recordCatalogRefresh).toHaveBeenCalledWith(
-        testDatabase,
-        running.id,
-      )
+      expect(recordCatalogRefresh).toHaveBeenCalledWith(testDatabase, running)
     })
+  })
+
+  it("refreshes only the cards or only the prices", async () => {
+    signInAs(buildAuthUser({ role: "admin" }))
+
+    await start({ scope: "prices" })
+    await start({ scope: "cards" })
+
+    expect(
+      vi.mocked(startCatalogRefresh).mock.calls.map(([, { scope }]) => scope),
+    ).toEqual(["prices", "cards"])
+  })
+
+  it("rejects an unknown scope", async () => {
+    signInAs(buildAuthUser({ role: "admin" }))
+
+    expect((await start({ scope: "sets" })).status).toBe(400)
+    expect(startCatalogRefresh).not.toHaveBeenCalled()
   })
 
   it("refuses a second refresh while one runs", async () => {

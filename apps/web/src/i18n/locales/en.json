@@ -41,6 +41,10 @@
     "refresh": "Refresh cards & prices",
     "refreshing": "Refreshing…",
     "refreshed": "Cards & prices refreshed",
+    "refreshCards": "Refresh cards only",
+    "refreshedCards": "Cards refreshed",
+    "refreshPrices": "Refresh prices only",
+    "refreshedPrices": "Prices refreshed",
     "refreshFailed": "Refresh failed, try again"
   },
   "sets": {

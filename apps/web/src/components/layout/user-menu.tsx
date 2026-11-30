@@ -64,10 +64,14 @@ export const UserMenu = () => {
               <DropdownMenuLabel className="text-xs text-muted-foreground">
                 {t("admin.title")}
               </DropdownMenuLabel>
-              <RefreshCatalogItem
-                state={refresh.state}
-                onStart={refresh.start}
-              />
+              {(["all", "cards", "prices"] as const).map((scope) => (
+                <RefreshCatalogItem
+                  key={scope}
+                  scope={scope}
+                  refresh={refresh}
+                  onStart={refresh.start}
+                />
+              ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
           </>

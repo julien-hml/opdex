@@ -64,6 +64,13 @@
       "when": 1796051090971,
       "tag": "0008_catalog_refreshes",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796052682327,
+      "tag": "0009_catalog_refresh_scope",
+      "breakpoints": true
     }
   ]
 }

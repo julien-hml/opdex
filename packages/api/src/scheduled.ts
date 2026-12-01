@@ -5,17 +5,19 @@ import { startCatalogRefresh } from "./lib/admin/start-catalog-refresh"
 import { logger } from "./lib/logger/logger"
 import type { ApiBindings } from "./types/http"
 
-// Cloudflare Cron Trigger, once a day: import the punk-records card catalog
-// (new sets and languages), then refresh Cardmarket prices against it. A failed
-// Import is logged and does not keep prices from being refreshed. Recorded as a
-// Catalog refresh, and skipped while an admin's refresh runs.
+// Cloudflare Cron Trigger, once a day: refresh Cardmarket prices (3 catalog
+// Files). The card import runs in GitHub Actions instead, in
+// .github/workflows/cards.yml: its ~170 GitHub reads go over the 50
+// Subrequests a Worker run gets on the free plan, and then the price files
+// Were refused too. Recorded as a catalog refresh, and skipped while an
+// Admin's refresh runs.
 export const runDailyRefresh = async (bindings: ApiBindings) => {
   const database = createDatabase(parseEnv(bindings).DATABASE_URL)
 
   try {
     const refresh = await startCatalogRefresh(database.db, {
       startedBy: null,
-      scope: "all",
+      scope: "prices",
     })
 
     if (!refresh) {

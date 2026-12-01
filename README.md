@@ -246,8 +246,8 @@ without migrations), fills the Neon production database, creates the
 Hyperdrive config, sets the Worker secrets and the GitHub `production`
 environment, and sets the `PRODUCTION_URL` repository variable last: the
 deploy job is skipped until that variable exists. Details:
-[docs/deploy.md](docs/deploy.md). Cardmarket prices refresh daily at 04:00 UTC
-(Cron Trigger).
+[docs/deploy.md](docs/deploy.md). Cards are imported daily at 03:30 UTC (GitHub
+Actions) and Cardmarket prices refresh at 04:00 UTC (Cron Trigger).
 
 ## Tests
 

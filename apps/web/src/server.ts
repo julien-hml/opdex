@@ -16,7 +16,7 @@ export default {
     return handler.fetch(request)
   },
 
-  // Cron Trigger (wrangler.jsonc): daily card import + Cardmarket prices.
+  // Cron Trigger (wrangler.jsonc): daily Cardmarket prices.
   scheduled(...[, env, ctx]) {
     ctx.waitUntil(runDailyRefresh(env))
   },

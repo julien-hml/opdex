@@ -1,0 +1,30 @@
+name: Import cards
+
+# Imports the punk-records card catalog (new sets and languages) into the
+# production database, before the Worker's 04:00 UTC price sync prices them.
+# Not in the Worker cron: its ~170 GitHub reads go over the 50 subrequests a
+# Worker run gets on the free plan (docs/deploy.md, Cron).
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: cards-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: vars.PRODUCTION_URL != ''
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup
+        uses: ./.github/setup
+
+      - name: Import the card catalog
+        run: pnpm cards:import
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

@@ -36,8 +36,11 @@ sent as a `Cookie` header with every API call.
 
 - In a development build or a store build the `opdex://` scheme just works.
 - In Expo Go the app comes back on `exp://…`. The Better Auth Expo plugin
-  trusts it when the API runs with `NODE_ENV=development`. Otherwise add it to
-  `TRUSTED_ORIGINS` (e.g. `exp://192.168.1.10:8081`).
+  trusts it when the API runs with `NODE_ENV=development`. Production refuses
+  it (the app says so under the button) until it is added to the Worker's
+  `TRUSTED_ORIGINS` secret, next to the preview origins: a pattern such as
+  `exp://192.168.*.*:*` covers the home network, whatever the PC's address.
+  Any `exp://` address it matches can receive a session, so keep it narrow.
 
 ## Components
 

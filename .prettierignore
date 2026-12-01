@@ -11,3 +11,5 @@ apps/web/playwright-report
 apps/web/test-results
 pnpm-lock.yaml
 .husky/_
+apps/mobile/.expo
+apps/mobile/expo-env.d.ts

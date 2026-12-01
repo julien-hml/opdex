@@ -8,6 +8,7 @@ English, Japanese and French (duplicates included) and check Cardmarket prices.
 | Package                          | Description                                                              |
 | -------------------------------- | ------------------------------------------------------------------------ |
 | [`apps/web`](./apps/web)         | TanStack Start + shadcn (Base UI) + Tailwind v4, on Cloudflare Workers   |
+| [`apps/mobile`](./apps/mobile)   | iOS / Android app: Expo Router + React Native Reusables (NativeWind)     |
 | [`packages/api`](./packages/api) | Hono API, Drizzle ORM + PostgreSQL (uuid ids), served by the same Worker |
 | [`tooling/*`](./tooling)         | Shared ESLint and TypeScript configs                                     |
 
@@ -28,6 +29,12 @@ pnpm db:migrate              # create tables
 pnpm db:seed                 # small card fixture (or `pnpm cards:import` for everything)
 pnpm dev                     # http://localhost:3000
 ```
+
+## Mobile app
+
+[`apps/mobile`](./apps/mobile) is an Expo app calling the same `/api`
+through the typed Hono client of `@opdex/api/client` (shared with the web
+app). See its [README](apps/mobile/README.md) to run it on a phone.
 
 ## Card data
 

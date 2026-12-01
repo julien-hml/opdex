@@ -98,6 +98,27 @@ describe("auth", () => {
     ).toBe(200)
     expect((await signInFrom("https://evil.example.org/")).status).toBe(403)
   })
+
+  it("trusts the mobile app deep link (expo-origin)", async () => {
+    const app = createApp({ database: db })
+    const signInFrom = (origin: string) =>
+      app.request(
+        "/api/auth/sign-in/social",
+        {
+          method: "POST",
+          // Like @better-auth/expo: React Native sends no Origin header.
+          headers: {
+            "content-type": "application/json",
+            "expo-origin": origin,
+          },
+          body: JSON.stringify({ provider: "discord", callbackURL: origin }),
+        },
+        { ...testBindings, DISCORD_CLIENT_ID: "client-id" },
+      )
+
+    expect((await signInFrom("opdex://")).status).toBe(200)
+    expect((await signInFrom("evil://")).status).toBe(403)
+  })
 })
 
 describe("admin role", () => {

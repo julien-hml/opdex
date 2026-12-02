@@ -62,7 +62,7 @@ const CardScreen = () => {
         />
       </View>
       {me ? <QuantityStepper printId={data.printId} lang={language} /> : null}
-      <CardPrice price={data.price} />
+      <CardPrice card={data} />
       <CardPrints card={data} />
       <CardText card={data} />
     </ScrollView>

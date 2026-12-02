@@ -38,7 +38,11 @@ const CardScreen = () => {
   const name = data.localization?.name ?? data.code
 
   return (
-    <ScrollView contentContainerClassName="gap-4 p-4 pb-12">
+    // Starts under the translucent iOS 26 header (see CardGrid).
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerClassName="gap-4 p-4 pb-12"
+    >
       <Stack.Screen options={{ title: data.officialId }} />
       <View className="mx-auto w-3/4">
         {data.localization ? (

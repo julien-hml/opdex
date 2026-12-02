@@ -18,7 +18,10 @@ export const CardGrid = ({
   onEndReached,
   footer,
 }: CardGridProps) => (
+  // On iOS 26 the stack header is translucent and lies over the screen: the
+  // Automatic inset starts the list under it instead of behind it.
   <FlatList
+    contentInsetAdjustmentBehavior="automatic"
     data={cards}
     keyExtractor={(card) => `${card.printId}:${card.language}`}
     numColumns={3}

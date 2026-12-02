@@ -49,8 +49,9 @@ if ! xcodebuild \
   CODE_SIGN_IDENTITY="" \
   build >"$log" 2>&1; then
   echo "build-ipa: the Xcode build failed. Errors from $(pwd)/$log:" >&2
-  grep -nE "error|Error:|ERROR|Command PhaseScriptExecution failed" "$log" |
-    tail -n 40 >&2 || true
+  # Diagnostics only, not the compiler command lines that mention "error".
+  grep -nE "^error:|: error: |^ +ERROR |Error: |Cannot find module|BUILD FAILED" "$log" |
+    cut -c 1-300 | tail -n 40 >&2 || true
   exit 1
 fi
 

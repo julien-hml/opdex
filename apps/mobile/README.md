@@ -26,6 +26,23 @@ To use your local Worker, point it at an address the phone can reach:
 EXPO_PUBLIC_API_URL=http://192.168.1.10:3000 pnpm dev:mobile
 ```
 
+## Install it on an iPhone (SideStore)
+
+To keep the app on your own iPhone without an Apple Developer account, build
+an `.ipa` on a Mac (Xcode and CocoaPods installed) and sideload it with
+[SideStore](https://docs.sidestore.io):
+
+```bash
+pnpm ipa:mobile        # apps/mobile/build/OPdex.ipa, against production
+```
+
+The build is Release (the JS bundle is inside, no Metro needed) and unsigned:
+SideStore signs it with your Apple ID when it installs it, and refreshes that
+signature on the phone every 7 days. Send the file to the iPhone (AirDrop,
+Files), then in SideStore: **My Apps → +**. Run the script again and reinstall
+for each new version. The `opdex://` scheme is in the build, so Discord
+sign-in comes back to the app.
+
 ## Sign in
 
 Discord sign-in runs in the system browser through

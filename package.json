@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "turbo dev",
     "dev:mobile": "pnpm --filter @opdex/mobile start",
+    "ipa:mobile": "pnpm --filter @opdex/mobile build:ipa",
     "build": "turbo build",
     "typecheck": "turbo typecheck",
     "lint": "turbo lint",

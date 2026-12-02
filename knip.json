@@ -22,7 +22,11 @@
         "metro.config.js"
       ],
       "metro": false,
-      "ignoreDependencies": ["react-native-css-interop", "expo-updates"]
+      "ignoreDependencies": [
+        "react-native-css-interop",
+        "expo-updates",
+        "@babel/plugin-transform-react-jsx"
+      ]
     }
   }
 }

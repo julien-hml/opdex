@@ -55,6 +55,7 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
+    "@babel/plugin-transform-react-jsx": "^7.29.7",
     "@opdex/api": "workspace:*",
     "@opdex/eslint": "workspace:*",
     "@opdex/typescript": "workspace:*",

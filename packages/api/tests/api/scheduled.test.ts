@@ -33,7 +33,7 @@ describe("runDailyRefresh (cron)", () => {
     vi.mocked(startCatalogRefresh).mockResolvedValue({
       id: "refresh-1",
       status: "running",
-      scope: "all",
+      scope: "prices",
       startedBy: null,
       startedAt: new Date(),
       finishedAt: null,
@@ -43,17 +43,17 @@ describe("runDailyRefresh (cron)", () => {
     vi.mocked(recordCatalogRefresh).mockResolvedValue(result)
   })
 
-  it("records a refresh started by no one, with one client", async () => {
+  it("records a prices-only refresh started by no one, with one client", async () => {
     await expect(runDailyRefresh(testEnv)).resolves.toEqual(result)
 
     expect(createDatabase).toHaveBeenCalledExactlyOnceWith(testEnv.DATABASE_URL)
     expect(startCatalogRefresh).toHaveBeenCalledWith(client().db, {
       startedBy: null,
-      scope: "all",
+      scope: "prices",
     })
     expect(recordCatalogRefresh).toHaveBeenCalledWith(
       client().db,
-      expect.objectContaining({ id: "refresh-1", scope: "all" }),
+      expect.objectContaining({ id: "refresh-1", scope: "prices" }),
     )
     expect(client().close).toHaveBeenCalledOnce()
   })

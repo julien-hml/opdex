@@ -83,18 +83,27 @@ hand: `gh workflow run images.yml`) to pick up new sets.
 
 ## Cron
 
-`wrangler.jsonc` declares `"crons": ["0 4 * * *"]`: every day at 04:00 UTC the
-Worker imports the punk-records card catalog (new sets and languages, like
-`pnpm cards:import`), then refreshes Cardmarket prices. A failed import is
-logged and prices are still refreshed. Locally:
+Every day, in this order:
+
+- 03:30 UTC, GitHub Actions ([cards.yml](../.github/workflows/cards.yml)):
+  `pnpm cards:import` imports the punk-records card catalog (new sets and
+  languages) into the production database (`DATABASE_URL` secret of the
+  `production` environment).
+- 04:00 UTC, the Worker's Cron Trigger (`wrangler.jsonc`): refreshes
+  Cardmarket prices.
+
+The import reads ~170 files from GitHub, more than the 50 subrequests a Worker
+run gets on the Workers free plan: run in the Worker it was cut short, and the
+price files after it were refused too. For the same reason the admin refresh of
+the cards (below) only works on the Workers Paid plan. Locally:
 `curl "http://localhost:3000/cdn-cgi/handler/scheduled?cron=0+4+*+*+*"`.
 
 ## Admins
 
 Admins get a **Refresh cards & prices** entry in the user menu
-(`POST /api/admin/refresh`: the daily cron's card import + price sync, on
-demand). Roles come from the Better Auth
-[admin plugin](https://better-auth.com/docs/plugins/admin) (`users.role`).
+(`POST /api/admin/refresh`: the card import and/or the price sync, on
+demand; the card import needs the Workers Paid plan, see [Cron](#cron)). Roles
+come from the Better Auth [admin plugin](https://better-auth.com/docs/plugins/admin) (`users.role`).
 Grant one by SQL once the user has signed in:
 
 ```sql

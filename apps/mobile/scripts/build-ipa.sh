@@ -31,8 +31,13 @@ CI=1 npx expo prebuild --platform ios --clean
 workspace=$(find ios -maxdepth 1 -name '*.xcworkspace' | head -n 1)
 scheme=$(basename "$workspace" .xcworkspace)
 derived=build/derived-data
+log=build/xcodebuild.log
+mkdir -p build
+echo "Building with Xcode, a few minutes (log: $(pwd)/$log)…"
 
-xcodebuild \
+# Xcode's summary only names the failed phase: keep the whole log and show
+# its errors (a failed JS bundle prints them above the summary).
+if ! xcodebuild \
   -workspace "$workspace" \
   -scheme "$scheme" \
   -configuration Release \
@@ -42,7 +47,12 @@ xcodebuild \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGN_IDENTITY="" \
-  build
+  build >"$log" 2>&1; then
+  echo "build-ipa: the Xcode build failed. Errors from $(pwd)/$log:" >&2
+  grep -nE "error|Error:|ERROR|Command PhaseScriptExecution failed" "$log" |
+    tail -n 40 >&2 || true
+  exit 1
+fi
 
 app="$derived/Build/Products/Release-iphoneos/$scheme.app"
 if [[ ! -d "$app" ]]; then

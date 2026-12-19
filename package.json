@@ -7,6 +7,8 @@
     "dev:mobile": "pnpm --filter @opdex/mobile start",
     "ipa:mobile": "pnpm --filter @opdex/mobile build:ipa",
     "build": "turbo build",
+    "build:node": "pnpm --filter @opdex/web build:node",
+    "start:node": "pnpm --filter @opdex/web start:node",
     "typecheck": "turbo typecheck",
     "lint": "turbo lint",
     "lint:fix": "turbo lint -- --fix",

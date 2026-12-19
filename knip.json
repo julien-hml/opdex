@@ -8,6 +8,7 @@
     "apps/web": {
       "entry": [
         "src/routes/**/*.tsx",
+        "src/server.node.ts",
         "src/components/ui/**",
         "e2e/**/*.ts",
         "screenshots/**/*.ts",

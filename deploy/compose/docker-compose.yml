@@ -1,0 +1,63 @@
+# Self-hosting on a VPS (docs/self-host.md): OPdex + PostgreSQL, and Caddy for
+# HTTPS (`--profile https`). Run from this directory:
+#
+#   cp .env.example .env   # then fill it in
+#   docker compose up -d                   # http://<host>:3000
+#   docker compose --profile https up -d   # https://$DOMAIN
+name: opdex
+
+services:
+  opdex:
+    image: ${OPDEX_IMAGE:-ghcr.io/julien-hml/opdex:latest}
+    build:
+      context: ../..
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-opdex}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-opdex}
+    ports:
+      - "${OPDEX_PORT:-3000}:3000"
+    volumes:
+      - images:/data/images
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-opdex}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-opdex}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-opdex} -d ${POSTGRES_DB:-opdex}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Automatic Let's Encrypt certificate for $DOMAIN (ports 80 and 443 open).
+  caddy:
+    image: caddy:2
+    profiles: [https]
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN in .env} --to opdex:3000
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy:/data
+    depends_on:
+      - opdex
+
+volumes:
+  images:
+  postgres:
+  caddy:

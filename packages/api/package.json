@@ -6,6 +6,7 @@
   "exports": {
     ".": "./index.ts",
     "./client": "./client.ts",
+    "./node": "./node.ts",
     "./constants": "./src/lib/cards/constants.ts"
   },
   "scripts": {

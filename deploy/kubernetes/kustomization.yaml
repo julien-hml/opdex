@@ -1,0 +1,32 @@
+# Self-hosting on Kubernetes (docs/self-host.md):
+#
+#   cp secrets.env.example secrets.env   # then fill it in
+#   kubectl apply -k deploy/kubernetes
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: opdex
+
+resources:
+  - namespace.yaml
+  - postgres.yaml
+  - opdex.yaml
+  - ingress.yaml
+
+images:
+  - name: ghcr.io/julien-hml/opdex
+    newTag: latest
+
+configMapGenerator:
+  - name: opdex-config
+    literals:
+      - BETTER_AUTH_URL=https://opdex.example.com
+      - TRUSTED_ORIGINS=
+      - CRON_ENABLED=true
+      - CRON_TIME=04:00
+
+# secrets.env is gitignored: copy secrets.env.example.
+secretGenerator:
+  - name: opdex-secrets
+    envs:
+      - secrets.env

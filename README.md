@@ -18,6 +18,9 @@ is called in-process ([apps/web/src/lib/api.ts](apps/web/src/lib/api.ts)).
 PostgreSQL is reached through Cloudflare Hyperdrive in production and through
 `localConnectionString` (docker compose) locally.
 
+It can also be self-hosted without Cloudflare: one Docker image for a VPS
+(Docker Compose) or Kubernetes, see [docs/self-host.md](docs/self-host.md).
+
 ## Getting started
 
 ```bash

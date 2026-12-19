@@ -1,0 +1,19 @@
+# Keep the build context small: only what the Dockerfile copies matters.
+**/node_modules
+**/dist
+**/.turbo
+**/.wrangler
+**/.env
+**/.env.*
+!.env.example
+**/.dev.vars
+**/playwright-report
+**/test-results
+.git
+.github
+.husky
+.vscode
+apps/mobile
+data
+deploy
+docs

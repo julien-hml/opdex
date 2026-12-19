@@ -1,0 +1,99 @@
+# The web app, the /api and the daily catalog refresh (in-process).
+apiVersion: v1
+kind: Service
+metadata:
+  name: opdex
+  labels:
+    app.kubernetes.io/name: opdex
+spec:
+  selector:
+    app.kubernetes.io/name: opdex
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+# Card images are cached on this volume (copied from the official sites on
+# first use). ReadWriteOnce: keep one replica, or use a ReadWriteMany storage
+# class before scaling out.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: opdex-images
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opdex
+  labels:
+    app.kubernetes.io/name: opdex
+spec:
+  replicas: 1
+  # The images volume is ReadWriteOnce: stop the old pod before the new one.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: opdex
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: opdex
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: opdex
+          image: ghcr.io/julien-hml/opdex
+          envFrom:
+            - configMapRef:
+                name: opdex-config
+            - secretRef:
+                name: opdex-secrets
+          ports:
+            - name: http
+              containerPort: 3000
+          # Migrations run on start: give them time before liveness kicks in.
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 30
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: images
+              mountPath: /data/images
+      volumes:
+        - name: images
+          persistentVolumeClaim:
+            claimName: opdex-images

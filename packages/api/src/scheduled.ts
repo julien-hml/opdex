@@ -1,5 +1,6 @@
 import { createDatabase } from "./db"
 import { parseEnv } from "./env"
+import type { CatalogRefreshScope } from "./lib/admin/constants"
 import { recordCatalogRefresh } from "./lib/admin/record-catalog-refresh"
 import { startCatalogRefresh } from "./lib/admin/start-catalog-refresh"
 import { logger } from "./lib/logger/logger"
@@ -10,14 +11,17 @@ import type { ApiBindings } from "./types/http"
 // .github/workflows/cards.yml: its ~170 GitHub reads go over the 50
 // Subrequests a Worker run gets on the free plan, and then the price files
 // Were refused too. Recorded as a catalog refresh, and skipped while an
-// Admin's refresh runs.
-export const runDailyRefresh = async (bindings: ApiBindings) => {
+// Admin's refresh runs. Self-hosted servers have no such limit and pass "all".
+export const runDailyRefresh = async (
+  bindings: ApiBindings,
+  scope: CatalogRefreshScope = "prices",
+) => {
   const database = createDatabase(parseEnv(bindings).DATABASE_URL)
 
   try {
     const refresh = await startCatalogRefresh(database.db, {
       startedBy: null,
-      scope: "prices",
+      scope,
     })
 
     if (!refresh) {

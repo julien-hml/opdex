@@ -1,0 +1,24 @@
+# Adjust the host (and BETTER_AUTH_URL in kustomization.yaml) to your domain.
+# The annotation assumes cert-manager with a `letsencrypt` ClusterIssuer.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: opdex
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  rules:
+    - host: opdex.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: opdex
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - opdex.example.com
+      secretName: opdex-tls

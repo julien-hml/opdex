@@ -17,6 +17,7 @@ dist/
 .env.production
 **/.env
 .dev.vars
+deploy/kubernetes/secrets.env
 **/.dev.vars
 
 # tests
